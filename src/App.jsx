@@ -25,6 +25,7 @@ import ProfilePage from "./pages/ProfilePage/ProfilePage.jsx";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop.js";
 import ErrorPage from "./pages/ErrorPage/ErrorPage.jsx";
 import MPGPage from "./pages/MPGPage/MPGPage.jsx";
+import StoriesPage from "./pages/storiesPage/StoriesPage.jsx";
 
 
 function App() {
@@ -88,7 +89,7 @@ function App() {
                     <Route path="/home" element={<Homepage/>}/>
                     <Route path="/your-page" element={<YourPage/>}/>
                     <Route path="/chapters" element={<ChaptersPage/>}/>
-                    <Route path="/stories" element={<ChaptersPage/>}/>
+                    <Route path="/stories" element={<StoriesPage/>}/>
                     <Route path="/memories" element={<ChaptersPage/>}/>
                     <Route path="/artifacts" element={<ChaptersPage/>}/>
                     <Route path="/people" element={<ChaptersPage/>}/>
