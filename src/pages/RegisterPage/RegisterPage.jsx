@@ -13,10 +13,7 @@ function RegisterPage(props){
         <div className="login-grid">
             <div className="title-card">
                 <LoginLogoBox
-                    soundOn={props.soundOn}
-                    setSoundOn={props.setSoundOn}
-                    currentTheme={props.currentTheme}
-                    setTheme={props.setTheme}/>
+                    {...props}/>
             </div>
             <div className="login-form">
                 <RegisterForm/>

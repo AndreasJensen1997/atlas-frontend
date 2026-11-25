@@ -42,12 +42,10 @@ function App() {
         return localStorage.getItem("language") || "en"
     });
 
-
     const [soundLevel, setSoundLevel] = useState(() => {
         const saved = localStorage.getItem("soundLevel");
         return saved !== null ? JSON.parse(saved) : 0.5;
     });
-
 
     useEffect(() => {
         localStorage.setItem("soundOn", JSON.stringify(soundOn));

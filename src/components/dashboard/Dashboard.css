@@ -4,7 +4,7 @@
     flex-direction: column;
     width: 85%;
     justify-self: center;
-    margin-top: 3%;
+    margin-top: 2%;
 }
 
 .dashboard-header {
@@ -15,15 +15,11 @@
 }
 
 .notification-wrapper {
-    position: relative;
-    width: 56px;
-    height: 56px;
+
+
 }
 
 .notification-box {
-    position: absolute;
-    top: 0;
-    right: 0;
     width: 56px;
     height: 56px;
     padding: 8px;
@@ -51,13 +47,9 @@
 .notification-box--open {
     width: 360px;
     height: 300px;
-
     border-radius: 18px;
-
     background: var(--dashboard-info-box-background);
-
     box-shadow: 0 12px 35px rgba(60, 46, 35, 0.15);
-
     z-index: 1000;
 }
 
@@ -137,13 +129,14 @@
     width: 100%;
     padding: 4px 15px;
     background: var(--dashboard-info-box-background);
-    border:  2px solid transparent;
+    border: 2px solid transparent;
     border-radius: 11px;
     font-family: "Inter", sans-serif;
     font-size: clamp(14px, 3vw, 18px);
     box-sizing: border-box;
     box-shadow: var(--dashboard-shadow-box);
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;}
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
+}
 
 
 .dashboard-search-input::placeholder {

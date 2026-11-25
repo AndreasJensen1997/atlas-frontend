@@ -44,27 +44,44 @@ function Navbar(props) {
                 </div>
 
 
-                <div className="navbar-search-section">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path
-                            d="M6.99992 12.6667C10.1296 12.6667 12.6666 10.1297 12.6666 7.00004C12.6666 3.87037 10.1296 1.33337 6.99992 1.33337C3.87025 1.33337 1.33325 3.87037 1.33325 7.00004C1.33325 10.1297 3.87025 12.6667 6.99992 12.6667Z"
-                            stroke="#AA9A87" stroke-width="2" stroke-linejoin="round"/>
-                        <path
-                            d="M8.88559 4.781C8.63818 4.53309 8.34424 4.33647 8.02064 4.20245C7.69705 4.06842 7.35017 3.99963 6.99992 4C6.64967 3.99963 6.3028 4.06842 5.9792 4.20245C5.65561 4.33647 5.36167 4.53309 5.11426 4.781M11.0739 11.074L13.9023 13.9023"
-                            stroke="#AA9A87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <input
-                        id="navbar-search-bar"
-                        type="string"
-                        className="navbar-search-input"
-                        placeholder="Navigate your atlas"
+                <div className="navbar-submenu">
 
-                    />
+                    <Link to="/" className="submenu-box">
+                        <svg className="submenu-box-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 13V11H7V8L2 12L7 16V13H16Z" fill="#AA9A87"/>
+                            <path d="M20 3H11C9.897 3 9 3.897 9 5V9H11V5H20V19H11V15H9V19C9 20.103 9.897 21 11 21H20C21.103 21 22 20.103 22 19V5C22 3.897 21.103 3 20 3Z" fill="#AA9A87"/>
+                        </svg>
+
+
+
+                    </Link>
+
+                    <Link to="/profile" className="submenu-box">
+                        <svg className="submenu-box-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 21C4 18.79 7.582 17 12 17C16.418 17 20 18.79 20 21M7 8C7 9.32608 7.52678 10.5979 8.46447 11.5355C9.40215 12.4732 10.6739 13 12 13C13.3261 13 14.5979 12.4732 15.5355 11.5355C16.4732 10.5979 17 9.32608 17 8C17 6.67392 16.4732 5.40215 15.5355 4.46447C14.5979 3.52678 13.3261 3 12 3C10.6739 3 9.40215 3.52678 8.46447 4.46447C7.52678 5.40215 7 6.67392 7 8Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#AA9A87"  />
+                        </svg>
+                    </Link>
+
+                    <Link to="/settings" className="submenu-box">
+                        <svg className="submenu-box-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 17H5M19 7H10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#AA9A87"/>
+                            <path d="M20 17C20 18.6569 18.6569 20 17 20C15.3431 20 14 18.6569 14 17C14 15.3431 15.3431 14 17 14C18.6569 14 20 15.3431 20 17Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#AA9A87"/>
+                            <path d="M10 7C10 8.65685 8.65685 10 7 10C5.34315 10 4 8.65685 4 7C4 5.34315 5.34315 4 7 4C8.65685 4 10 5.34315 10 7Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#AA9A87"/>
+                        </svg>
+
+                    </Link>
+                    <div className="submenu-box">
+                        <svg className="submenu-box-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M12 1.5C9.21 1.5 6.54 2.61 4.57 4.58C2.61 6.55 1.5 9.22 1.5 12C1.5 14.79 2.61 17.46 4.57 19.43C6.54 21.4 9.21 22.5 12 22.5C14.78 22.5 17.46 21.4 19.43 19.43C21.39 17.46 22.5 14.79 22.5 12C22.5 9.22 21.39 6.55 19.43 4.58C17.46 2.61 14.78 1.5 12 1.5ZM12 21V3C14.39 3 16.68 3.95 18.36 5.64C20.05 7.32 21 9.61 21 12C21 14.39 20.05 16.68 18.36 18.36C16.68 20.05 14.39 21 12 21Z"
+                                fill="#AA9A87"
+                            />
+                        </svg>
+                    </div>
+
                 </div>
 
-                <div className="navbar-header-divider">
-                    <span className="navbar-header-divider-line"/>
-                </div>
+
             </div>
 
             <div className="navbar-section-title-container">

@@ -3,13 +3,12 @@ import "./Homepage.css"
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 
 
-function Homepage(props) {
+function Homepage() {
 
 
     return (
         <PageTransition>
-            <Dashboard
-            setActivePage={props.setActivePage}/>
+            <Dashboard/>
         </PageTransition>
     );
 }

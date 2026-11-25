@@ -3,7 +3,7 @@ import DashboardInfoBox from "../dashboardInfoBox/DashboardInfoBox.jsx";
 import NotificationDropdown from "../NotificationDropdown/NotificationDropdown.jsx";
 import {useState} from "react";
 
-function Dashboard(props) {
+function Dashboard() {
 
     const [notificationsOpen, setNotificationsOpen] = useState(false)
 
@@ -38,6 +38,7 @@ function Dashboard(props) {
                                 )}
 
                         </button>
+
                         <div className="notification-content">
                             <h3>Notifications</h3>
 
@@ -51,9 +52,8 @@ function Dashboard(props) {
                         </div>
 
                     </div>
-
-
                 </div>
+
             </div>
 
 
@@ -166,7 +166,6 @@ function Dashboard(props) {
                 />
 
                 <DashboardInfoBox
-                    setActivePage={props.setActivePage}
                     size="medium"
                     icon={<svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                xmlns="http://www.w3.org/2000/svg">
