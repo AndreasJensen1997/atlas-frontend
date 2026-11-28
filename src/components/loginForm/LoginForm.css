@@ -191,3 +191,11 @@
     color: var(--divider-text);
     white-space: nowrap;
 }
+
+.login-frame__error {
+    margin: 0;
+    color: #b3402f;
+    font-family: "Inter", sans-serif;
+    font-size: 0.8125rem;
+    text-align: left;
+}
