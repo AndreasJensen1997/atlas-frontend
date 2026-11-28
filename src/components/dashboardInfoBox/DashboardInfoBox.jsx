@@ -1,7 +1,8 @@
 import "./DashboardInfoBox.css"
+import { Link } from "react-router-dom"
 
 
-function DashboardInfoBox({icon,title,description,size,button,newPage,setActivePage}) {
+function DashboardInfoBox({icon,title,description,size,button,path}) {
 
     return (
 
@@ -17,7 +18,7 @@ function DashboardInfoBox({icon,title,description,size,button,newPage,setActiveP
                 <p  className="dashboard-info-box__description">
                     {description}
                 </p>
-                <a onClick={() => setActivePage(newPage)} className="dashboard-info-box__button">{button}</a>
+                <Link to={`/${path}`} className="dashboard-info-box__button">{button}</Link>
 
             </div>
         </div>
