@@ -15,7 +15,7 @@ function StoriesPage() {
         <Overview
             title="Stories"
             subtitle="The stories that shape your life"
-            addLabel="Add story"
+            addLabel="+ Add story"
             searchPlaceholder="Search for a story"
             filters={["All", "Family", "Friends"]}
             items={stories}
