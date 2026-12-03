@@ -22,13 +22,12 @@ function LoginForm() {
         try {
             const {token} = await login(email.trim(), password);
             localStorage.setItem("token", token);
-            console.log(token)
             navigate("/home");
         } catch (err) {
             if (err instanceof ApiError) {
                 setError(err.status === 401 ? "Wrong email or password" : err.message);
             } else {
-                setError("Could not reach the server. Try again."); // fx hvis serveren er nede
+                setError("Could not reach the server. Try again.");
             }
         } finally {
             setLoading(false);
