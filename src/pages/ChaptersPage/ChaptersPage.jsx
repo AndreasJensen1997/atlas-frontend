@@ -10,6 +10,7 @@ const COLORS = ["#c9a99a", "#7f9a96", "#b9876a", "#8fa27a", "#8e9fb3", "#b08a6e"
 function toOverviewItem(chapter) {
     return {
         id: chapter.id,
+        pageType: chapter.pageType,
         title: chapter.title,
         subtitle: yearRange(chapter.startDate, chapter.endDate) || chapter.subtitle,
         color: COLORS[chapter.id % COLORS.length],
@@ -21,6 +22,7 @@ function ChaptersPage() {
 
     return (
         <Overview
+            pageType="chapter"
             title="Chapters"
             subtitle="The chapters that shape your life"
             addLabel="Add chapter"
