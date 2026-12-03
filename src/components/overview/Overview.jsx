@@ -1,8 +1,11 @@
 import { useState } from "react";
 import "./Overview.css";
 import PageTransition from "../PageTransition/PageTransition.jsx";
+import {Link} from "react-router-dom";
+
 
 function Overview({
+  pageType,
   title,
   subtitle,
   addLabel,
@@ -17,7 +20,7 @@ function Overview({
   const [activeFilter, setActiveFilter] = useState(filters[0]);
 
   const visibleItems = items.filter((item) => {
-    const matchesQuery = item.title
+    const matchesQuery = item.title || item.name
       .toLowerCase()
       .includes(query.trim().toLowerCase());
     const matchesFilter =
@@ -31,10 +34,10 @@ function Overview({
         <div className="overview-wrapper">
           <div className="overview-header-and-content">
             <div className="overview-title-row">
-              <h1 className="overview-page-title">{title}</h1>
-              <button type="button" className="overview-add-button">
+              <Link className="overview-page-title">{title}</Link>
+              <Link to={`/create/${pageType}`} className="overview-add-button">
                 {addLabel}
-              </button>
+              </Link>
             </div>
             <h2 className="overview-page-subtitle">{subtitle}</h2>
           </div>
@@ -96,8 +99,8 @@ function Overview({
                   style={{ backgroundColor: item.color || "var(--divider)" }}
                 />
                 <div className="overview-card-body">
-                  <h3 className="overview-card-title">{item.title}</h3>
-                  <p className="overview-card-subtitle">{item.subtitle}</p>
+                  <Link to={`/detail/${pageType}/${item.id}`} className="overview-card-title">{item.title ? item.title : item.name}</Link>
+                  <p className="overview-card-subtitle">{item.subtiitle ? item.subtitle : item.relation}</p>
                 </div>
               </article>
             ))}

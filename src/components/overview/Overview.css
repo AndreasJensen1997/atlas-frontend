@@ -28,6 +28,7 @@
     text-align: left;
     margin-bottom: 0;
     margin-top: 0;
+    text-decoration: none;
 }
 
 
@@ -59,7 +60,14 @@
     font-weight: 600;
     line-height: normal;
     cursor: pointer;
+    text-decoration:none;
 }
+
+.overview-add-button:hover {
+    text-decoration:underline;
+}
+
+
 
 .overview-add-button:hover {
     filter: brightness(1.08);
@@ -181,6 +189,7 @@
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--heading);
+    text-decoration: none;
 }
 
 .overview-card-title:hover{
