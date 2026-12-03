@@ -1,0 +1,210 @@
+/* ----- PAGE ------ */
+
+.create-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 85%;
+    max-width: 56rem;
+    margin: 3% auto 3rem 8%;
+    text-align: left;
+}
+
+.create-form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.create-form-title {
+    margin: 0;
+    color: var(--heading);
+    font-family: "Lora", serif;
+    font-size: 2.125rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.create-form-subtitle {
+    margin: 0;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 400;
+}
+
+/* ----- FIELDS ------ */
+
+.create-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+/* Title and subtitle do not need the full width */
+.create-form-field--narrow {
+    max-width: 60%;
+}
+
+.create-form-label {
+    color: var(--label);
+    font-family: "Inter", sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.create-form-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    background: var(--input-field);
+    border: 1px solid var(--input-field-border);
+    border-radius: 0.5rem;
+    color: var(--heading);
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+}
+
+.create-form-input::placeholder {
+    color: var(--placeholder);
+    opacity: 0.7;
+}
+
+.create-form-input:focus {
+    border-color: var(--input-focus);
+}
+
+/* ----- PHOTO + DESCRIPTION ------ */
+
+.create-form-row {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.create-form-textarea {
+    min-height: 11rem;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.create-form-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    box-sizing: border-box;
+    min-height: 11rem;
+    background: var(--input-field);
+    border: 2px dashed var(--input-field-border);
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.create-form-dropzone:hover,
+.create-form-dropzone:focus-within {
+    border-color: var(--input-focus);
+}
+
+.create-form-dropzone--disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.create-form-dropzone--disabled:hover {
+    border-color: var(--input-field-border);
+}
+
+.create-form-dropzone-text {
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+}
+
+.create-form-dropzone-hint {
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.625rem;
+    opacity: 0.8;
+}
+
+/* The real file input is hidden; the whole box acts as the button */
+.create-form-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ----- ACTIONS ------ */
+
+.create-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.create-form-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 0.5815rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.create-form-button--primary {
+    background: var(--button-primary);
+    color: var(--button-primary-text);
+}
+
+.create-form-button--primary:hover {
+    filter: brightness(1.08);
+}
+
+.create-form-button--secondary {
+    background: var(--button-secondary);
+    border-color: var(--button-secondary-border);
+    color: var(--button-secondary-text);
+}
+
+.create-form-button--secondary:hover {
+    border-color: var(--button-primary);
+}
+
+/* ----- SMALL SCREENS ------ */
+
+@media (max-width: 700px) {
+    .create-form-grid {
+        width: 90%;
+        margin-left: auto;
+    }
+
+    .create-form-field--narrow {
+        max-width: 100%;
+    }
+
+    .create-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.create-form-error {
+    margin: 0;
+    color: #b3402f;
+    font-family: "Inter", sans-serif;
+    font-size: 0.8125rem;
+}
