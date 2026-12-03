@@ -1,11 +1,12 @@
-
 .dashboard {
     display: flex;
     flex-direction: column;
     width: 85%;
-    justify-self: center;
-    margin-top: 2%;
+    margin: 2% auto 3rem auto;
+    text-align: left;
 }
+
+/* ----- HEADER ------ */
 
 .dashboard-header {
     display: flex;
@@ -14,10 +15,28 @@
     justify-content: space-between;
 }
 
-.notification-wrapper {
-
-
+.dashboard-greeting {
+    color: var(--heading);
+    font-family: "Lora", serif;
+    font-size: 2.125rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    text-align: left;
 }
+
+.dashboard-introduction {
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.9375rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* ----- NOTIFICATIONS ------ */
 
 .notification-box {
     width: 56px;
@@ -43,7 +62,6 @@
     fill: #3C2E23;
 }
 
-
 .notification-box--open {
     width: 360px;
     height: 300px;
@@ -53,13 +71,10 @@
     z-index: 1000;
 }
 
-
 .notification-box--open .notification-content {
     opacity: 1;
     transform: translateY(0);
-
     transition-delay: 0.15s;
-
     pointer-events: auto;
 }
 
@@ -69,7 +84,6 @@
     right: 12px;
     transform: rotate(180deg);
 }
-
 
 .notification-button {
     width: 40px;
@@ -87,39 +101,16 @@
 .notification-content {
     opacity: 0;
     transform: translateY(-8px);
-
     transition: opacity 0.2s ease,
     transform 0.25s ease;
-
     pointer-events: none;
 }
-
 
 .notification-svg {
     display: block; /* Removes baseline spacing */
 }
 
-
-.dashboard-greeting {
-    color: var(--heading);
-    font-family: "Lora", serif;
-    font-size: 2.125rem;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-    text-align: left;
-}
-
-.dashboard-introduction {
-    color: var(--subtitle);
-    font-family: "Inter", sans-serif;
-    font-size: 0.9375rem;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-top: 0;
-    margin-bottom: 20px;
-}
+/* ----- SEARCH ------ */
 
 .dashboard-search-bar {
     display: flex;
@@ -127,28 +118,19 @@
     align-self: center;
     align-items: center;
     width: 100%;
-    padding: 4px 15px;
-    background: var(--dashboard-info-box-background);
+    padding: 4px 20px;
+    background: rgba(177, 123, 83, 0.10);   /* samme farve som kasserne under */
     border: 2px solid transparent;
-    border-radius: 11px;
+    border-radius: 10px;                     /* samme hjørner som kasserne under */
     font-family: "Inter", sans-serif;
     font-size: clamp(14px, 3vw, 18px);
     box-sizing: border-box;
-    box-shadow: var(--dashboard-shadow-box);
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
-}
-
-
-.dashboard-search-input::placeholder {
-    color: var(--placeholder);
-    opacity: 0.7;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .dashboard-search-bar:focus-within {
-    border-color: var(--dashboard-info-box-border);
-
+    border-color: var(--button-primary);
 }
-
 
 .dashboard-search-input {
     width: 100%;
@@ -157,31 +139,329 @@
     border-radius: 11px;
     font-family: inherit;
     font-size: clamp(14px, 3vw, 18px);
-    color: var(--placeholder);
+    color: var(--heading);
     box-sizing: border-box;
     background: transparent;
-
 }
-
 
 .dashboard-search-input:focus {
     outline: none;
 }
 
+/* ============================================================
+   THE BENTO GRID
+   12 columns. Each box says how many columns it takes up.
+   Boxes in the same row get the same height.
+   ============================================================ */
 
-.dashboard-info-grid {
+.bento {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-auto-rows: 15px;
-    gap: 20px 20px;
-
-    width: 100%;
-    margin-top: 30px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
 }
 
-.delete-test:hover {
+/* ----- ONE BOX ------ */
+
+.bento-tile {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px 24px;
+    border-radius: 10px;
+    background: rgba(177, 123, 83, 0.10);
+    text-decoration: none;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Only the boxes that are links lift when you point at them */
+a.bento-tile:hover {
+    box-shadow: var(--dashboard-shadow-box-hover);
+    transform: translateY(-1px);
+}
+
+/* ----- BOX SIZES (how many of the 12 columns) ------ */
+
+.bento-dark   { grid-column: span 12; }
+.bento-small  { grid-column: span 2; }
+.bento-hero   { grid-column: span 8; }
+.bento-side   { grid-column: span 4; }
+.bento-medium { grid-column: span 4; }
+
+/* ----- INSIDE A BOX ------ */
+
+.bento-icon-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.bento-icon {
+    flex-shrink: 0;
+    color: #AA9A87;   /* the icons use this color (fill="currentColor") */
+}
+
+/* On the dark box the icon takes the color of the box's own text */
+.bento-dark .bento-icon {
+    color: var(--long-dashboard-info-box-text);
+}
+
+.bento-title {
+    margin: 0;
+    color: var(--heading);
+    font-family: Inter, sans-serif;
+    font-size: 1.375rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.bento-description {
+    margin: 6px 0 0 0;
+    color: var(--subtitle);
+    font-family: Inter, sans-serif;
+    font-size: 0.78125rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.bento-label {
+    margin: 0 0 0.75rem 0;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: left;
+}
+
+/* ----- THE DARK BOX (quick add) ------ */
+
+.bento-dark {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding: 24px 32px;
+    background: var(--long-dashboard-info-box-background);
+}
+
+.bento-title--dark,
+.bento-description--dark {
+    color: var(--long-dashboard-info-box-text);
+}
+
+/* Buttons on the dark box. They borrow the colors of the box's own text. */
+.quick-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.quick-add-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--long-dashboard-info-box-text) 45%, transparent);
+    border-radius: 0.5815rem;
+    color: var(--long-dashboard-info-box-text);
+    font-family: "Inter", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-add-button:hover {
+    background: var(--long-dashboard-info-box-text);
+    border-color: var(--long-dashboard-info-box-text);
+    color: var(--long-dashboard-info-box-background);
+}
+
+/* ----- SMALL BOXES (numbers) ------ */
+
+.stat-number {
+    font-family: "Lora", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* ----- CONTINUE WRITING ------ */
+
+.recent-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recent-list li + li {
+    border-top: 1px solid var(--divider);
+}
+
+.recent-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    text-decoration: none;
+}
+
+.recent-title {
+    color: var(--heading);
+    font-family: "Inter", sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.recent-meta {
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.recent-link:hover .recent-title {
     text-decoration: underline;
+}
+
+/* ----- FROM YOUR ATLAS ------ */
+
+.featured-type {
+    margin: 0 0 0.25rem 0;
+    color: var(--secondary-text);
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.featured-title {
+    margin: 0 0 0.75rem 0;
+    color: var(--heading);
+    font-family: "Lora", serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.featured-excerpt {
+    margin: 0;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+
+.dashboard-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5815rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
 }
 
+.dashboard-button--primary {
+    background: var(--button-primary);
+    color: var(--button-primary-text);
+}
 
+.dashboard-button--primary:hover {
+    filter: brightness(1.08);
+}
+
+.dashboard-button--secondary {
+    background: var(--button-secondary);
+    border-color: var(--button-secondary-border);
+    color: var(--button-secondary-text);
+}
+
+.dashboard-button--secondary:hover {
+    border-color: var(--button-primary);
+}
+
+/* ----- LOADING, ERROR AND THE EMPTY ATLAS ------ */
+
+.dashboard-message {
+    grid-column: span 12;
+    margin: 0;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.9375rem;
+}
+
+.dashboard-empty {
+    grid-column: span 12;
+    padding: 2.5rem 1.5rem;
+    border: 2px dashed var(--dashboard-info-box-border);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.dashboard-empty h2 {
+    margin: 0 0 0.5rem 0;
+    color: var(--heading);
+    font-family: "Lora", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.dashboard-empty p {
+    margin: 0 0 1.5rem 0;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.9375rem;
+}
+
+.dashboard-empty-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+/* ----- SMALLER SCREENS ------ */
+
+@media (max-width: 1100px) {
+    .bento-small { grid-column: span 4; }   /* three per row */
+}
+
+@media (max-width: 900px) {
+    .bento-hero,
+    .bento-side,
+    .bento-medium { grid-column: span 12; }
+}
+
+@media (max-width: 600px) {
+    .bento-small { grid-column: span 6; }   /* two per row */
+
+    .notification-box--open {
+        width: min(360px, 80vw);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bento-tile,
+    .quick-add-button {
+        transition: none;
+    }
+}
