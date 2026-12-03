@@ -7,6 +7,8 @@ import PopUp from "../../components/popUp/PopUp.jsx";
 import { useFetch } from "../../hooks/useFetch.js"; // din egen hook
 import { getCurrentUser } from "../../api/CurrentUser.js";
 import { getChapters } from "../../api/Chapters.js";
+import { Link } from "react-router-dom";
+
 
 
 
@@ -72,12 +74,16 @@ function YourPage() {
             <div className="your-page-main-content">
               <p>{mockUser.intro}</p>
 
-              {chapters.map((chapters) => (
-                <section key={chapters.id}>
-                  <h1>{chapters.title}</h1>
-                  <p>{chapters.content}</p>
-                </section>
-              ))}
+              {[...chapters]
+                .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+                .map((chapter) => (
+                  <section key={chapter.id}>
+                    <h2>
+                      <Link to={`/detail/chapter/${chapter.id}`}>{chapter.title}</Link>
+                    </h2>
+                    <p>{chapter.content}</p>
+                  </section>
+                ))}
             </div>
           </div>
 
@@ -102,7 +108,7 @@ function YourPage() {
               <div className="all-chapters-section">
                 {chapters.map((chapters) => (
                   <section key={chapters.id}>
-                    <hp className="all-chapters-box-info">• {chapters.title}</hp>
+                    <Link to={`/detail/chapter/${chapters.id}`} className="all-chapters-box-info">• {chapters.title}</Link>
                   </section>
                 ))}
               </div>
