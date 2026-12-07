@@ -1,7 +1,10 @@
 import "./ProfileBox.css"
 
-
-function ProfileBox({title, description, icon,toggler,size}) {
+// En boks på profilsiden.
+//   title, description, icon   overskrift, forklaring og ikon øverst
+//   size                       "hero" (hel række) eller "regular" (halv række)
+//   children                   boksens indhold under delelinjen (formularer, knapper …)
+function ProfileBox({title, description, icon, size = "regular", children}) {
 
     return (
 
@@ -10,11 +13,9 @@ function ProfileBox({title, description, icon,toggler,size}) {
             <div className="profile-header-container">
                 <div className="profile-box-header">
                     <div className="profile-svg">{icon}</div>
-                    <h1 className="profile-box-title">{title}</h1>
+                    <h2 className="profile-box-title">{title}</h2>
                 </div>
-                <div className="profile-box-buttons">
-                    {toggler}
-                </div>
+            
             </div>
 
 
@@ -24,7 +25,7 @@ function ProfileBox({title, description, icon,toggler,size}) {
                 <span className="profile-divider-line"/>
             </div>
 
-
+            {children && <div className="profile-box-content">{children}</div>}
 
         </div>
     )

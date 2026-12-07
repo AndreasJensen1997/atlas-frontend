@@ -1,0 +1,98 @@
+/* The box itself. Where it sits on the page is decided by DetailLayout. */
+.detail-box {
+  border-radius: 14px;
+  background: rgba(177, 123, 83, 0.1);
+  text-align: left;
+  padding-bottom: 20px;
+  overflow: hidden;
+}
+
+/* ----- PICTURE ------ */
+
+.detail-box-image {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover; /* prevents stretching/distortion */
+}
+
+/* Shown when there is no picture */
+.detail-box-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 10rem;
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+  font-family: "Lora", serif;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+/* ----- INFO ------ */
+
+.detail-box-info {
+  display: flex;
+  flex-direction: column;
+  width: 85%;
+  margin: 0 auto;
+}
+
+.detail-box-name {
+  color: var(--heading);
+  font-family: Lora, serif;
+  font-size: 1.55rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-align: left;
+  margin: 1.2rem 0 0.8rem 0;
+  overflow-wrap: anywhere;
+}
+
+/* ----- LABEL / VALUE ROWS ------ */
+
+.detail-box-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: 14px;
+}
+
+.detail-box-label {
+  color: var(--subtitle);
+  font-family: Inter, sans-serif;
+  font-size: 0.65625rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.detail-box-value {
+  margin: 4px 0 0 0;
+  color: var(--subtitle);
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ----- DIVIDER (above the extra content) ------ */
+
+.detail-box-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.detail-box-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--divider);
+}

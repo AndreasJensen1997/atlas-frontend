@@ -1,8 +1,14 @@
 import {useRef} from "react";
 import "./PopUp.css";
-import PageTransition from "../PageTransition/PageTransition.jsx";
+import { Link } from "react-router-dom";
 
-function PopUp({text, title, children}) {
+
+// text, title   what the dialog says
+// children      what the user clicks to open it
+// returnPath    (optional) Confirm simply goes to this page
+// action        (optional) a function that runs when the user confirms
+//               If it does something that takes time (like deleting), let IT do the navigating.
+function PopUp({text, title, children, returnPath, action}) {
     const dialogRef = useRef(null);
 
     const openDialog = () => {
@@ -11,6 +17,12 @@ function PopUp({text, title, children}) {
 
     const closeDialog = () => {
         dialogRef.current.close();
+    };
+
+    // Close the dialog first, so an error message behind it can be seen, then run the action.
+    const handleConfirm = () => {
+        closeDialog();
+        action?.();
     };
 
     return (
@@ -28,20 +40,21 @@ function PopUp({text, title, children}) {
                         </div>
 
                         <div className="pop-up-actions">
-                            <a
-                                className="pop-up-button pop-up-button-confirm"
-                                onClick={closeDialog}
-                            >
-                                Confirm
-                            </a>
+                            {returnPath ? (
+                                <Link to={returnPath} className="pop-up-button pop-up-button-confirm" onClick={handleConfirm}>
+                                    Confirm
+                                </Link>
+                            ) : (
+                                <a className="pop-up-button pop-up-button-confirm" onClick={handleConfirm}>
+                                    Confirm
+                                </a>
+                            )}
                             <a
                                 className="pop-up-button pop-up-button-cancel"
                                 onClick={closeDialog}
                             >
                                 Cancel
                             </a>
-
-
                         </div>
 
                     </div>

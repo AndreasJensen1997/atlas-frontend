@@ -1,0 +1,49 @@
+/* Only what is different from the create page. The rest comes from CreateForm.css. */
+
+.edit-form-danger {
+    /* Red for the dangerous action. Belongs only to this section. */
+    --edit-danger: #b3402f;
+    --edit-danger-text: #fbf8f3;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--divider);
+}
+
+[data-theme="dark"] .edit-form-danger {
+    --edit-danger: #d8604d;
+    --edit-danger-text: #211812;
+}
+
+.edit-form-danger h2 {
+    margin: 0 0 0.25rem 0;
+    color: var(--heading);
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.edit-form-danger p {
+    margin: 0;
+    max-width: 32rem;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.create-form-button--danger {
+    background: transparent;
+    border-color: var(--edit-danger);
+    color: var(--edit-danger);
+}
+
+.create-form-button--danger:hover {
+    background: var(--edit-danger);
+    color: var(--edit-danger-text);
+}

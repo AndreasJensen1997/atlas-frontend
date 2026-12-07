@@ -1,3 +1,112 @@
-.chapters-test{
-    grid-column: span 17;
+.chapters-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3%;
+  gap: 20px;
+  width: 90%;
+  justify-self: center;
+}
+
+.chapters-header-and-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.chapters-page-title {
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 2.125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-align: left;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.title-and-edit-grid{
+display: flex;
+justify-content: space-between;
+
+}
+
+.chapters-page-subtitle {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  text-align: left;
+  margin-top: 5px;
+}
+
+.chapters-add-button{
+    display: inline-flex;
+    padding: 0.79781rem 1.263rem;
+    justify-content: center;
+    align-items: center;
+    gap: 0.46519rem;
+    border-radius: 0.5815rem;
+    background: #B17B53;
+    color: #FBF8F3;
+    font-family: Inter;
+    font-size: 0.91413rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+
+
+.chapters-search-bar {
+    display: flex;
+    flex-direction: row;
+    margin-right: auto;
+    align-self: center;
+    align-items: center;
+    width: 40%;
+    padding: 1px 15px;
+    background: var(--dashboard-info-box-background);
+    border: 2px solid transparent;
+    border-radius: 11px;
+    font-family: "Inter", sans-serif;
+    font-size: clamp(14px, 3vw, 18px);
+    box-sizing: border-box;
+    box-shadow: var(--dashboard-shadow-box);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
+}
+
+
+.chapters-search-input::placeholder {
+    color: var(--placeholder);
+    opacity: 0.7;
+}
+
+.chapters-search-bar:focus-within {
+    border-color: var(--dashboard-info-box-border);
+
+}
+
+.chapters-search-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: clamp(14px, 3vw, 18px);
+    color: var(--placeholder);
+    box-sizing: border-box;
+    background: transparent;
+
+}
+
+
+
+
+/* ----- CHAPTERS GRID ------ */ 
+
+.chapters-grid{
+    display: grid;
+    grid-template-columns: repeat(4) 1fr;
 }
