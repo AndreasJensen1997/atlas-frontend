@@ -44,7 +44,7 @@ jobs:
         run: |
           # Define SSH connection info
           SSH_USER="jetty"
-          APP_NAME="atlas"
+          APP_NAME="atlas-app"
           REMOTE_PATH="/home/jetty/deployment/site/$APP_NAME/"
 
           # Sync build output to the Droplet using rsync
