@@ -1,0 +1,641 @@
+/* =========================================================
+   ZEN GARDEN PAGE
+   Header / Garden-vælger (12) / Haven (8) + Vandring (4) / Dine haver (12)
+
+   Haven er et "tørt landskab" (karesansui): revet sand med
+   sten, lanterner og træer som man kan gå forbi én ad gangen.
+   Hver type minde har sit eget symbol:
+     story = klippe   memory = lanterne   artifact = stenstabel
+     person = kirsebærtræ   place = torii-port
+   ========================================================= */
+
+.zengarden-page-grid {
+  display: grid;
+  width: 85%;
+  justify-self: center;
+  margin-top: 3%;
+  margin-bottom: 3rem;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: auto;
+  gap: 20px;
+  box-sizing: border-box;
+
+  /* farver til haven, afledt af temaet */
+  --sand: color-mix(in srgb, var(--dashboard-info-box-background) 78%, #cdb88e);
+  --rake: color-mix(in srgb, var(--heading) 7%, transparent);
+  --stone: #8c877d;
+  --stone-light: rgba(255, 255, 255, 0.3);
+  --stone-shade: rgba(0, 0, 0, 0.2);
+  --moss: #6f8a52;
+  --torii: #c8553d;
+  --glow: #f2c46d;
+  --blossom: #e9a3b8;
+}
+
+/* ===== HEADER ===== */
+
+.zengarden-header {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  text-align: left;
+}
+
+.zengarden-title {
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: normal;
+  text-align: left;
+}
+
+.zengarden-introduction {
+  margin: 0 0 20px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* ===== DEL: kort-udseende ===== */
+
+.zengarden-card,
+.zengarden-mini {
+  background: var(--dashboard-info-box-background);
+  border: 1px solid var(--dashboard-info-box-border);
+  border-radius: 18px;
+  box-shadow: var(--dashboard-shadow-box);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.zengarden-label {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ===== GARDEN-VÆLGER ===== */
+
+.zengarden-picker {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zengarden-garden-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.zengarden-garden-chip span {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--divider);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.zengarden-garden-chip:hover {
+  border-color: var(--button-primary);
+  color: var(--heading);
+}
+
+.zengarden-garden-chip--active {
+  background: var(--button-primary);
+  border-color: var(--button-primary);
+  color: var(--button-primary-text);
+}
+
+.zengarden-garden-chip--active span {
+  background: color-mix(in srgb, var(--button-primary-text) 25%, transparent);
+}
+
+.zengarden-garden-chip--new {
+  border-style: dashed;
+}
+
+/* ===== HAVEN ===== */
+
+.zengarden-stage {
+  grid-column: span 8;
+  position: relative;
+  min-height: 540px;
+  border-radius: 22px;
+  border: 1px solid var(--dashboard-info-box-border);
+  box-shadow: var(--dashboard-shadow-box), inset 0 0 90px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  text-align: left;
+
+  /* revet sand: fine vandrette riller + en blød lysplet */
+  background:
+    radial-gradient(70% 55% at 50% 40%, rgba(255, 255, 255, 0.18), transparent 70%),
+    repeating-linear-gradient(0deg, var(--rake) 0 1px, transparent 1px 9px),
+    var(--sand);
+}
+
+.zengarden-stage-label {
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  z-index: 3;
+}
+
+/* den stiplede sti (hver prik = en sten at træde på) */
+.zengarden-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.zengarden-path path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--stone) 70%, transparent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 24;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ===== ELEMENTERNE I HAVEN ===== */
+
+.zengarden-item {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1;
+}
+
+.zengarden-item svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.22));
+}
+
+.zengarden-item:hover,
+.zengarden-item:focus-visible {
+  transform: translate(-50%, calc(-50% - 6px));
+  z-index: 5;
+  outline: none;
+}
+
+.zengarden-item--active svg {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--glow) 60%, transparent))
+          drop-shadow(0 6px 5px rgba(0, 0, 0, 0.22));
+}
+
+/* størrelser: procent af havens bredde, så alt skalerer sammen */
+.zengarden-item--boulder { width: 17%; }
+.zengarden-item--lantern { width: 7.5%; }
+.zengarden-item--cairn   { width: 8.5%; }
+.zengarden-item--torii   { width: 12%; }
+.zengarden-item--sakura  { width: 15%; }
+
+/* ringene i sandet rundt om hver sten */
+.zengarden-ripple {
+  position: absolute;
+  left: 50%;
+  bottom: -14%;
+  width: 230%;
+  aspect-ratio: 2.4;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at center,
+    transparent 0 14%, color-mix(in srgb, var(--heading) 11%, transparent) 14% 15.5%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  pointer-events: none;
+}
+
+/* hover-label */
+.zengarden-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: max-content;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--navbar-background-color);
+  color: var(--heading-reverse);
+  text-align: left;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+.zengarden-tip b {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.zengarden-tip small {
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+
+.zengarden-item:hover .zengarden-tip,
+.zengarden-item:focus-visible .zengarden-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ===== TEGNINGERNES FARVER (SVG-klasser) ===== */
+
+.zg-stone-body  { fill: var(--stone); }
+.zg-stone-light { fill: var(--stone-light); }
+.zg-stone-shade { fill: var(--stone-shade); }
+.zg-moss        { fill: var(--moss); opacity: 0.85; }
+.zg-torii       { fill: var(--torii); }
+.zg-torii--dark { fill: color-mix(in srgb, var(--torii) 70%, black); }
+.zg-trunk       { fill: #6b4f3a; }
+.zg-blossom         { fill: var(--blossom); opacity: 0.95; }
+.zg-blossom--light  { fill: color-mix(in srgb, var(--blossom) 60%, white); }
+.zg-blossom--deep   { fill: color-mix(in srgb, var(--blossom) 75%, #c0527a); }
+
+/* lanternens lys: blødt flimren */
+.zg-lantern-light {
+  fill: var(--glow);
+  animation: zg-flicker 4.5s ease-in-out infinite;
+}
+
+@keyframes zg-flicker {
+  0%, 100% { opacity: 0.95; }
+  45%      { opacity: 0.72; }
+  60%      { opacity: 1; }
+}
+
+/* ===== SIDE ===== */
+
+.zengarden-side {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.zengarden-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 26px;
+}
+
+/* vandring */
+
+.zengarden-stop {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zengarden-stop-count {
+  color: var(--button-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.zengarden-stop-title {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.zengarden-stop-meta {
+  margin: 0;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+.zengarden-stop-text {
+  margin: 10px 0 0;
+  color: color-mix(in srgb, var(--heading) 82%, transparent);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.zengarden-dots {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zengarden-dot {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--divider);
+}
+
+.zengarden-dot--done {
+  background: color-mix(in srgb, var(--button-primary) 55%, transparent);
+}
+
+.zengarden-dot--active {
+  background: var(--button-primary);
+}
+
+.zengarden-stroll-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.zengarden-stroll-actions .zengarden-button {
+  flex: 1;
+  justify-content: center;
+}
+
+/* knapper */
+
+.zengarden-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.zengarden-button:hover {
+  transform: translateY(-2px);
+}
+
+.zengarden-button:active {
+  transform: translateY(0);
+}
+
+.zengarden-button--primary {
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--button-primary) 35%, transparent);
+}
+
+.zengarden-button--secondary {
+  background: var(--button-secondary);
+  border: 1px solid var(--button-secondary-border);
+  color: var(--button-secondary-text);
+}
+
+.zengarden-button--full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* signaturforklaring */
+
+.zengarden-legend {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zengarden-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.zengarden-legend-item:first-child {
+  border-top: none;
+}
+
+.zengarden-legend-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--sand);
+}
+
+.zengarden-legend-name {
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.zengarden-legend-note {
+  margin-right: auto;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+}
+
+.zengarden-legend-count {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ===== DINE HAVER ===== */
+
+.zengarden-gardens {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.zengarden-section-title {
+  margin: 0 0 14px;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.zengarden-gardens-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.zengarden-mini {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.zengarden-mini:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--dashboard-shadow-box-hover);
+  border-color: var(--button-primary);
+}
+
+/* lille forhåndsvisning af en have: sand med tre sten */
+.zengarden-mini-art {
+  position: relative;
+  height: 96px;
+  background:
+    repeating-linear-gradient(0deg, var(--rake) 0 1px, transparent 1px 8px),
+    var(--sand);
+}
+
+.zengarden-mini-art span {
+  position: absolute;
+  border-radius: 50% 50% 46% 46%;
+  background: var(--stone);
+  box-shadow: inset 0 -5px 0 var(--stone-shade), 0 5px 6px rgba(0, 0, 0, 0.2);
+}
+
+.zengarden-mini-art span:nth-child(1) { left: 18%; top: 40%; width: 26px; height: 20px; }
+.zengarden-mini-art span:nth-child(2) { left: 46%; top: 26%; width: 40px; height: 30px; }
+.zengarden-mini-art span:nth-child(3) { left: 72%; top: 52%; width: 20px; height: 15px; }
+
+.zengarden-mini-art--two span:nth-child(1) { left: 12%; top: 50%; background: var(--blossom); box-shadow: 0 5px 6px rgba(0, 0, 0, 0.18); }
+.zengarden-mini-art--two span:nth-child(2) { left: 40%; top: 30%; background: color-mix(in srgb, var(--blossom) 60%, white); box-shadow: 0 5px 6px rgba(0, 0, 0, 0.18); }
+.zengarden-mini-art--two span:nth-child(3) { left: 70%; top: 46%; background: var(--blossom); box-shadow: 0 5px 6px rgba(0, 0, 0, 0.18); }
+
+.zengarden-mini-art--three span:nth-child(1) { left: 24%; top: 34%; }
+.zengarden-mini-art--three span:nth-child(2) { left: 52%; top: 48%; width: 30px; height: 22px; }
+.zengarden-mini-art--three span:nth-child(3) { left: 76%; top: 28%; background: var(--moss); }
+
+.zengarden-mini-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px 18px;
+}
+
+.zengarden-mini-title {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.zengarden-mini-text {
+  margin: 0;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+.zengarden-mini-count {
+  margin-top: 6px;
+  color: var(--button-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.zengarden-mini--new {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 190px;
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  color: var(--subtitle);
+  cursor: pointer;
+}
+
+.zengarden-mini-plus {
+  font-family: "Inter", sans-serif;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.zengarden-mini-newtext {
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVT ===== */
+
+@media (max-width: 1100px) {
+  .zengarden-stage,
+  .zengarden-side {
+    grid-column: 1 / -1;
+  }
+
+  .zengarden-gardens-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .zengarden-page-grid {
+    width: 92%;
+  }
+
+  .zengarden-stage {
+    min-height: 380px;
+  }
+
+  .zengarden-gardens-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zg-lantern-light {
+    animation: none;
+  }
+}

@@ -8,7 +8,6 @@ import {ApiError} from "../../api/Client.js";
 function LoginForm() {
 
     const navigate = useNavigate();
-
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");

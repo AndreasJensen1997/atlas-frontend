@@ -1,0 +1,526 @@
+/* =========================================================
+   FRAGMENTS PAGE
+   Header / Composer (7) + Recent (5) / All fragments (12, masonry)
+   Hver type har en "tone" (--tone), som styrer farven på prikker,
+   tags og kanter. Den sættes én gang pr. type og bruges overalt.
+   ========================================================= */
+
+.fragments-page-grid {
+  display: grid;
+  width: 85%;
+  justify-self: center;
+  margin-top: 3%;
+  margin-bottom: 3rem;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: auto;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* ===== HEADER ===== */
+
+.fragments-header {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  text-align: left;
+}
+
+.fragments-title {
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: normal;
+  text-align: left;
+}
+
+.fragments-introduction {
+  margin: 0 0 20px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* ===== TONER: én farve pr. type ===== */
+
+.fragments-type--thought, .fragments-timeline-item--thought, .fragments-note--thought { --tone: #6f8fd6; }
+.fragments-type--idea,    .fragments-timeline-item--idea,    .fragments-note--idea    { --tone: #d9a441; }
+.fragments-type--quote,   .fragments-timeline-item--quote,   .fragments-note--quote   { --tone: #b8708f; }
+.fragments-type--todo,    .fragments-timeline-item--todo,    .fragments-note--todo    { --tone: #5fa588; }
+.fragments-type--dream,   .fragments-timeline-item--dream,   .fragments-note--dream   { --tone: #8a78c9; }
+
+/* ===== DEL: kort-udseende ===== */
+
+.fragments-composer,
+.fragments-recents,
+.fragments-note {
+  background: var(--dashboard-info-box-background);
+  border: 1px solid var(--dashboard-info-box-border);
+  border-radius: 18px;
+  box-shadow: var(--dashboard-shadow-box);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ===== COMPOSER ===== */
+
+.fragments-composer {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 26px;
+}
+
+.fragments-composer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fragments-composer-label {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.fragments-composer-date {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+}
+
+/* type-knapperne */
+
+.fragments-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fragments-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.fragments-type-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.fragments-type:hover {
+  border-color: var(--tone);
+  color: var(--heading);
+  transform: translateY(-1px);
+}
+
+.fragments-type--active {
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  border-color: var(--tone);
+  color: var(--heading);
+}
+
+/* det store skrivefelt */
+
+.fragments-input {
+  width: 100%;
+  min-height: 220px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  resize: vertical;
+  border: 1px solid var(--input-field-border);
+  border-radius: 14px;
+  background: var(--input-field);
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fragments-input::placeholder {
+  color: var(--placeholder);
+  font-style: italic;
+}
+
+.fragments-input:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--input-focus) 18%, transparent);
+}
+
+.fragments-composer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fragments-counter {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+}
+
+.fragments-composer-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ===== KNAPPER ===== */
+
+.fragments-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fragments-button:hover {
+  transform: translateY(-2px);
+}
+
+.fragments-button:active {
+  transform: translateY(0);
+}
+
+.fragments-button--primary {
+  border: none;
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--button-primary) 35%, transparent);
+}
+
+.fragments-button--secondary {
+  background: var(--button-secondary);
+  border: 1px solid var(--button-secondary-border);
+  color: var(--button-secondary-text);
+}
+
+/* ===== RECENTS: tidslinje ===== */
+
+.fragments-recents {
+  grid-column: span 5;
+  padding: 24px 26px;
+}
+
+.fragments-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.fragments-section-title {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.fragments-link,
+.fragments-open {
+  color: var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fragments-link:hover,
+.fragments-open:hover {
+  text-decoration: underline;
+}
+
+.fragments-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+}
+
+/* den lodrette linje */
+.fragments-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--divider);
+  border-radius: 2px;
+}
+
+.fragments-timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background-color 0.18s ease;
+}
+
+.fragments-timeline-item:hover {
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+
+/* prikken på linjen */
+.fragments-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 17px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tone);
+  border: 3px solid var(--dashboard-info-box-background);
+  box-sizing: content-box;
+  transform: translateX(-3px);
+}
+
+.fragments-timeline-time {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+}
+
+.fragments-timeline-text {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* ===== ALL FRAGMENTS ===== */
+
+.fragments-all {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.fragments-all-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fragments-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--input-field);
+  color: var(--placeholder);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.fragments-search:focus-within {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--input-focus) 18%, transparent);
+}
+
+.fragments-search-input {
+  flex: 1;
+  padding: 11px 0;
+  border: none;
+  background: transparent;
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.fragments-search-input::placeholder {
+  color: var(--placeholder);
+}
+
+/* filter-faner */
+
+.fragments-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fragments-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.fragments-filter span {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--divider);
+  color: var(--subtitle);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.fragments-filter:hover {
+  color: var(--heading);
+  background: color-mix(in srgb, var(--heading) 6%, transparent);
+}
+
+.fragments-filter--active {
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.fragments-filter--active span {
+  background: color-mix(in srgb, var(--color-primary-text) 25%, transparent);
+  color: var(--color-primary-text);
+}
+
+/* masonry: CSS-spalter giver kort i forskellig højde uden JavaScript */
+
+.fragments-masonry {
+  column-count: 3;
+  column-gap: 20px;
+}
+
+.fragments-note {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 20px 22px;
+  break-inside: avoid;       /* et kort må ikke flækkes mellem to spalter */
+  border-top: 3px solid var(--tone);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fragments-note:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--dashboard-shadow-box-hover);
+}
+
+.fragments-note-tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: color-mix(in srgb, var(--tone) 75%, var(--heading));
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fragments-note-text {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.fragments-note-text--quote {
+  font-family: "Lora", serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.fragments-note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--divider);
+}
+
+.fragments-note-date {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+}
+
+/* ===== RESPONSIVT ===== */
+
+@media (max-width: 1100px) {
+  .fragments-composer,
+  .fragments-recents {
+    grid-column: 1 / -1;
+  }
+
+  .fragments-masonry {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .fragments-page-grid {
+    width: 92%;
+  }
+
+  .fragments-masonry {
+    column-count: 1;
+  }
+
+  .fragments-composer-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fragments-composer-actions {
+    justify-content: flex-end;
+  }
+
+  .fragments-search {
+    width: 100%;
+  }
+}

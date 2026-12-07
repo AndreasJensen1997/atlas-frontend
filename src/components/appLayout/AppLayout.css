@@ -1,41 +1,28 @@
 .app-layout {
+    --navbar-width: clamp(240px, 16vw, 300px);
+    --page-gap: 12px;
     display: grid;
-    grid-template-columns: repeat(20, 1fr);
+    grid-template-columns: var(--navbar-width) minmax(0, 1fr);
     min-height: 100vh;
-    align-items: start; /* 👈 stops the navbar column from stretching to content height */
+    align-items: start;
+    transition: grid-template-columns 0.25s ease;
+}
 
+.app-layout--compact {
+    --navbar-width: 84px;
 }
 
 .navbar-grid {
-    grid-column: span 3;
+    grid-column: 1; /* overstyrer "span 3" i Homepage.css */
     position: sticky;
     top: 0;
     height: 100vh;
-    overflow-y: auto;
-    scrollbar-gutter: stable; /* prevents layout jump when the scrollbar appears/disappears */
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE / old Edge */
-
-}
-
-
-.navbar-grid::-webkit-scrollbar {
-    display: none;              /* Chrome, Safari, new Edge */
+    padding: var(--page-gap) 0 var(--page-gap) var(--page-gap);
+    box-sizing: border-box;
 }
 
 .app-content {
-    grid-column: span 17;
+    grid-column: 2;
+    min-width: 0;
+    padding-bottom: var(--page-gap);
 }
-
-.app-layout--collapsed .app-content {
-    grid-column: span 20;
-}
-
-.show-navbar-icon{
-    margin-right: auto;
-}
-
-.show-navbar-icon:hover{
-cursor: pointer;
-}
-

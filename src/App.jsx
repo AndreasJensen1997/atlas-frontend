@@ -30,17 +30,29 @@ import MemoriesPage from "./pages/memoriesPage/MemoriesPage.jsx";
 import ArtifactsPage from "./pages/artifactsPage/ArtifactsPage.jsx";
 import PeoplePage from "./pages/peoplePage/PeoplePage.jsx";
 import PlacesPage from "./pages/placesPage/PlacesPage.jsx";
+import CreatePage from "./pages/CreatePage/CreatePage.jsx";
+import DetailPage from "./pages/DetailPage/DetailPage.jsx";
+import LandingPage from "./pages/LandingPage/LandingPage.jsx";
+import ProtectedRoute from "./components/protectedRoute/ProtectedRoute.jsx";
+import EditPage from "./pages/editPage/EditPage.jsx";
+import ActionCompletePage from "./pages/actionCompletePage/ActionCompletePage.jsx";
+import ReminiscePage from "./pages/reminiscePage/ReminiscePage.jsx";
+import FragmentsPage from "./pages/fragmentsPage/FragmentsPage.jsx";
+import TimeCapsulesPage from "./pages/timeCapsulesPage/TimeCapsulesPage.jsx";
 
 function App() {
     /* ===== USE STATES ===== */
-
     const [soundOn, setSoundOn] = useState(() => {
         const savedSound = localStorage.getItem("soundOn");
         return savedSound !== null ? JSON.parse(savedSound) : false;
     });
 
     const [currentTheme, setTheme] = useState(() => {
-        return localStorage.getItem("theme") || "light";
+        return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+    });
+
+    const [themeFamily, setThemeFamily] = useState(() => {
+        return localStorage.getItem("themeFamily") || "original";
     });
 
     const [currentLanguage, setLanguage] = useState(() => {
@@ -53,7 +65,6 @@ function App() {
     });
 
     /* ----- SIDE EFFECTS -----*/
-
     useEffect(() => {
         localStorage.setItem("soundOn", JSON.stringify(soundOn));
         localStorage.setItem("soundLevel", JSON.stringify(soundLevel));
@@ -61,8 +72,10 @@ function App() {
 
     useEffect(() => {
         localStorage.setItem("theme", currentTheme);
-        document.documentElement.setAttribute("data-theme", currentTheme);
-    }, [currentTheme]);
+        localStorage.setItem("themeFamily", themeFamily);
+        document.documentElement.setAttribute("data-mode", currentTheme);
+        document.documentElement.setAttribute("data-theme", themeFamily);
+    }, [currentTheme, themeFamily]);
 
     useEffect(() => {
         localStorage.setItem("language", currentLanguage);
@@ -70,28 +83,17 @@ function App() {
     }, [currentLanguage]);
 
     /* ===== RENDER ===== */
-
     return (
         <BrowserRouter>
             <ScrollToTop />
             <ScrollProgress />
-
             <Routes>
                 {/* ===== VALIDATION ===== */}
 
-                <Route
-                    path="/"
-                    element={
-                        <LoginPage
-                            soundOn={soundOn}
-                            setSoundOn={setSoundOn}
-                            currentTheme={currentTheme}
-                            setTheme={setTheme}
-                            soundLevel={soundLevel}
-                            setSoundLevel={setSoundLevel}
-                        />
-                    }
-                ></Route>
+                <Route path="/" element={<LandingPage soundOn={soundOn} setSoundOn={setSoundOn} currentTheme={currentTheme}
+                    setTheme={setTheme} soundLevel={soundLevel} setSoundLevel={setSoundLevel} />} />
+                <Route path="/login" element={<LoginPage soundOn={soundOn} setSoundOn={setSoundOn} currentTheme={currentTheme}
+                    setTheme={setTheme} soundLevel={soundLevel} setSoundLevel={setSoundLevel} />} />
                 <Route
                     path="/register"
                     element={
@@ -106,41 +108,6 @@ function App() {
                     }
                 ></Route>
 
-                {/* ===== MAIN PAGES ===== */}
-                <Route
-                    element={
-                        <AppLayout
-                            soundOn={soundOn}
-                            setSoundOn={setSoundOn}
-                            currentTheme={currentTheme}
-                            setTheme={setTheme}
-                            soundLevel={soundLevel}
-                            setSoundLevel={setSoundLevel}
-                            language={currentLanguage}
-                            setLanguage={setLanguage}
-                        />
-                    }
-                >
-                    <Route path="/home" element={<Homepage />} />
-                    <Route path="/your-page" element={<YourPage />} />
-                    <Route path="/chapters" element={<ChaptersPage />} />
-                    <Route path="/stories" element={<StoriesPage />} />
-                    <Route path="/memories" element={<MemoriesPage />} />
-                    <Route path="/artifacts" element={<ArtifactsPage />} />
-                    <Route path="/people" element={<PeoplePage />} />
-                    <Route path="/places" element={<PlacesPage />} />
-                    <Route path="/events" element={<ChaptersPage />} />
-                    <Route path="/friends" element={<ChaptersPage />} />
-                    <Route path="/timeline" element={<ChaptersPage />} />
-                    <Route path="/time-capsule" element={<ChaptersPage />} />
-                    <Route path="/fragments" element={<ChaptersPage />} />
-                    <Route path="/mpg" element={<MPGPage />} />
-                    <Route path="/zen-garden" element={<ZenGardenPage />} />
-                    <Route path="/reminisce" element={<ChaptersPage />} />
-                    <Route path="/settings" element={<SettingsPage />} />
-                    <Route path="/profile" element={<ProfilePage />} />
-                </Route>
-
                 {/* ===== INFORMATION PAGES ===== */}
                 <Route path="/faq" element={<FAQPage />} />
                 <Route path="/about" element={<AboutUsPage />} />
@@ -148,17 +115,62 @@ function App() {
                 <Route path="/contact" element={<ContactUsPage />} />
                 <Route path="/how-it-works" element={<HowItWorksPage />} />
 
-                {/* ===== ONBOARDING ===== */}
-                <Route
-                    path="/onboarding"
-                    element={
-                        <OnboardingPage
-                            soundOn={soundOn}
-                            setSoundOn={setSoundOn}
-                            soundLevel={soundLevel}
-                        />
-                    }
-                />
+                {/* ===== MAIN PAGES ===== */}
+                <Route element={<ProtectedRoute />}>
+                    <Route
+                        element={
+                            <AppLayout
+                                soundOn={soundOn}
+                                setSoundOn={setSoundOn}
+                                currentTheme={currentTheme}
+                                setTheme={setTheme}
+                                soundLevel={soundLevel}
+                                setSoundLevel={setSoundLevel}
+                                language={currentLanguage}
+                                setLanguage={setLanguage}
+                                themeFamily={themeFamily}
+                                setThemeFamily={setThemeFamily}
+                            />
+                        }
+                    >
+                        <Route path="/home" element={<Homepage />} />
+                        <Route path="/your-page" element={<YourPage />} />
+                        <Route path="/chapters" element={<ChaptersPage />} />
+                        <Route path="/stories" element={<StoriesPage />} />
+                        <Route path="/memories" element={<MemoriesPage />} />
+                        <Route path="/artifacts" element={<ArtifactsPage />} />
+                        <Route path="/people" element={<PeoplePage />} />
+                        <Route path="/places" element={<PlacesPage />} />
+                        <Route path="/events" element={<ChaptersPage />} />
+                        <Route path="/friends" element={<ChaptersPage />} />
+                        <Route path="/timeline" element={<ChaptersPage />} />
+                        <Route path="/time-capsule" element={<TimeCapsulesPage />} />
+                        <Route path="/fragments" element={<FragmentsPage />} />
+                        <Route path="/mpg" element={<MPGPage />} />
+                        <Route path="/zen-garden" element={<ZenGardenPage />} />
+                        <Route path="/settings" element={<SettingsPage />} />
+                        <Route path="/profile" element={<ProfilePage />} />
+                        <Route path="/create/:pageType" element={<CreatePage />} />
+                        <Route path="/detail/:pageType/:id" element={<DetailPage />} />
+                        <Route path="/edit/:pageType/:id" element={<EditPage />} />
+                        <Route path="/confirmation" element={<ActionCompletePage />} />
+                        <Route path="/reminisce" element={<ReminiscePage />} />
+
+                    </Route>
+
+
+                    {/* ===== ONBOARDING ===== */}
+                    <Route
+                        path="/onboarding"
+                        element={
+                            <OnboardingPage
+                                soundOn={soundOn}
+                                setSoundOn={setSoundOn}
+                                soundLevel={soundLevel}
+                            />
+                        }
+                    />
+                </Route>
 
                 {/* ===== ERROR 404 ===== */}
                 <Route path="*" element={<ErrorPage />} />

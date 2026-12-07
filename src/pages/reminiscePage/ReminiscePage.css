@@ -1,0 +1,459 @@
+/* =========================================================
+   REMINISCE PAGE
+   12-kolonners grid: header (12) / featured (8) + side (4) /
+   stats (12) / recently revisited (12)
+   ========================================================= */
+
+.reminisce-page-grid {
+  display: grid;
+  width: 85%;
+  justify-self: center;
+  margin-top: 3%;
+  margin-bottom: 3rem;
+  grid-template-columns: repeat(12, 1fr);
+  /* auto i stedet for 1fr: ellers bliver ALLE rækker lige høje som den højeste */
+  grid-auto-rows: auto;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* ===== HEADER (din egen) ===== */
+
+.reminisce-header {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  grid-column: 1 / -1;
+}
+
+.reminisce-title {
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 2.125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-align: left;
+}
+
+.reminisce-introduction {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* ===== DEL: kort-udseende (bruges af flere bokse) ===== */
+
+.reminisce-stage,
+.reminisce-card,
+.reminisce-stat,
+.reminisce-mini {
+  background: var(--dashboard-info-box-background);
+  border: 1px solid var(--dashboard-info-box-border);
+  border-radius: 18px;
+  box-shadow: var(--dashboard-shadow-box);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ===== FEATURED CARD ===== */
+
+.reminisce-stage {
+  grid-column: span 8;
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  overflow: hidden;
+  min-height: 380px;
+}
+
+/* venstre side: "billede"-feltet. Farveglød i stedet for rigtigt foto. */
+.reminisce-stage-art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  background:
+    radial-gradient(120% 80% at 0% 0%,
+      color-mix(in srgb, var(--color-primary) 55%, transparent), transparent 70%),
+    radial-gradient(100% 90% at 100% 100%,
+      color-mix(in srgb, var(--color-primary) 25%, var(--heading)), transparent 75%),
+    color-mix(in srgb, var(--color-primary) 18%, var(--dashboard-info-box-background));
+  overflow: hidden;
+}
+
+.reminisce-stage-glyph {
+  position: absolute;
+  right: 14px;
+  top: -28px;
+  font-family: "Lora", serif;
+  font-size: 15rem;
+  line-height: 1;
+  color: var(--color-primary-text);
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reminisce-stage-badge {
+  position: relative;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary-text) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary-text) 35%, transparent);
+  color: var(--color-primary-text);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reminisce-stage-body {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 30px;
+}
+
+.reminisce-stage-eyebrow {
+  margin: 0 0 8px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.reminisce-stage-title {
+  margin: 0 0 12px;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.reminisce-stage-excerpt {
+  margin: 0;
+  color: var(--color-text-body);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  text-align: left;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reminisce-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reminisce-meta-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-body);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+}
+
+.reminisce-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;      /* skubber knapperne ned i bunden */
+  padding-top: 24px;
+}
+
+/* ===== KNAPPER ===== */
+
+.reminisce-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.reminisce-button:hover {
+  transform: translateY(-2px);
+}
+
+.reminisce-button:active {
+  transform: translateY(0);
+}
+
+.reminisce-button--primary {
+  border: none;
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--button-primary) 35%, transparent);
+}
+
+.reminisce-button--secondary {
+  background: var(--button-secondary);
+  border: 1px solid var(--button-secondary-border);
+  color: var(--button-secondary-text);
+}
+
+/* ===== SIDE ===== */
+
+.reminisce-side {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reminisce-card {
+  padding: 22px 24px;
+}
+
+.reminisce-card-label {
+  margin: 0 0 14px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: left;
+}
+
+.reminisce-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reminisce-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-body);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.reminisce-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--heading);
+}
+
+.reminisce-chip--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.reminisce-card-hint {
+  margin: 14px 0 0;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.reminisce-day-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reminisce-day-item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--divider);
+}
+
+.reminisce-day-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.reminisce-day-year {
+  flex-shrink: 0;
+  min-width: 2.6rem;
+  color: var(--color-primary);
+  font-family: "Lora", serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.reminisce-day-text {
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+/* ===== STATS ===== */
+
+.reminisce-stats {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.reminisce-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px;
+}
+
+.reminisce-stat-number {
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.reminisce-stat-number small {
+  margin-left: 6px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.reminisce-stat-label {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+}
+
+/* ===== RECENTLY REVISITED ===== */
+
+.reminisce-recent {
+  grid-column: 1 / -1;
+}
+
+.reminisce-section-title {
+  margin: 8px 0 14px;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.reminisce-recent-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.reminisce-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.reminisce-mini:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--dashboard-shadow-box-hover);
+  border-color: var(--color-primary);
+}
+
+.reminisce-mini-type {
+  color: var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reminisce-mini-title {
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.reminisce-mini-date {
+  margin-top: 6px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+}
+
+/* ===== RESPONSIVT ===== */
+
+@media (max-width: 1100px) {
+  .reminisce-stage,
+  .reminisce-side {
+    grid-column: 1 / -1;
+  }
+
+  .reminisce-side {
+    flex-direction: row;
+  }
+
+  .reminisce-side > * {
+    flex: 1;
+  }
+
+  .reminisce-recent-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .reminisce-page-grid {
+    width: 92%;
+  }
+
+  .reminisce-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .reminisce-stage-art {
+    min-height: 120px;
+  }
+
+  .reminisce-side {
+    flex-direction: column;
+  }
+
+  .reminisce-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .reminisce-recent-row {
+    grid-template-columns: 1fr;
+  }
+}

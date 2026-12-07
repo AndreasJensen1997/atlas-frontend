@@ -109,7 +109,7 @@ html::-webkit-scrollbar {
     display: none; /* Chrome, Safari, Edge */
 }
 
-[data-theme="dark"] {
+[data-theme="original"][data-mode="dark"] {
     --heading: #EDE4D3;
     --heading-reverse:#EDE4D3 ;
     --subtitle: #A9987F;
@@ -150,7 +150,7 @@ html::-webkit-scrollbar {
     --divider-text: #A9987F;
 
     /*DASHBOARD INFO BOXES*/
-    --dashboard-info-box-background: #2E241B;
+    --dashboard-info-box-background:rgba(177, 123, 83, 0.1);
     --long-dashboard-info-box-background:#B17B53;
     --long-dashboard-info-box-text:#FBF8F3;
     --dashboard-info-box-border: #4A3B2C;
@@ -184,130 +184,182 @@ html::-webkit-scrollbar {
 
 }
 
-/*DARK MODERN THEME*/
-[data-theme="modern"] {
-    /* =========================
-       MODERN THEME
-       ========================= */
+/* ---------- MODERN, LIGHT ---------- */
+[data-theme="modern"][data-mode="light"] {
+    /* glas-opskrift */
+    --glass-blur: 22px;
+    --glass-saturate: 180%;
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    --app-backdrop:
+        radial-gradient(60rem 40rem at 8% -10%, rgba(10, 132, 255, 0.16), transparent 60%),
+        radial-gradient(50rem 36rem at 105% 10%, rgba(175, 82, 222, 0.13), transparent 60%),
+        radial-gradient(46rem 34rem at 40% 115%, rgba(48, 209, 188, 0.12), transparent 60%);
 
     /* TEXT / FORM */
-    --heading: #17191C;
-    --heading-reverse: #F8F9FA;
+    --heading: #1D1D1F;
+    --heading-reverse: #F5F5F7;
+    --subtitle: #6E6E73;
+    --input-field: rgba(255, 255, 255, 0.65);
+    --input-focus: #0A84FF;
+    --input-field-border: rgba(60, 60, 67, 0.16);
+    --placeholder: #98989F;
+    --label: #515154;
 
-    --subtitle: #66707A;
+    /* NAVBAR: mørkt, frostet glas (lys tekst virker uændret) */
+    --navbar-background-color: #1C1C21;
+    --navbar-glass: rgba(28, 28, 33, 0.86);
+    --navbar-search-field: rgba(255, 255, 255, 0.09);
+    --navbar-search-field-text: #F5F5F7;
+    --navbar-search-field-placeholder: #98989F;
+    --navbar-section-title: #A1A1A8;
 
-    --input-field: #FFFFFF;
-    --input-focus: #5B7CFA;
-    --input-field-border: #D9DEE5;
+    /* POPUP */
+    --pop-up-background: rgba(255, 255, 255, 0.78);
+    --pop-up-border: rgba(255, 255, 255, 0.7);
+    --pop-up-title: #1D1D1F;
+    --pop-up-subtitle: #6E6E73;
+    --secondary-text: #0A84FF;
+    --terms-and-conditions: #98989F;
 
-    --placeholder: #9AA3AD;
-    --label: #4F5964;
-
-
-    /* =========================
-       NAVBAR
-       ========================= */
-
-    --navbar-background-color: #17191C;
-    --navbar-search-field: #24282D;
-    --navbar-search-field-text: #F1F3F5;
-    --navbar-search-field-placeholder: #89929C;
-    --navbar-section-title: #9AA3AD;
-
-
-    /* =========================
-       POPUP
-       ========================= */
-
-    --pop-up-background: #FFFFFF;
-    --pop-up-border: #E1E5EA;
-
-    --pop-up-title: #17191C;
-    --pop-up-subtitle: #66707A;
-
-    --secondary-text: #5B7CFA;
-    --terms-and-conditions: #8A939D;
-
-
-    /* =========================
-       BUTTONS
-       ========================= */
-
-    --button-primary: #5B7CFA;
+    /* BUTTONS */
+    --button-primary: #0A84FF;
     --button-primary-text: #FFFFFF;
+    --button-secondary: rgba(255, 255, 255, 0.6);
+    --button-secondary-border: rgba(60, 60, 67, 0.16);
+    --button-secondary-text: #3A3A3F;
 
-    --button-secondary: #F5F6F7;
-    --button-secondary-border: #D9DEE5;
-    --button-secondary-text: #3E464F;
+    /* DASHBOARD INFO BOXES */
+    --dashboard-info-box-background: rgba(255, 255, 255, 0.58);
+    --long-dashboard-info-box-background: rgba(28, 28, 33, 0.82);
+    --long-dashboard-info-box-text: #F5F5F7;
+    --dashboard-info-box-border: rgba(255, 255, 255, 0.75);
+    --notification-box: rgba(10, 132, 255, 0.10);
 
+    /* DIVIDER */
+    --divider: rgba(60, 60, 67, 0.12);
+    --divider-text: #6E6E73;
 
-    /* =========================
-       DASHBOARD INFO BOXES
-       ========================= */
-
-    --dashboard-info-box-background: #FFFFFF;
-
-    --long-dashboard-info-box-background: #17191C;
-    --long-dashboard-info-box-text: #F1F3F5;
-
-    --dashboard-info-box-border: #E1E5EA;
-
-    --notification-box: rgba(91, 124, 250, 0.08);
-
-
-    /* =========================
-       DIVIDER
-       ========================= */
-
-    --divider: #E1E5EA;
-    --divider-text: #66707A;
-
-
-    /* =========================
-       GENERAL COLORS
-       ========================= */
-
-    --background-color: #F5F6F7;
-
-    --color-bg-input: #FFFFFF;
-    --color-border: #D9DEE5;
-
-    --color-primary: #5B7CFA;
+    /* GENERAL */
+    --background-color: #EEF0F6;
+    --color-bg-input: rgba(255, 255, 255, 0.65);
+    --color-border: rgba(60, 60, 67, 0.16);
+    --color-primary: #0A84FF;
     --color-primary-text: #FFFFFF;
+    --color-text-heading: #1D1D1F;
+    --color-text-body: #6E6E73;
+    --color-text-inactive-tab: #98989F;
+    --color-link: #0A6FE0;
+    --color-secondary-border: rgba(60, 60, 67, 0.16);
+    --color-secondary-text: #3A3A3F;
 
-    --color-text-heading: #17191C;
-    --color-text-body: #66707A;
+    /* FOOTER */
+    --footer-headings: #1D1D1F;
+    --footer-paragraphs: #6E6E73;
+    --footer-icons: #0A84FF;
+    --footer-paragraph-hover: #0A84FF;
+    --footer-icon-hover: #1D1D1F;
 
-    --color-text-inactive-tab: #89929C;
-
-    --color-link: #4F6FE8;
-
-    --color-secondary-border: #D9DEE5;
-    --color-secondary-text: #3E464F;
-
-
-    /* =========================
-       FOOTER
-       ========================= */
-
-    --footer-headings: #17191C;
-    --footer-paragraphs: #66707A;
-
-    --footer-icons: #5B7CFA;
-    --footer-paragraph-hover: #5B7CFA;
-    --footer-icon-hover: #17191C;
-
-
-    /* =========================
-       SHADOWS
-       ========================= */
-
+    /* SHADOWS */
     --dashboard-shadow-box:
-            0 1px 2px rgba(0, 0, 0, 0.03),
-            0 4px 12px rgba(0, 0, 0, 0.04);
-
+        0 1px 1px rgba(0, 0, 0, 0.03),
+        0 8px 30px rgba(31, 38, 135, 0.08);
     --dashboard-shadow-box-hover:
-            0 2px 4px rgba(0, 0, 0, 0.04),
-            0 8px 24px rgba(0, 0, 0, 0.08);
+        0 2px 4px rgba(0, 0, 0, 0.04),
+        0 14px 40px rgba(31, 38, 135, 0.14);
+}
 
+/* ---------- MODERN, DARK ---------- */
+[data-theme="modern"][data-mode="dark"] {
+    --glass-blur: 24px;
+    --glass-saturate: 160%;
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --app-backdrop:
+        radial-gradient(55rem 38rem at 6% -8%, rgba(10, 132, 255, 0.22), transparent 60%),
+        radial-gradient(48rem 34rem at 105% 8%, rgba(175, 82, 222, 0.17), transparent 60%),
+        radial-gradient(44rem 32rem at 45% 115%, rgba(48, 209, 188, 0.11), transparent 60%);
+
+    --heading: #F5F5F7;
+    --heading-reverse: #F5F5F7;
+    --subtitle: #A1A1A8;
+    --input-field: rgba(255, 255, 255, 0.07);
+    --input-focus: #0A84FF;
+    --input-field-border: rgba(255, 255, 255, 0.12);
+    --placeholder: #7D7D85;
+    --label: #C7C7CC;
+
+    --navbar-background-color: #141418;
+    --navbar-glass: rgba(24, 24, 29, 0.66);
+    --navbar-search-field: rgba(255, 255, 255, 0.08);
+    --navbar-search-field-text: #F5F5F7;
+    --navbar-search-field-placeholder: #7D7D85;
+    --navbar-section-title: #A1A1A8;
+
+    --pop-up-background: rgba(34, 34, 40, 0.72);
+    --pop-up-border: rgba(255, 255, 255, 0.12);
+    --pop-up-title: #F5F5F7;
+    --pop-up-subtitle: #A1A1A8;
+    --secondary-text: #64B0FF;
+    --terms-and-conditions: #7D7D85;
+
+    --button-primary: #0A84FF;
+    --button-primary-text: #FFFFFF;
+    --button-secondary: rgba(255, 255, 255, 0.07);
+    --button-secondary-border: rgba(255, 255, 255, 0.12);
+    --button-secondary-text: #D1D1D6;
+
+    --dashboard-info-box-background: rgba(255, 255, 255, 0.055);
+    --long-dashboard-info-box-background: rgba(10, 132, 255, 0.85);
+    --long-dashboard-info-box-text: #FFFFFF;
+    --dashboard-info-box-border: rgba(255, 255, 255, 0.1);
+    --notification-box: rgba(10, 132, 255, 0.16);
+
+    --divider: rgba(255, 255, 255, 0.1);
+    --divider-text: #A1A1A8;
+
+    --background-color: #0B0B0F;
+    --color-bg-input: rgba(255, 255, 255, 0.07);
+    --color-border: rgba(255, 255, 255, 0.12);
+    --color-primary: #0A84FF;
+    --color-primary-text: #FFFFFF;
+    --color-text-heading: #F5F5F7;
+    --color-text-body: #A1A1A8;
+    --color-text-inactive-tab: #7D7D85;
+    --color-link: #64B0FF;
+    --color-secondary-border: rgba(255, 255, 255, 0.12);
+    --color-secondary-text: #D1D1D6;
+
+    --footer-headings: #F5F5F7;
+    --footer-paragraphs: #A1A1A8;
+    --footer-icons: #0A84FF;
+    --footer-paragraph-hover: #64B0FF;
+    --footer-icon-hover: #F5F5F7;
+
+    --dashboard-shadow-box: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 32px rgba(0, 0, 0, 0.35);
+    --dashboard-shadow-box-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- GLASS: kun for modern ---------- */
+
+/* gløden bag glasset */
+[data-theme="modern"] body {
+    background-image: var(--app-backdrop);
+    background-attachment: fixed;
+}
+
+/* selve glasset: blur + let highlight i kanten */
+[data-theme="modern"] :is(
+    .navbar-header-container, .navbar-scroll, .navbar-footer,
+    .overview-card, .overview-search-bar, .overview-filter,
+    .notification-dropdown, .profile-box-container, .memory-form__section,
+    .pop-up
+) {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    box-shadow: var(--glass-highlight), var(--dashboard-shadow-box);
+}
+
+/* navbaren bruger sin egen mørke glasfarve */
+[data-theme="modern"] :is(.navbar-header-container, .navbar-scroll, .navbar-footer) {
+    background: var(--navbar-glass);
+    border-color: rgba(255, 255, 255, 0.1);
 }

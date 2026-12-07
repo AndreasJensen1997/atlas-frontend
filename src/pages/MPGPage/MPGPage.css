@@ -1,21 +1,17 @@
-
-.mpg-page-grid {
-    display: grid;
+.mpg-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
     width: 85%;
-    margin: 3% auto 0 auto;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: 1fr;
-    gap: 20px;
-
-
+    margin: 3% auto 3rem auto;
+    text-align: left;
 }
+
+/* ----- HEADER ------ */
 
 .mpg-header {
     display: flex;
     flex-direction: column;
-    text-align: left;
-    grid-column: 1 / -1;
-
 }
 
 .mpg-title {
@@ -28,7 +24,6 @@
     text-align: left;
 }
 
-
 .mpg-introduction {
     color: var(--subtitle);
     font-family: "Inter", sans-serif;
@@ -37,19 +32,222 @@
     font-weight: 400;
     line-height: normal;
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 0;
 }
 
+/* ----- PROMPT TYPE (the buttons) ------ */
 
-.mpg-main-box {
-    background: var(--dashboard-info-box-background);
+.mpg-types {
     display: flex;
     flex-direction: column;
-    grid-column: 2 / 12; /* Starts at line 2 and spans across to line 12 */
-    height: 50vh;
-    padding: 2.75rem 3rem 2.5rem 3rem;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mpg-types-label,
+.mpg-recent-label {
+    margin: 0;
+    color: var(--secondary-text);
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.mpg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.mpg-chip {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--input-field-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mpg-chip:hover {
+    border-color: var(--button-primary);
+}
+
+.mpg-chip--active {
+    background: var(--button-primary);
+    border-color: var(--button-primary);
+    color: var(--button-primary-text);
+}
+
+/* ----- THE PROMPT CARD ------ */
+
+.mpg-card {
+    display: flex;
+    flex-direction: column;
     gap: 1.5rem;
     align-self: center;
+    box-sizing: border-box;
+    width: min(100%, 44rem);
+    padding: 2.75rem 3rem 2.5rem 3rem;
+    border: 1px solid var(--dashboard-info-box-border);
     border-radius: 1.125rem;
+    background: var(--dashboard-info-box-background);
     box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.10);
+}
+
+.mpg-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.mpg-badge {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--button-primary);
+    color: var(--button-primary-text);
+    font-family: "Inter", sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.mpg-meta {
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.78rem;
+    font-style: italic;
+}
+
+.mpg-prompt {
+    margin: 0;
+    color: var(--heading);
+    font-family: "Lora", serif;
+    font-size: 1.5625rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.mpg-error {
+    margin: 0;
+    color: #b3402f;
+    font-family: "Inter", sans-serif;
+    font-size: 0.8125rem;
+}
+
+[data-mode="dark"] .mpg-error {
+    color: #d8604d;
+}
+
+.mpg-divider {
+    height: 1px;
+    background: var(--divider);
+}
+
+.mpg-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.mpg-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mpg-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mpg-button--primary {
+    background: var(--button-primary);
+    color: var(--button-primary-text);
+}
+
+.mpg-button--primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.mpg-button--secondary {
+    background: transparent;
+    border-color: var(--button-primary);
+    color: var(--secondary-text);
+}
+
+.mpg-button--secondary:hover:not(:disabled) {
+    background: var(--notification-box);
+}
+
+/* ----- RECENTLY GENERATED ------ */
+
+.mpg-recent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mpg-recent-label {
+    color: var(--subtitle);
+    font-weight: 400;
+    letter-spacing: normal;
+    font-size: 0.78rem;
+}
+
+.mpg-recent-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.mpg-recent-chip {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--input-field-border);
+    border-radius: 999px;
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.78rem;
+}
+
+/* ----- SMALL SCREENS ------ */
+
+@media (max-width: 600px) {
+    .mpg-card {
+        padding: 1.75rem 1.25rem 1.5rem 1.25rem;
+    }
+
+    .mpg-prompt {
+        font-size: 1.25rem;
+    }
+
+    .mpg-card-actions .mpg-button {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mpg-chip {
+        transition: none;
+    }
 }

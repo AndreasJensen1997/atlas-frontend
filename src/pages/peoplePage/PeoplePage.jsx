@@ -1,22 +1,36 @@
 import Overview from "../../components/overview/Overview.jsx";
+import { useFetch } from "../../hooks/useFetch.js";
+import { getAll } from "../../api/resources.js";
 
-// Midlertidig mock-data. Erstattes med data fra API'et senere.
-const people = [
-    {id: 1, title: "Daniel", subtitle: "1997 - 2005", group: "Family", color: "#c9a99a"},
-    {id: 2, title: "Trine ", subtitle: "2005 - 2014", group: "Friends", color: "#7f9a96"},
-    {id: 3, title: "Jimmi", subtitle: "2012 - 2013", group: "Friends", color: "#b9876a"},
 
-];
+
+const COLORS = ["#c9a99a", "#7f9a96", "#b9876a", "#8fa27a", "#8e9fb3", "#b08a6e"];
+
+
+function toOverviewItem(person) {
+    return {
+        id: person.id,
+        name: person.name,
+        relation: person.relation,
+        color: COLORS[person.id % COLORS.length],
+    };
+}
 
 function PeoplePage() {
+    const { data: people, loading, error } = useFetch(() => getAll("/persons"), []);
+
+
     return (
         <Overview
+            pageType="person"
             title="People"
             subtitle="The people that shape your life"
             addLabel="+ Add person"
             searchPlaceholder="Search for a person"
             filters={["All", "Family", "Friends"]}
-            items={people}
+            items={people.map(toOverviewItem)}
+            loading={loading}
+            error={error}
         />
     );
 }
