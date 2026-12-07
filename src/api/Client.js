@@ -8,7 +8,7 @@ export class ApiError extends Error {
     }
 }
 
-export async function apiFetch(path, {method = "GET", body} = {}) {
+export async function apiFetch(path, { method = "GET", body } = {}) {
     const headers = {};
 
     if (body !== undefined) {
@@ -32,6 +32,10 @@ export async function apiFetch(path, {method = "GET", body} = {}) {
 
     if (!response.ok) {
         // Dit API svarer altid med { "error": "..." }
+        if (response.status === 401 && !path.startsWith("/auth/")) {
+            localStorage.removeItem("token");
+            window.location.assign("/login");
+        }
         throw new ApiError(response.status, data?.error ?? "Something went wrong");
     }
 

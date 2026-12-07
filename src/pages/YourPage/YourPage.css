@@ -123,6 +123,9 @@
   background: rgba(177, 123, 83, 0.1);
   text-align: left;
   padding-bottom: 20px;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
 }
 
 .profile-pic {

@@ -1,24 +1,51 @@
 .page-transition {
     width: 100%;
     min-height: 100%;
-
-    animation: page-enter 380ms ease-out;
+    animation: page-fade 280ms ease-out backwards;
 }
 
-@keyframes page-enter {
+@keyframes page-fade {
+    from { opacity: 0; }
+}
+
+/* Delene på siden: børn af sidens yderste element, undtagen gridsene
+   (de animerer i stedet deres egne børn). */
+.page-transition:not(.page-transition--simple) > :first-child > :not(.bento):not(.overview-grid):not(.settings-page-grid),
+
+/* Kortene inde i gridsene. Tilføj dine egne grid-klasser her. */
+.page-transition:not(.page-transition--simple) :is(.bento, .overview-grid, .settings-page-grid) > * {
+    animation: page-rise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc((var(--base, 0) + var(--i, 0)) * 55ms + 40ms);
+}
+
+/* Kort starter lidt efter header/toolbar over dem */
+.page-transition :is(.bento, .overview-grid, .settings-page-grid) > * {
+    --base: 3;
+}
+
+@keyframes page-rise {
     from {
         opacity: 0;
-        transform: translatex(-20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translatex(0);
+        transform: translateY(16px) scale(0.99);
     }
 }
 
+/* Rækkefølgen: element nr. n venter n trin */
+.page-transition :nth-child(1)  { --i: 0; }
+.page-transition :nth-child(2)  { --i: 1; }
+.page-transition :nth-child(3)  { --i: 2; }
+.page-transition :nth-child(4)  { --i: 3; }
+.page-transition :nth-child(5)  { --i: 4; }
+.page-transition :nth-child(6)  { --i: 5; }
+.page-transition :nth-child(7)  { --i: 6; }
+.page-transition :nth-child(8)  { --i: 7; }
+.page-transition :nth-child(9)  { --i: 8; }
+.page-transition :nth-child(10) { --i: 9; }
+.page-transition :nth-child(n + 11) { --i: 10; }
+
 @media (prefers-reduced-motion: reduce) {
-    .page-transition {
-        animation: none;
+    .page-transition,
+    .page-transition * {
+        animation: none !important;
     }
 }

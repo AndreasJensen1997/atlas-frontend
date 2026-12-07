@@ -1,0 +1,118 @@
+// One description per entity. The create form is drawn from this.
+//
+//   apiPath   where the backend lives   (used with apiFetch)
+//   listPath  where the page lives in the app (used with navigate / Cancel)
+//   fields    one entry per input. `name` must be EXACTLY the key the backend expects.
+//             required: true  = the backend rejects the request without it.
+
+const visibilityField = {
+    name: "visibility",
+    label: "VISIBILITY",
+    type: "select",
+    options: ["PRIVATE", "PUBLIC"],
+};
+
+const relationOptions = [
+    // Immediate family
+    "MOTHER", "FATHER", "SON", "DAUGHTER", "BROTHER", "SISTER", "HUSBAND", "WIFE",
+    // Extended family
+    "GRANDFATHER", "GRANDMOTHER", "GRANDSON", "GRANDDAUGHTER",
+    "GREAT_GRANDFATHER", "GREAT_GRANDMOTHER", "GREAT_GRANDSON", "GREAT_GRANDDAUGHTER",
+    "UNCLE", "AUNT", "COUSIN", "NEPHEW", "NIECE",
+    // In-laws and blended family
+    "MOTHER_IN_LAW", "FATHER_IN_LAW", "BROTHER_IN_LAW", "SISTER_IN_LAW", "SON_IN_LAW", "DAUGHTER_IN_LAW",
+    "STEPMOTHER", "STEPFATHER", "STEPSON", "STEPDAUGHTER", "STEPBROTHER", "STEPSISTER",
+    "HALF_BROTHER", "HALF_SISTER",
+    // Social and peer
+    "FRIEND", "BEST_FRIEND", "ACQUAINTANCE", "NEIGHBOR", "ROOMMATE", "CLASSMATE", "TEAMMATE",
+    // Professional
+    "COLLEAGUE", "BOSS", "EMPLOYEE", "MENTOR", "MENTEE", "TEACHER", "STUDENT", "ADVISOR", "CLIENT",
+    // Romantic and legal
+    "PARTNER", "FIANCE", "FIANCEE", "EX_PARTNER", "EX_SPOUSE", "GUARDIAN", "WARD",
+    "GODFATHER", "GODMOTHER", "GODCHILD",
+    "ADOPTIVE_PARENT", "ADOPTIVE_CHILD", "FOSTER_PARENT", "FOSTER_CHILD",
+];
+
+const formConfigs = {
+    chapter: {
+        apiPath: "/chapters",
+        listPath: "/chapters",
+        fields: [
+            { name: "title", label: "TITLE", type: "text", required: true },
+            { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
+            { name: "startDate", label: "START DATE", type: "date" },
+            { name: "endDate", label: "END DATE", type: "date" },
+            { name: "content", label: "DESCRIPTION", type: "textarea" },
+            visibilityField,
+        ],
+    },
+
+    story: {
+        apiPath: "/stories",
+        listPath: "/stories",
+        fields: [
+            { name: "title", label: "TITLE", type: "text", required: true },
+            { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
+            { name: "startDate", label: "START DATE", type: "date" },
+            { name: "endDate", label: "END DATE", type: "date" },
+            { name: "content", label: "DESCRIPTION", type: "textarea" },
+            visibilityField,
+        ],
+    },
+
+    memory: {
+        apiPath: "/memories",
+        listPath: "/memories",
+        fields: [
+            { name: "title", label: "TITLE", type: "text", required: true },
+            { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
+            { name: "date", label: "DATE", type: "date" },          // a memory has ONE date
+            { name: "content", label: "DESCRIPTION", type: "textarea" },
+            visibilityField,
+        ],
+    },
+
+    artifact: {
+        apiPath: "/artifacts",
+        listPath: "/artifacts",
+        fields: [
+            { name: "title", label: "TITLE", type: "text", required: true },
+            { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
+            // SPECIAL: the backend wants an object, { name: "Clothing" }, not a plain string.
+            // The form value is text, so it has to be wrapped before it is sent.
+            { name: "artifactType", label: "CATEGORY", type: "text" },
+            { name: "content", label: "DESCRIPTION", type: "textarea" },
+            visibilityField,
+        ],
+    },
+
+    person: {
+        apiPath: "/persons",    // the API says "persons" ...
+        listPath: "/people",    // ... but the page in the app is "/people"
+        fields: [
+            { name: "name", label: "NAME", type: "text", required: true },
+            { name: "subtitle", label: "SUBTITLE", type: "text" },
+            { name: "relation", label: "RELATION", type: "select", options: relationOptions },
+            { name: "content", label: "DESCRIPTION", type: "textarea" },
+            visibilityField,
+        ],
+    },
+
+    place: {
+        apiPath: "/places",
+        listPath: "/places",
+        fields: [
+            { name: "name", label: "NAME", type: "text", required: true },
+            { name: "subtitle", label: "SUBTITLE", type: "text" },
+            { name: "address", label: "ADDRESS", type: "text" },
+            { name: "city", label: "CITY", type: "text" },
+            { name: "country", label: "COUNTRY", type: "text" },
+            { name: "latitude", label: "LATITUDE", type: "number" },
+            { name: "longitude", label: "LONGITUDE", type: "number" },
+            { name: "content", label: "DESCRIPTION", type: "textarea" },
+            visibilityField,
+        ],
+    },
+};
+
+export default formConfigs;

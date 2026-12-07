@@ -8,6 +8,9 @@ import { useFetch } from "../../hooks/useFetch.js"; // din egen hook
 import { getCurrentUser } from "../../api/CurrentUser.js";
 import { getChapters } from "../../api/Chapters.js";
 import { Link } from "react-router-dom";
+import DetailLayout from "../../components/DetailLayout/DetailLayout.jsx";
+import DetailBox from "../../components/DetailBox/DetailBox.jsx";
+import { timeAgo } from "../../utils/dates.js";
 
 
 
@@ -16,7 +19,7 @@ const mockUser = {
   id: 1,
   name: "Andreas Jensen",
   email: "andreas@example.dk",
-  role: "USER",
+  role: "user",
 
   // Fields that do not exist in the API yet
   birthDate: "1997-09-15",
@@ -41,8 +44,7 @@ function YourPage() {
     error: chaptersError,
   } = useFetch(getChapters, []);
 
-  // 2. Handle loading and error BEFORE using currentUser.
-  //    (These must come after all hooks, never before them.)
+
   if (userLoading || chaptersLoading) return <p>Loading…</p>;
   if (userError || chaptersError)
     return <p role="alert">{userError || chaptersError}</p>;
@@ -51,59 +53,22 @@ function YourPage() {
   return (
     <>
       <PageTransition>
-        <div className="your-page-grid">
-          <div className="header-and-content">
-            <div className="your-page-header-container">
-              <div className="profile-header-and-edit-button-container">
-                <h1 className="your-page-title">{mockUser.name}</h1>
-                <PopUp
-                  title={"Are you sure?"}
-                  text="This action cannot be undone"
-                >
-                  <a className="profile-edit-button">Edit</a>
-                </PopUp>
-              </div>
-              <p className="your-page-introduction">
-                Your page · Last edited {mockUser.updatedAt}
-              </p>
-            </div>
-            <div className="your-page-divider">
-              <span className="your-page-divider-line" />
-            </div>
+        <DetailLayout
+          title={mockUser.name}
+          subtitle={"Your page • Last edited " + timeAgo(mockUser.updatedAt)}
+          id={mockUser.id}
+          aside={
+            <DetailBox
+              name={mockUser.name}
+              image={mockUser.profileImage || profilePic}
+              rows={[
+                { label: "BORN", value: mockUser.birthDate },
+                { label: "RESIDENCE", value: mockUser.residence },
+                { label: "EDUCATION", value: mockUser.education },
+              ]}
 
-            <div className="your-page-main-content">
-              <p>{mockUser.intro}</p>
+            >
 
-              {[...chapters]
-                .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
-                .map((chapter) => (
-                  <section key={chapter.id}>
-                    <h2>
-                      <Link to={`/detail/chapter/${chapter.id}`}>{chapter.title}</Link>
-                    </h2>
-                    <p>{chapter.content}</p>
-                  </section>
-                ))}
-            </div>
-          </div>
-
-          <div className="profile-box">
-            <img className="profile-pic" src={profilePic} />
-
-            <div className="profile-info">
-              <h1 className="profile-name">{mockUser.name}</h1>
-
-              <h2 className="profile-box-label">BORN</h2>
-              <hp className="profile-box-info">{mockUser.birthDate}</hp>
-
-              <h2 className="profile-box-label">RESIDENCE</h2>
-              <hp className="profile-box-info">{mockUser.residence}</hp>
-
-              <h2 className="profile-box-label">EDUCATION</h2>
-              <hp className="profile-box-info">{mockUser.education}</hp>
-              <div className="your-page-divider">
-                <span className="your-page-divider-line" />
-              </div>
               <h2 className="all-chapters-box-label">ALL CHAPTERS</h2>
               <div className="all-chapters-section">
                 {chapters.map((chapters) => (
@@ -112,10 +77,33 @@ function YourPage() {
                   </section>
                 ))}
               </div>
-            </div>
+
+            </DetailBox>
+          }
+
+
+        >
+          <div className="your-page-main-content">
+            <p>{mockUser.intro}</p>
+
+            {[...chapters]
+              .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
+              .map((chapter) => (
+                <section key={chapter.id}>
+                  <h2>
+                    <Link to={`/detail/chapter/${chapter.id}`}>{chapter.title}</Link>
+                  </h2>
+                  <p>{chapter.content}</p>
+                </section>
+              ))}
           </div>
-        </div>
-      </PageTransition>
+
+
+
+        </DetailLayout>
+
+
+      </PageTransition >
     </>
   );
 }

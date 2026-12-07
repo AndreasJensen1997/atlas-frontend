@@ -98,7 +98,6 @@ function OnboardingPage(props) {
 
                     {tutorialProgress === 7 && (
                         <PageTransition>
-
                             <CompletitionStep
                                 setActivePage={props.setActivePage}
                                 setTutorialProgress={setTutorialProgress}/>

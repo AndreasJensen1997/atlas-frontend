@@ -131,6 +131,7 @@
   font-weight: 400;
   line-height: 160%;
   overflow-wrap: anywhere;
+   white-space: pre-line;
 }
 
 /* ----- SMALL SCREENS: stack the box under the text ------ */

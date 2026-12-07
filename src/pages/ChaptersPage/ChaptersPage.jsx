@@ -1,5 +1,5 @@
 import Overview from "../../components/overview/Overview.jsx";
-import {getChapters} from "../../api/Chapters.js";
+import { getAll } from "../../api/resources.js";
 import {useFetch} from "../../hooks/useFetch.js";
 import {yearRange} from "../../utils/dates.js";
 
@@ -18,7 +18,7 @@ function toOverviewItem(chapter) {
 }
 
 function ChaptersPage() {
-    const {data: chapters, loading, error} = useFetch(getChapters, []);
+    const { data: chapters, loading, error } = useFetch(() => getAll("/chapters"), []);
 
     return (
         <Overview

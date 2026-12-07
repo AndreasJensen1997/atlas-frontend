@@ -8,7 +8,7 @@ function NotificationDropdown() {
             className="notification-dropdown"
         >
             <div className="notification-dropdown__header">
-                <h2>Notifications</h2>
+                <h2 className="notification-title">Notifications</h2>
             </div>
 
             <div className="notification-dropdown__content">

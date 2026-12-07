@@ -1,10 +1,42 @@
 import "./RegisterForm.css";
-import {Link} from "react-router-dom";
-
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { register, login } from "../../api/Auth.js";
+import { ApiError } from "../../api/Client.js";
 
 
 function RegisterForm() {
 
+    const navigate = useNavigate();
+
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [passwordCheck, setPasswordCheck] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+
+    async function handleSubmit(event) {
+        event.preventDefault(); // ellers genindlæser browseren siden
+        setError("");
+        setLoading(true);
+
+        try {
+            await register(name.trim(), email.trim(), password, passwordCheck);
+            const { token } = await login(email.trim(), password);
+            localStorage.setItem("token", token);
+            navigate("/onboarding");
+        } catch (err) {
+            if (err instanceof ApiError) {
+                setError(err.status === 409 ? "That email is already in use" : err.message);
+            } else {
+                setError("Could not reach the server. Try again.");
+            }
+        } finally {
+            setLoading(false);
+        }
+    }
 
     return (
         <div className="register-frame">
@@ -14,73 +46,88 @@ function RegisterForm() {
                 <p className="register-frame__subtitle">Start documenting your story</p>
             </div>
 
-            <form className="register-frame__form">
+            <form className="register-frame__form" onSubmit={handleSubmit}>
 
                 <div className="register-frame-form-inputs">
 
-                <div className="register-frame__field">
-                    <label className="register-frame__label" htmlFor="name">NAME</label>
-                    <input
-                        id="name"
-                        type="name"
-                        className="register-frame__input"
-                        placeholder="Jens Jensen"
-                    />
-                </div>
+                    <div className="register-frame__field">
+                        <label className="register-frame__label" htmlFor="name">NAME</label>
+                        <input
+                            id="name"
+                            type="text"
+                            className="register-frame__input"
+                            placeholder="Jens Jensen"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            autoComplete="name"
+                            required
+                        />
+                    </div>
 
-                <div className="register-frame__field">
-                    <label className="register-frame__label" htmlFor="email">EMAIL</label>
-                    <input
-                        id="email"
-                        type="email"
-                        className="register-frame__input"
-                        placeholder="dig@eksempel.dk"
-                    />
-                </div>
+                    <div className="register-frame__field">
+                        <label className="register-frame__label" htmlFor="email">EMAIL</label>
+                        <input
+                            id="email"
+                            type="email"
+                            className="register-frame__input"
+                            placeholder="dig@eksempel.dk"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="email"
+                            required
+                        />
+                    </div>
 
-                <div className="register-frame__field">
-                    <label className="register-frame__label" htmlFor="password">PASSWORD</label>
-                    <input
-                        id="password"
-                        type="password"
-                        className="register-frame__input"
-                        placeholder="••••••••"
-                    />
-                </div>
+                    <div className="register-frame__field">
+                        <label className="register-frame__label" htmlFor="password">PASSWORD</label>
+                        <input
+                            id="password"
+                            type="password"
+                            className="register-frame__input"
+                            placeholder="••••••••"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="new-password"
+                            required
+                        />
+                    </div>
 
-                <div className="register-frame__field">
-                    <label className="register-frame__label" htmlFor="password">CONFIRM PASSWORD</label>
-                    <input
-                        id="confirm-assword"
-                        type="password"
-                        className="register-frame__input"
-                        placeholder="••••••••"
-                    />
-                </div>
+                    <div className="register-frame__field">
+                        <label className="register-frame__label" htmlFor="confirm-password">CONFIRM PASSWORD</label>
+                        <input
+                            id="confirm-password"
+                            type="password"
+                            className="register-frame__input"
+                            placeholder="••••••••"
+                            value={passwordCheck}
+                            onChange={(e) => setPasswordCheck(e.target.value)}
+                            required
+                        />
+                    </div>
                 </div>
 
                 <div className="terms-and-conditions">
-                    <input type="checkbox" id="accept" className="terms-and-conditions-button"></input>
-                    <p className="terms-and-conditions-text">I accept the terms and conditions</p>
-
+                    <input type="checkbox" id="accept" className="terms-and-conditions-button" required />
+                    <label htmlFor="accept" className="terms-and-conditions-text">I accept the terms and conditions</label>
                 </div>
 
+                {error && <p className="register-frame__error" role="alert">{error}</p>}
 
-                <Link to="/onboarding"
-                    type="submit"
+                <button
+                    type="submit" disabled={loading}
                     className="register-frame__button register-frame__button--primary"
                 >
-                    Register
-                </Link>
+                    {loading ? "Registering" : "Register"}
+                </button>
 
                 <div className="register-frame__divider">
-                    <span className="register-frame__divider-line"/>
+                    <span className="register-frame__divider-line" />
                     <span className="register-frame__divider-text">or</span>
-                    <span className="register-frame__divider-line"/>
+                    <span className="register-frame__divider-line" />
                 </div>
 
                 <Link
-                   to="/"
+                    to="/login"
                     type="button"
                     className="register-frame__button register-frame__button--secondary"
                 >

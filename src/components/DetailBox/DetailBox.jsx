@@ -14,6 +14,8 @@ function DetailBox({ name, image, color, rows = [], children }) {
 
   return (
     <div className="detail-box">
+      
+      
 
       {/* ===== PICTURE (or a colored placeholder with the first letter) ===== */}
       {image ? (
@@ -27,6 +29,8 @@ function DetailBox({ name, image, color, rows = [], children }) {
           {name?.charAt(0).toUpperCase()}
         </div>
       )}
+
+      
 
       <div className="detail-box-info">
         <h2 className="detail-box-name">{name}</h2>

@@ -13,6 +13,7 @@ const artifacts = [
 function ArtifactsPage() {
     return (
         <Overview
+            pageType="artifact"
             title="Artifacts"
             subtitle="The artficats that shape your life"
             addLabel="+ Add artifact"
