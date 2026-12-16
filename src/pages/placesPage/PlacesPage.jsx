@@ -1,6 +1,8 @@
 import Overview from "../../components/overview/Overview.jsx";
 import { getAll } from "../../api/resources.js";
 import { useFetch } from "../../hooks/useFetch.js";
+import { imageSrc } from "../../api/Client.js";
+
 
 const COLORS = ["#c9a99a", "#7f9a96", "#b9876a", "#8fa27a", "#8e9fb3", "#b08a6e"];
 
@@ -9,7 +11,8 @@ function toOverviewItem(place) {
     return {
         id: place.id,
         name: place.name,
-        relation: place.relation,
+        image: imageSrc(place.imageUrl),
+        address: place.address,
         color: COLORS[place.id % COLORS.length],
     };
 }
