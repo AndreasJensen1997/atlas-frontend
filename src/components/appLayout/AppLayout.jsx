@@ -1,11 +1,12 @@
+// ===== IMPORTS =====
 import Navbar from "../navbar/Navbar.jsx";
 import "./AppLayout.css";
-import Footer from "../footer/Footer.jsx";
-import {Outlet} from "react-router-dom";
-import {useEffect, useState} from "react";
+import { Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
 
-function AppLayout({soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel, language, setLanguage, themeFamily, setThemeFamily }) {
+function AppLayout({ soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel, language, setLanguage, themeFamily, setThemeFamily }) {
 
+    // ===== STATE =====
     const [navbarMode, setNavbarMode] = useState(() => {
         try {
             return localStorage.getItem("navbarMode") === "compact" ? "compact" : "full";
@@ -14,6 +15,10 @@ function AppLayout({soundOn, setSoundOn, currentTheme, setTheme, soundLevel, set
         }
     });
 
+    /* ===== DERIVED VALUES =====*/
+    const isCompact = navbarMode === "compact";
+
+    // ===== EFFECTS =====
     useEffect(() => {
         try {
             localStorage.setItem("navbarMode", navbarMode);
@@ -22,24 +27,28 @@ function AppLayout({soundOn, setSoundOn, currentTheme, setTheme, soundLevel, set
         }
     }, [navbarMode]);
 
-    const compact = navbarMode === "compact";
 
+
+    // ===== RENDER =====
     return (
         <>
-            <div className={`app-layout ${compact ? "app-layout--compact" : ""}`}>
+            <div className={`app-layout ${isCompact ? "app-layout--compact" : ""}`}>
+
+                {/* ===== NAVBAR =====*/}
                 <div className="navbar-grid">
                     <Navbar
-                        compact={compact}
-                        onToggleCompact={() => setNavbarMode(compact ? "full" : "compact")}
+                        compact={isCompact}
+                        onToggleCompact={() => setNavbarMode(isCompact ? "full" : "compact")}
                         currentTheme={currentTheme}
-                        setTheme={setTheme}/>
+                        setTheme={setTheme} />
                 </div>
 
+                {/* ===== PAGE CONTENT =====*/}
                 <main className="app-content">
-                    <Outlet context={{navbarMode, setNavbarMode, soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel, language, setLanguage, themeFamily, setThemeFamily}}/>
+                    <Outlet context={{ navbarMode, setNavbarMode, soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel, language, setLanguage, themeFamily, setThemeFamily }} />
                 </main>
             </div>
-           
+
         </>
     );
 }

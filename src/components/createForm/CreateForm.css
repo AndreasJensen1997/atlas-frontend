@@ -112,15 +112,6 @@
     border-color: var(--input-focus);
 }
 
-.create-form-dropzone--disabled {
-    cursor: not-allowed;
-    opacity: 0.65;
-}
-
-.create-form-dropzone--disabled:hover {
-    border-color: var(--input-field-border);
-}
-
 .create-form-dropzone-text {
     color: var(--subtitle);
     font-family: "Inter", sans-serif;
@@ -207,4 +198,36 @@
     color: #b3402f;
     font-family: "Inter", sans-serif;
     font-size: 0.8125rem;
+}
+
+.create-form-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.create-form-dropzone--active {
+  border-color: var(--button-primary);
+}
+.create-form-remove-photo {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: var(--subtitle);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.create-form-dropzone {
+    position: relative;      /* tilføj */
+    overflow: hidden;        /* tilføj */
+    /* resten er uændret */
+}
+
+.create-form-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

@@ -1,34 +1,42 @@
+/* ===== IMPORTS =====*/ 
 import "./CreateForm.css";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import PopUp from "../popUp/PopUp.jsx";
 import { ApiError } from "../../api/Client.js";
 import { create } from "../../api/resources.js";
 import formConfigs from "../../utils/formConfigs.js";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import CreateFormField from "../createFormField/CreateFormField.jsx";
 import PhotoField from "../createFormField/PhotoField.jsx";
+import { uploadImage } from "../../api/images.js";
 
 
 function CreateForm({ pageType }) {
 
+  /* ===== HOOKS =====*/
   const navigate = useNavigate();
+
+  /* ===== STATE =====*/
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({})
+  const [photo, setPhoto] = useState(null);
 
+  /* ===== REFS =====*/
+  const uploadedUrl = useRef(null); // husker upload, hvis oprettelsen fejler og 
   const config = formConfigs[pageType]
 
-  // The design puts the photo next to the description, so the textarea fields
-  // are drawn in their own row, and everything else is drawn above it.
+  /* ===== DERIVED VALUES =====*/
   const singleLineFields = config.fields.filter((field) => field.type !== "textarea");
   const textareaFields = config.fields.filter((field) => field.type === "textarea");
 
 
+  /* ===== HANDLERS =====*/
   function handleChange(e) {
     setValues({ ...values, [e.target.name]: e.target.value })
   }
-
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -36,9 +44,25 @@ function CreateForm({ pageType }) {
     setLoading(true);
 
     try {
-      await create(config.apiPath, values)
-
-      navigate(config.listPath);
+      let payload = values;
+      if (config.hasImage && photo) {
+        if (!uploadedUrl.current) {
+          const { url } = await uploadImage(photo);
+          uploadedUrl.current = url;
+        }
+        payload = { ...values, imageUrl: uploadedUrl.current };
+      }
+      if (config.toPayload) {
+        payload = config.toPayload(payload);
+      }
+      await create(config.apiPath, payload);
+      navigate("/action-complete", {
+        replace: true,
+        state: {
+          message: `${pageType} created`,
+          subtitle: `Taking you back to your ${config.listPath}…`, navigateTo: config.listPath
+        }
+      });
 
     } catch (err) {
       if (err instanceof ApiError) {
@@ -52,10 +76,11 @@ function CreateForm({ pageType }) {
 
   }
 
+  /* ===== RENDER =====*/
   return (
-    <>
+  
       <PageTransition>
-        {/* The header lives INSIDE the form container, so it shares its width and margins. */}
+
         <form onSubmit={handleSubmit} className="create-form-grid">
 
           {/* ===== HEADER ===== */}
@@ -71,12 +96,18 @@ function CreateForm({ pageType }) {
 
           {/* ===== PHOTO + DESCRIPTION (side by side) ===== */}
           <div className="create-form-row">
-            <PhotoField />
+            {config.hasImage && (
+              <PhotoField
+                onChange={(f) => { setPhoto(f); uploadedUrl.current = null; }}
+                onError={setError}
+              />
+            )}
             {textareaFields.map((field) => (
               <CreateFormField key={field.name} field={field} values={values} handleChange={handleChange} />
             ))}
           </div>
 
+          {/* ===== ERRORS =====*/}
           {error && <p className="create-form-error" role="alert">{error}</p>}
 
 
@@ -89,6 +120,7 @@ function CreateForm({ pageType }) {
             >
               Create
             </button>
+
             <PopUp
               title={"Are you sure?"}
               text="Any unsaved progress will be deleted"
@@ -102,7 +134,6 @@ function CreateForm({ pageType }) {
 
         </form>
       </PageTransition >
-    </>
   );
 }
 

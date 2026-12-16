@@ -1,3 +1,4 @@
+// ===== IMPORTS =====
 import "./Dashboard.css";
 import { use, useState } from "react";
 import { Link } from "react-router-dom";
@@ -6,9 +7,10 @@ import { getCurrentUser } from "../../api/CurrentUser.js";
 import formConfigs from "../../utils/formConfigs.js";
 import { parseDate, timeAgo } from "../../utils/dates.js";
 import { useFetch } from "../../hooks/useFetch.js";
+import SearchBox from "../searchBox/SearchBox.jsx";
 
 
-// ===== THE SIX KINDS OF PAGES =====
+// ===== CONSTANTS =====
 const TYPES = [
   { key: "chapter", plural: "Chapters", singular: "Chapter" },
   { key: "story", plural: "Stories", singular: "Story" },
@@ -18,15 +20,6 @@ const TYPES = [
   { key: "place", plural: "Places", singular: "Place" },
 ];
 
-// One request per type, all at the same time.
-// The answer is a list of lists, in the same order as TYPES: [chapters, stories, ...]
-function getEverything() {
-  return Promise.all(TYPES.map((type) => getAll(formConfigs[type.key].apiPath)));
-}
-
-
-// ===== ICONS (same grey as the rest of the app) =====
-// Each icon is one path in its own coordinate box (viewBox).
 const ICONS = {
   chapter: { viewBox: "0 0 24 24", d: "M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" },
   story: { viewBox: "0 0 24 24", d: "M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z" },
@@ -43,6 +36,13 @@ const ICONS = {
   words: { viewBox: "0 0 24 24", d: "M4 6h16v2H4zM4 11h16v2H4zM4 16h10v2H4z" },
 };
 
+// One request per type, all at the same time.
+// The answer is a list of lists, in the same order as TYPES: [chapters, stories, ...]
+function getEverything() {
+  return Promise.all(TYPES.map((type) => getAll(formConfigs[type.key].apiPath)));
+}
+
+// ===== HANDLERS =====
 function Icon({ name }) {
   const icon = ICONS[name];
   return (
@@ -51,13 +51,6 @@ function Icon({ name }) {
     </svg>
   );
 }
-
-// ===== SMALL HELPERS =====
-
-function lastChanged(item) {
-  return item.updatedAt ?? item.createdAt ?? null;
-}
-
 
 function byNewest(a, b) {
   const dateA = lastChanged(a);
@@ -68,11 +61,17 @@ function byNewest(a, b) {
   return parseDate(dateB) - parseDate(dateA);
 }
 
+// ===== HELPERS =====
+function lastChanged(item) {
+  return item.updatedAt ?? item.createdAt ?? null;
+}
+
+
+
 function excerpt(text, max = 180) {
   if (!text) return "";
   return text.length > max ? text.slice(0, max).trimEnd() + "…" : text;
 }
-
 
 // ===== NUMBERS FOR THE THREE SMALL FEATURES =====
 function countWords(text) {
@@ -93,7 +92,6 @@ function writingStreak(items, today = new Date()) {
   });
 
   const day = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  // Nothing written today yet? Then the streak is still alive until midnight: start from yesterday.
   if (!days.has(keyOf(day))) day.setDate(day.getDate() - 1);
 
   let streak = 0;
@@ -119,6 +117,8 @@ function onThisDay(items, today = new Date()) {
 }
 
 
+
+
 function Dashboard() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
@@ -139,8 +139,7 @@ function Dashboard() {
       }))
     )
     : [];
-
-
+ 
 
   const memoryFromThisDay = onThisDay(items);
   const yearsAgo = memoryFromThisDay ? new Date().getFullYear() - parseDate(memoryFromThisDay.createdAt).getFullYear() : 0;
@@ -148,18 +147,8 @@ function Dashboard() {
   const totalWords = items.reduce((sum, item) => sum + countWords(item.content), 0);
   const recent = [...items].sort(byNewest).slice(0, 5);
   const featured = items.length > 0 ? items[Math.floor(seed * items.length)] : null;
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
 
-  const results = query.trim()
-    ? items.filter((item) =>
-      item.title.toLowerCase().includes(query.trim().toLowerCase())
-    )
-    : [];
-
-
-
-
+  // ===== RENDER =====
   return (
     <div className="dashboard">
 
@@ -169,7 +158,7 @@ function Dashboard() {
 
         <div className="notification-anchor">
           <div
-            className={`notification-box ${notificationsOpen ? "notification-box--open" : ""}` } onBlur={() => setNotificationsOpen((prev) => !prev)}
+            className={`notification-box ${notificationsOpen ? "notification-box--open" : ""}`} onBlur={() => setNotificationsOpen((prev) => !prev)}
           >
             <button className="notification-button" onClick={() => setNotificationsOpen((prev) => !prev)}>
               {!notificationsOpen ? (
@@ -239,56 +228,8 @@ function Dashboard() {
         moments, and see how they are connected
       </p>
 
-      {/* ===== SEARCH (not connected yet) ===== */}
-      <label className="dashboard-search-bar">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <path
-            d="M7.00016 12.6666C10.1298 12.6666 12.6668 10.1296 12.6668 6.99998C12.6668 3.87031 10.1298 1.33331 7.00016 1.33331C3.8705 1.33331 1.3335 3.87031 1.3335 6.99998C1.3335 10.1296 3.8705 12.6666 7.00016 12.6666Z"
-            stroke="#AA9A87"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8.88559 4.781C8.63818 4.53309 8.34424 4.33647 8.02064 4.20245C7.69705 4.06842 7.35017 3.99963 6.99992 4C6.64967 3.99963 6.3028 4.06842 5.9792 4.20245C5.65561 4.33647 5.36167 4.53309 5.11426 4.781M11.0739 11.074L13.9023 13.9023"
-            stroke="#AA9A87"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-
-        <div className="search-anchor">
-          <input
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
-            onFocus={() => setOpen(true)}
-            onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-            onBlur={() => setTimeout(() => setOpen(false), 150)}
-            placeholder="Search..."
-            className="dashboard-search-input"
-          />
-
-          {open && results.length > 0 && (
-            <ul className="search-popup">
-              {results.slice(0, 8).map((item) => (
-                <li key={`${item.type}-${item.id}`}>
-                  <Link to={`/detail/${item.type}/${item.id}`} className="search-popup-item">
-                    <span className="search-popup-title">{item.title}</span>
-                    <span className="search-popup-type">{item.typeLabel}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </label>
-
+      {/* ===== SEARCH ===== */}
+      <SearchBox items={items} />
 
       {/* ===== THE BENTO GRID: boxes of different sizes ===== */}
       <div className="bento">
@@ -343,7 +284,7 @@ function Dashboard() {
             {loading && <p className="dashboard-message">Loading your atlas…</p>}
             {error && <p className="dashboard-message" role="alert">{error}</p>}
 
-            {/* ----- CONTINUE WRITING (the big box) ----- */}
+            {/* ----- CONTINUE WRITING ----- */}
             <section className="bento-tile bento-hero">
               <h2 className="bento-label">CONTINUE WRITING</h2>
               <ul className="recent-list">
@@ -421,12 +362,10 @@ function Dashboard() {
               <p className="bento-description">{totalWords === 1 ? "word" : "words"} across {items.length} {items.length === 1 ? "page" : "pages"}</p>
             </section>
 
-
-
           </>
         )}
 
-        {/* ----- SHORTCUTS: three medium boxes ----- */}
+        {/* ----- SHORTCUTS ----- */}
         <Link to="/mpg" className="bento-tile bento-medium">
           <div className="bento-icon-row">
             <Icon name="prompt" />
@@ -443,7 +382,7 @@ function Dashboard() {
           <p className="bento-description">The story you've been building</p>
         </Link>
 
-        <Link to="/how-it-works" className="bento-tile bento-medium">
+        <Link to="/onboarding" className="bento-tile bento-medium">
           <div className="bento-icon-row">
             <Icon name="help" />
             <h2 className="bento-title">How Atlas works</h2>
