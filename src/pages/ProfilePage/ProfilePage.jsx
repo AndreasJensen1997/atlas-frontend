@@ -4,6 +4,8 @@ import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import ProfileBox from "../../components/profileBox/ProfileBox.jsx";
 import PopUp from "../../components/popUp/PopUp.jsx";
 import { Link } from "react-router-dom";
+
+
 // Midlertidig bruger i samme form som UserResponseDTO fra API'et.
 // Hentes senere med GET /api/v1/users/current.
 const mockUser = {
@@ -12,6 +14,11 @@ const mockUser = {
     email: "andreas@example.dk",
     role: "USER",
 };
+
+
+ function logout() {
+        localStorage.removeItem("token");
+    }
 
 function ProfilePage() {
 
@@ -166,8 +173,7 @@ function ProfilePage() {
                         </svg>}
                     >
                         <div className="profile-actions">
-                            {/* TODO: fjern token og send brugeren til "/" når login er koblet på */}
-                            <Link to="/" className="profile-button profile-button--secondary">
+                            <Link to="/login" onClick={logout} className="profile-button profile-button--secondary">
                                 Log out
                             </Link>
                         </div>
