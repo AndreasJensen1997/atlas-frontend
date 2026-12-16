@@ -37,6 +37,7 @@ const formConfigs = {
     chapter: {
         apiPath: "/chapters",
         listPath: "/chapters",
+        hasImage: true,
         fields: [
             { name: "title", label: "TITLE", type: "text", required: true },
             { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
@@ -50,6 +51,7 @@ const formConfigs = {
     story: {
         apiPath: "/stories",
         listPath: "/stories",
+        hasImage: true,
         fields: [
             { name: "title", label: "TITLE", type: "text", required: true },
             { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
@@ -63,10 +65,11 @@ const formConfigs = {
     memory: {
         apiPath: "/memories",
         listPath: "/memories",
+        hasImage: true,
         fields: [
             { name: "title", label: "TITLE", type: "text", required: true },
             { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
-            { name: "date", label: "DATE", type: "date" },          // a memory has ONE date
+            { name: "date", label: "DATE", type: "date" },
             { name: "content", label: "DESCRIPTION", type: "textarea" },
             visibilityField,
         ],
@@ -75,6 +78,7 @@ const formConfigs = {
     artifact: {
         apiPath: "/artifacts",
         listPath: "/artifacts",
+        hasImage: true,
         fields: [
             { name: "title", label: "TITLE", type: "text", required: true },
             { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
@@ -84,11 +88,24 @@ const formConfigs = {
             { name: "content", label: "DESCRIPTION", type: "textarea" },
             visibilityField,
         ],
+        // Runs just before sending: turns the text "Music" into { name: "Music" }
+        toPayload: (values) => ({
+            ...values,
+            artifactType: values.artifactType?.trim()
+                ? { name: values.artifactType.trim() }
+                : null,
+        }),
+
+        // The opposite of toPayload: turns { id, name } from the API into the text the form shows
+        fromItem: (item) => ({
+            artifactType: item.artifactType?.name ?? "",
+        }),
     },
 
     person: {
         apiPath: "/persons",    // the API says "persons" ...
-        listPath: "/people",    // ... but the page in the app is "/people"
+        listPath: "/people", // ... but the page in the app is "/people"
+        hasImage: true,
         fields: [
             { name: "name", label: "NAME", type: "text", required: true },
             { name: "subtitle", label: "SUBTITLE", type: "text" },
@@ -101,6 +118,7 @@ const formConfigs = {
     place: {
         apiPath: "/places",
         listPath: "/places",
+        hasImage: true,
         fields: [
             { name: "name", label: "NAME", type: "text", required: true },
             { name: "subtitle", label: "SUBTITLE", type: "text" },
