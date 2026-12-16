@@ -1,19 +1,14 @@
-// ===== IMPORTS =====
+/*===== IMPORTS  =====*/
 import "./YourPage.css";
 import profilePic from "../../assets/img.png";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
-import PopUp from "../../components/popUp/PopUp.jsx";
-
 import { useFetch } from "../../hooks/useFetch.js"; // din egen hook
 import { getCurrentUser } from "../../api/CurrentUser.js";
-import { getChapters } from "../../api/Chapters.js";
 import { Link } from "react-router-dom";
 import DetailLayout from "../../components/DetailLayout/DetailLayout.jsx";
 import DetailBox from "../../components/DetailBox/DetailBox.jsx";
 import { timeAgo } from "../../utils/dates.js";
-
-
-
+import { getAll } from "../../api/resources.js";
 
 const mockUser = {
   id: 1,
@@ -31,25 +26,24 @@ const mockUser = {
   updatedAt: "2026-11-24",
 };
 
-// ===== COMPONENT =====
+/*===== COMPONENT  =====*/
 function YourPage() {
+
   const {
     data: user,
     loading: userLoading,
     error: userError,
   } = useFetch(getCurrentUser);
-  const {
-    data: chapters,
-    loading: chaptersLoading,
-    error: chaptersError,
-  } = useFetch(getChapters, []);
+
+  const { data: chapters, loading: chaptersLoading, error: chaptersError } =
+    useFetch(() => getAll("/chapters"), []);
 
 
   if (userLoading || chaptersLoading) return <p>Loading…</p>;
   if (userError || chaptersError)
     return <p role="alert">{userError || chaptersError}</p>;
 
-  // ===== RENDER =====
+  /*===== RENDER =====*/
   return (
     <>
       <PageTransition>
@@ -77,7 +71,6 @@ function YourPage() {
                   </section>
                 ))}
               </div>
-
             </DetailBox>
           }
 
@@ -97,15 +90,9 @@ function YourPage() {
                 </section>
               ))}
           </div>
-
-
-
         </DetailLayout>
-
-
       </PageTransition >
     </>
   );
 }
-
 export default YourPage;
