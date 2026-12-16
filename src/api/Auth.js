@@ -7,3 +7,4 @@ export function login(email, password) {
 export function register(name, email, password, passwordCheck) {
     return apiFetch("/auth/register", {method: "POST", body: {name, email, password, passwordCheck}});
 }
+

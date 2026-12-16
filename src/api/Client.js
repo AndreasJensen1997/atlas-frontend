@@ -1,5 +1,10 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
 
+// Billeder ligger på backendens domæne, ikke frontendens. Derfor skal src
+// bygges med backendens origin, fx "https://atlas.andreasjensen.dk".
+export const API_ORIGIN = BASE_URL ? new URL(BASE_URL).origin : "";
+export const imageSrc = (url) => (url ? `${API_ORIGIN}${url}` : null);
+
 // En fejl fra API'et, med statuskode så koden kan reagere forskelligt på 401, 409 osv.
 export class ApiError extends Error {
     constructor(status, message) {
@@ -10,12 +15,12 @@ export class ApiError extends Error {
 
 export async function apiFetch(path, { method = "GET", body } = {}) {
     const headers = {};
+    const isFormData = body instanceof FormData;
 
-    if (body !== undefined) {
+    if (body !== undefined && !isFormData) {
         headers["Content-Type"] = "application/json";
     }
 
-    // Tokenet gemmes ved login. Vi diskuterer, hvor det bør ligge, i et senere trin.
     const token = localStorage.getItem("token");
     if (token) {
         headers.Authorization = `Bearer ${token}`;
@@ -24,7 +29,7 @@ export async function apiFetch(path, { method = "GET", body } = {}) {
     const response = await fetch(`${BASE_URL}/api/v1${path}`, {
         method,
         headers,
-        body: body !== undefined ? JSON.stringify(body) : undefined,
+         body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
     });
 
     // Nogle svar har ingen JSON-krop, så vi må ikke lade det gå i stykker.
