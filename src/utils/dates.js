@@ -5,6 +5,15 @@ export function yearOf(date) {
     return Array.isArray(date) ? date[0] : String(date).slice(0, 4);
 }
 
+
+export function simpleDate(start, end) {
+    const from = formatDateNoDay(start);
+    const to = formatDateNoDay(end);
+    if (from && to) return from === to ? `${from}` : `${from} - ${to}`;
+    if (from) return `${from} - present`;
+    return "";
+}
+
 // "1997 - 2005", "2022 - present", or "" if there is no start date.
 export function yearRange(start, end) {
     const from = yearOf(start);
@@ -31,7 +40,12 @@ export function ageFrom(birthDate, today = new Date()) {
 
 // formatDate("1997-03-15") -> "15. marts 1997"
 export function formatDate(text) {
-    return parseDate(text).toLocaleDateString("da-DK", {day: "numeric", month: "long", year: "numeric"});
+    return parseDate(text).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
+}
+
+// formatDate("1997-03-15") -> "15. marts 1997"
+export function formatDateNoDay(text) {
+    return parseDate(text).toLocaleDateString("da-DK", { month: "long", year: "numeric" });
 }
 
 // "today", "yesterday", "3 days ago", "2 weeks ago", "5 months ago".
