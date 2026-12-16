@@ -1,6 +1,7 @@
 import Overview from "../../components/overview/Overview.jsx";
 import { useFetch } from "../../hooks/useFetch.js";
 import { getAll } from "../../api/resources.js";
+import { imageSrc } from "../../api/Client.js";
 
 
 
@@ -11,6 +12,7 @@ function toOverviewItem(person) {
     return {
         id: person.id,
         name: person.name,
+        image: imageSrc(person.imageUrl),
         relation: person.relation,
         color: COLORS[person.id % COLORS.length],
     };
