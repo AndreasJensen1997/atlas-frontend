@@ -1,7 +1,8 @@
 import Overview from "../../components/overview/Overview.jsx";
 import { useFetch } from "../../hooks/useFetch.js";
 import { getAll } from "../../api/resources.js";
-import {yearRange} from "../../utils/dates.js";
+import { simpleDate } from "../../utils/dates.js";
+import { imageSrc } from "../../api/Client.js";
 
 
 
@@ -12,8 +13,9 @@ function toOverviewItem(story) {
     return {
         id: story.id,
         pageType: story.pageType,
+        image: imageSrc(story.imageUrl),
         title: story.title,
-        subtitle: yearRange(story.startDate, story.endDate) || story.subtitle,
+        subtitle: simpleDate(story.startDate, story.endDate),
         color: COLORS[story.id % COLORS.length],
     };
 }
