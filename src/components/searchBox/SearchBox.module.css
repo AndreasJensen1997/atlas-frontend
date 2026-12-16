@@ -1,0 +1,116 @@
+/* The anchor: the popup is placed relative to this */
+.root {
+  position: relative;
+  width: 100%;
+}
+
+/* ----- The popup: same look as the bento boxes ----- */
+.popup {
+  position: absolute;
+  top: calc(100% + 20px);
+  z-index: 50;
+  width: min(40vw);
+  min-width: min(280px, calc(100% - 46px));
+  max-height: 340px;
+  padding: 12px 8px 8px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--pop-up-background);
+  border: 1px solid color-mix(in srgb, var(--button-primary) 18%, transparent);
+  border-radius: 10px;
+  box-shadow: var(--dashboard-shadow-box-hover);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--button-primary) 40%, transparent) transparent;
+  animation: popupIn 0.14s ease-out;
+  transform-origin: top left;
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Small caps label, same as "CONTINUE WRITING" on the dashboard */
+.label {
+  margin: 0 0 6px 12px;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  margin-top: 2px;
+}
+
+/* ----- One result ----- */
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--pop-up-title);
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.result:hover,
+.result:focus-visible {
+  background: color-mix(in srgb, var(--button-primary) 12%, transparent);
+  outline: none;
+}
+
+.resultTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.resultType {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--button-primary) 16%, transparent);
+  color: var(--secondary-text);
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.result:hover .resultType,
+.result:focus-visible .resultType {
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    animation: none;
+  }
+  .result,
+  .resultType {
+    transition: none;
+  }
+}
