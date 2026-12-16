@@ -1,30 +1,31 @@
 .line-progress {
-    width: 400px;
-    height: 3px;
-
+    width: 100%;
+    height: 4px;
     position: relative;
-
-    background: var(--button-secondary);
+    background: var(--divider);
     border-radius: 999px;
     overflow: hidden;
 }
 
 .line-progress__line {
-    width: 0;
+    width: 100%;
     height: 100%;
-
-    background: var(--button-primary);
+    background-color: var(--bar-color, var(--button-primary));
     border-radius: 999px;
 
-    animation: line-progress 3s linear forwards;
+    /* scaleX is animated on the GPU; animating `width` makes the browser re-layout every frame */
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: line-progress var(--duration, 3s) linear forwards;
 }
 
 @keyframes line-progress {
-    from {
-        width: 0;
-    }
+    to { transform: scaleX(1); }
+}
 
-    to {
-        width: 100%;
+@media (prefers-reduced-motion: reduce) {
+    /* no movement, but the bar still shows how far we are by filling in one step */
+    .line-progress__line {
+        animation-timing-function: steps(6, end);
     }
 }
