@@ -5,6 +5,7 @@ import { apiFetch } from "../../api/Client";
 import { useFetch } from "../../hooks/useFetch";
 import DetailBox from "../../components/DetailBox/DetailBox";
 import { formatDate } from "../../utils/dates";
+import { imageSrc } from "../../api/Client.js";
 
 
 
@@ -19,8 +20,6 @@ function DetailPage() {
         null,
         [config?.apiPath, id]
     );
-
-    console.log(item)
 
     if (!config) return <Navigate to="/home" replace />;
     if (loading) return <p>Loading…</p>;
@@ -38,6 +37,7 @@ function DetailPage() {
             aside={
                 <DetailBox
                     name={title}
+                    image={imageSrc(item.imageUrl)}
                     rows={[
                         { label: "START DATE", value: item.startDate ? formatDate(item.startDate) : null },
                         { label: "END DATE", value: item.endDate ? formatDate(item.endDate) : null },
