@@ -16,6 +16,7 @@ import HowItWorksPage from "./pages/HowItWorksPage/HowItWorksPage.jsx";
 import ZenGardenPage from "./pages/ZenGardenPage/ZenGardenPage.jsx";
 import ChaptersPage from "./pages/ChaptersPage/ChaptersPage.jsx";
 import SettingsPage from "./pages/settingsPage/SettingsPage.jsx";
+import ListsPage from "./pages/listsPage/ListsPage.jsx";
 
 import ScrollProgress from "./components/progressBars/scrollProgress/ScrollProgress.jsx";
 import AppLayout from "./components/appLayout/AppLayout.jsx";
@@ -64,7 +65,7 @@ function App() {
         return saved !== null ? JSON.parse(saved) : 0.5;
     });
 
-    /* ----- SIDE EFFECTS -----*/
+    /* ===== SIDE EFFECTS =====*/
     useEffect(() => {
         localStorage.setItem("soundOn", JSON.stringify(soundOn));
         localStorage.setItem("soundLevel", JSON.stringify(soundLevel));
@@ -141,7 +142,7 @@ function App() {
                         <Route path="/artifacts" element={<ArtifactsPage />} />
                         <Route path="/people" element={<PeoplePage />} />
                         <Route path="/places" element={<PlacesPage />} />
-                        <Route path="/events" element={<ChaptersPage />} />
+                        <Route path="/lists" element={<ListsPage />} />
                         <Route path="/friends" element={<ChaptersPage />} />
                         <Route path="/timeline" element={<ChaptersPage />} />
                         <Route path="/time-capsule" element={<TimeCapsulesPage />} />
@@ -153,11 +154,9 @@ function App() {
                         <Route path="/create/:pageType" element={<CreatePage />} />
                         <Route path="/detail/:pageType/:id" element={<DetailPage />} />
                         <Route path="/edit/:pageType/:id" element={<EditPage />} />
-                        <Route path="/confirmation" element={<ActionCompletePage />} />
+                        <Route path="/action-complete" element={<ActionCompletePage />} />
                         <Route path="/reminisce" element={<ReminiscePage />} />
-
                     </Route>
-
 
                     {/* ===== ONBOARDING ===== */}
                     <Route

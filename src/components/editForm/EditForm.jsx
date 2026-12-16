@@ -1,15 +1,19 @@
 import "../createForm/CreateForm.css";   // the edit page looks like the create page, so it reuses its styles
 import "./EditForm.css";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import PopUp from "../popUp/PopUp.jsx";
 import formConfigs from "../../utils/formConfigs.js";
 import CreateFormField from "../createFormField/CreateFormField.jsx";
 import PhotoField from "../createFormField/PhotoField.jsx";
-import { getOne, update,remove } from "../../api/resources.js";
+import { getOne, update, remove } from "../../api/resources.js";
 import { ApiError } from "../../api/Client.js";
 import { useFetch } from "../../hooks/useFetch.js";
+import { imageSrc } from "../../api/Client.js";
+import { uploadImage } from "../../api/images.js";
+
+
 
 
 // ===== HELPER =====
@@ -20,7 +24,8 @@ function toValues(item, config) {
     config.fields.forEach((field) => {
         values[field.name] = item[field.name] ?? "";
     });
-    return values;
+     // Let the config fix the fields that don't map 1:1 (like artifactType)
+    return config.fromItem ? { ...values, ...config.fromItem(item) } : values;
 }
 
 
@@ -54,11 +59,24 @@ function EditFormBody({ pageType, id, item, config }) {
     const [values, setValues] = useState(toValues(item, config))   // starts with the item's values
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(false)
+    const [existingImageUrl, setExistingImageUrl] = useState(item.imageUrl)
+    const [photo, setPhoto] = useState(null);
+    const uploadedUrl = useRef(null);
+
 
     // The design puts the photo next to the description, so the textarea fields
     // are drawn in their own row, and everything else is drawn above it.
     const singleLineFields = config.fields.filter((field) => field.type !== "textarea");
     const textareaFields = config.fields.filter((field) => field.type === "textarea");
+
+
+    function handlePhotoChange(file) {
+        setPhoto(file)
+        uploadedUrl.current = null;
+        if (!file) {
+            setExistingImageUrl(null);   // Remove: husk, at billedet skal væk
+        }
+    };
 
     function handleChange(e) {
         setValues({ ...values, [e.target.name]: e.target.value })
@@ -70,10 +88,30 @@ function EditFormBody({ pageType, id, item, config }) {
         setLoading(true);
 
         try {
-            await update(config.apiPath, id, values)
+            // Start med de tre tilfælde: billedet er uændret, eller det er blevet fjernet.
+            // Er det fjernet, er existingImageUrl null (se handlePhotoChange).
+            let imageUrl = existingImageUrl ?? null;
 
-            navigate(config.listPath);
+            // Tilfælde 2: brugeren har valgt en ny fil. Upload den, og brug den nye URL.
+            if (photo) {
+                if (!uploadedUrl.current) {
+                    const { url } = await uploadImage(photo);
+                    uploadedUrl.current = url;   // husk uploadet, hvis Save fejler og brugeren prøver igen
+                }
+                imageUrl = uploadedUrl.current;
+            }
 
+            // Kun entiteter med billede får feltet med.
+            let payload = config.hasImage ? { ...values, imageUrl } : values;
+
+            if (config.toPayload) {
+                payload = config.toPayload(payload);
+            }
+            await update(config.apiPath, id, payload);
+            navigate("/action-complete", {
+                replace: true,
+                state: { message: `${pageType} updated`, navigateTo: config.listPath },
+            });
         } catch (err) {
             if (err instanceof ApiError) {
                 setError(err.message);
@@ -87,11 +125,16 @@ function EditFormBody({ pageType, id, item, config }) {
     }
 
     async function handleDelete() {
-       
-        try {
-             await remove(config.apiPath, id)
 
-            navigate(config.listPath);
+        try {
+            await remove(config.apiPath, id)
+
+            navigate("/action-complete", {
+                replace: true, state: {
+                    message: "Chapter deleted", variant: "delete",
+                    subtitle: "Taking you back to your chapters…", navigateTo: config.listPath
+                }
+            });
 
         } catch (err) {
             if (err instanceof ApiError) {
@@ -123,7 +166,12 @@ function EditFormBody({ pageType, id, item, config }) {
 
                     {/* ===== PHOTO + DESCRIPTION (side by side) ===== */}
                     <div className="create-form-row">
-                        <PhotoField />
+                        <PhotoField
+                            file={photo}
+                            existingUrl={imageSrc(existingImageUrl)}
+                            onChange={handlePhotoChange}
+                            onError={setError}
+                        />
                         {textareaFields.map((field) => (
                             <CreateFormField key={field.name} field={field} values={values} handleChange={handleChange} />
                         ))}
@@ -138,7 +186,7 @@ function EditFormBody({ pageType, id, item, config }) {
                             disabled={loading}
                             className="create-form-button create-form-button--primary"
                         >
-                            Save changes
+                            {loading ? "Saving changes..." : "Save changes"}
                         </button>
                         <PopUp
                             title={"Are you sure?"}
