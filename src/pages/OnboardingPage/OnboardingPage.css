@@ -1,13 +1,9 @@
-/* =====================================================================
-   ONBOARDING
-   Same look as before: the copper circle, Lora titles, Inter text, the sand-colored cards.
-   What is new: every color comes from your theme variables, so it also works in dark mode
-   and in the modern themes, and nothing has a fixed width, so it fits a phone.
-   ===================================================================== */
+/* ===== PAGE ===== */
+
+/* Every color comes from the theme variables, so the page works in every theme */
 
 .ob-page {
-    /* The sand color of your cards (was #E7DDC9). It is mixed from your own variables,
-       so it stays sand in light mode and becomes a dark brown in dark mode. */
+    /* Sand in light mode, dark brown in dark mode */
     --ob-card: color-mix(in srgb, var(--divider, #D4C8B4) 55%, var(--background-color, #fff0df));
     --ob-accent: var(--button-primary, #B17B53);
     position: relative;
@@ -19,7 +15,7 @@
     background: var(--background-color);
 }
 
-/* ===== TOP: PROGRESS AND SKIP ===== */
+/* ===== PROGRESS AND SKIP ===== */
 
 .ob-top {
     position: relative;
@@ -132,7 +128,7 @@
     font-weight: 600;
 }
 
-/* ===== MAIN: THE STEP, SLIDING IN ===== */
+/* ===== STEP ===== */
 
 .ob-main {
     flex: 1;
@@ -168,7 +164,7 @@
 .ob-step > :nth-child(5) { animation-delay: 0.36s; }
 .ob-step > :nth-child(6) { animation-delay: 0.44s; }
 
-/* ===== THE COPPER CIRCLE ===== */
+/* ===== COPPER CIRCLE ===== */
 
 .ob-step > .ob-badge {
     position: relative;
@@ -316,48 +312,7 @@
     font-style: italic;
 }
 
-/* ===== STEPS 3-6: THE "YOU ARE HERE" LINE ===== */
-
-.ob-trail__list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.ob-trail__item { display: inline-flex; align-items: center; gap: 0.25rem; }
-
-.ob-trail__sep {
-    color: var(--subtitle);
-    font-size: 0.875rem;
-    opacity: 0.6;
-}
-
-.ob-trail__chip {
-    padding: 0.2rem 0.7rem;
-    border: 1px solid var(--divider);
-    border-radius: 999px;
-    color: var(--subtitle);
-    font-family: "Inter", sans-serif;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    transition: background 0.3s, color 0.3s;
-}
-
-.ob-trail__item--past .ob-trail__chip { border-color: transparent; background: var(--ob-card); }
-
-.ob-trail__item--current .ob-trail__chip {
-    border-color: transparent;
-    background: var(--ob-accent);
-    color: var(--button-primary-text, #FBF8F3);
-}
-
-/* ===== STEPS 3-6: THE EXAMPLES ===== */
+/* ===== STEPS 3-6: EXAMPLES ===== */
 
 .ob-examples {
     display: flex;
@@ -503,7 +458,7 @@
     text-align: center;
 }
 
-/* ===== STEP 7: THE DIAGRAM ===== */
+/* ===== STEP 7: DIAGRAM ===== */
 
 .ob-tree { width: 100%; }
 
@@ -613,7 +568,7 @@
 
 .ob-tree__node .ob-tree__caption { flex-basis: 100%; text-align: center; }
 
-/* ===== HINT AT THE BOTTOM ===== */
+/* ===== KEYBOARD HINT ===== */
 
 .ob-hint {
     margin: 0;
@@ -636,7 +591,8 @@
 @keyframes ob-preview-in    { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
 @keyframes ob-dot-pulse     { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
 
-/* ===== SMALL SCREENS ===== */
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 719px) {
     .ob-tree__svg { display: none; }
@@ -658,8 +614,6 @@
 @media (hover: none) {
     .ob-hint { display: none; }
 }
-
-/* ===== REDUCED MOTION: EVERYTHING JUST APPEARS ===== */
 
 @media (prefers-reduced-motion: reduce) {
     .ob-page *,
