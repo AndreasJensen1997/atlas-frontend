@@ -10,11 +10,11 @@ import DetailBox from "../../components/DetailBox/DetailBox.jsx";
 import { timeAgo } from "../../utils/dates.js";
 import { getAll } from "../../api/resources.js";
 
+
 const mockUser = {
   id: 1,
   name: "Andreas Jensen",
   email: "andreas@example.dk",
-  role: "user",
 
   // Fields that do not exist in the API yet
   birthDate: "1997-09-15",
@@ -35,6 +35,7 @@ function YourPage() {
     error: userError,
   } = useFetch(getCurrentUser);
 
+ 
   const { data: chapters, loading: chaptersLoading, error: chaptersError } =
     useFetch(() => getAll("/chapters"), []);
 
