@@ -1,38 +1,32 @@
+/* ===== PAGE GRID ===== */
+
 .login-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(10, 1fr);
     grid-template-rows: 1fr;
     min-height: 100vh;
-    position: relative;
-    z-index: 1;
 }
 
-.title-card {
-    grid-column: span 3 ;
-    background: var(--navbar-background-color);
+
+/* ===== LOGO ===== */
+
+.login-logo-card {
     display: flex;
     flex-direction: column;
+    grid-column: span 3;
     margin: 20px;
     border-radius: 20px;
+    background: var(--navbar-background-color);
 }
 
-.login-form {
+
+/* ===== FORM ===== */
+
+.login-form-area {
     display: grid;
     grid-column: span 7;
-    background: var(--background-color);
     place-items: center;
-}
-
-
-@media screen and (min-width: 1024px) {
-
-    .title-card {
-        grid-column: span 3;
-    }
-
-    .login-form {
-        grid-column: span 7;
-    }
-
-
+    background: var(--background-color);
 }

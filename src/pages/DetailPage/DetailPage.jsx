@@ -1,5 +1,6 @@
+// ===== IMPORTS =====
 import formConfigs from "../../utils/formConfigs";
-import { Navigate, useParams } from "react-router-dom"
+import { Navigate, useParams } from "react-router-dom";
 import DetailLayout from "../../components/DetailLayout/DetailLayout";
 import { apiFetch } from "../../api/Client";
 import { useFetch } from "../../hooks/useFetch";
@@ -9,14 +10,15 @@ import { imageSrc } from "../../api/Client.js";
 import MentionText from "../../components/MentionText/MentionText";
 import MentionedIn from "../../components/MentionedIn/MentionedIn.jsx";
 
-
-
-
 function DetailPage() {
 
+    // ===== HOOKS =====
     const { pageType, id } = useParams();
+
+    // ===== DERIVED VALUES =====
     const config = formConfigs[pageType];
 
+    // ===== DATA =====
     const { data: item, loading, error } = useFetch(
         () => (config ? apiFetch(`${config.apiPath}/${id}`) : Promise.resolve(null)),
         null,
@@ -29,12 +31,12 @@ function DetailPage() {
         [config?.apiPath, id]
     );
 
+    // ===== RENDER =====
     if (!config) return <Navigate to="/home" replace />;
     if (loading) return <p>Loading…</p>;
     if (error) return <p role="alert">{error}</p>;
 
-    // From here on `item` has arrived, so it is safe to use.
-    const title = item.title ?? item.name;   // a person has "name", the others "title"
+    const title = item.title ?? item.name; // a person has a name, the others a title
 
     return (
         <DetailLayout
@@ -50,17 +52,12 @@ function DetailPage() {
                         { label: "START DATE", value: item.startDate ? formatDate(item.startDate) : null },
                         { label: "END DATE", value: item.endDate ? formatDate(item.endDate) : null },
                     ]}
-                    children={<MentionedIn pageType={pageType} id={id} />}
-
-                />
-
-
+                >
+                    <MentionedIn pageType={pageType} id={id} />
+                </DetailBox>
             }
-
-
         >
             <MentionText content={item.content} mentions={mentions ?? []} />
-
         </DetailLayout>
     );
 }

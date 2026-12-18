@@ -1,31 +1,29 @@
+// ===== IMPORTS =====
 import LoginLogoBox from "../../components/loginLogoBox/LoginLogoBox.jsx";
 import LoginForm from "../../components/loginForm/LoginForm.jsx";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
-import "./LoginPage.css"
-
-
+import "./LoginPage.css";
 
 function LoginPage(props) {
 
-
+    // ===== RENDER =====
     return (
+        <PageTransition>
+            <div className="login-grid">
 
-        <>
-            <PageTransition>
-                <div className="login-grid">
-                    <div className="title-card">
-                        <LoginLogoBox
-                            {...props}
-                        />
-                    </div>
-                    <div className="login-form">
-                        <LoginForm
-                        />
-                    </div>
+                {/* ===== LOGO ===== */}
+                <div className="login-logo-card">
+                    <LoginLogoBox {...props} />
                 </div>
-            </PageTransition>
-        </>
-    )
+
+                {/* ===== FORM ===== */}
+                <div className="login-form-area">
+                    <LoginForm />
+                </div>
+
+            </div>
+        </PageTransition>
+    );
 }
 
-export default LoginPage
+export default LoginPage;

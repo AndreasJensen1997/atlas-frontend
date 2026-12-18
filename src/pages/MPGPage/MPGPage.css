@@ -35,7 +35,7 @@
     margin-bottom: 0;
 }
 
-/* ===== PROMPT TYPE (THE BUTTONS) ===== */
+/* ===== PROMPT TYPE ===== */
 
 .mpg-types {
     display: flex;
@@ -84,7 +84,7 @@
     color: var(--button-primary-text);
 }
 
-/* ===== THE PROMPT CARD ===== */
+/* ===== PROMPT CARD ===== */
 
 .mpg-card {
     display: flex;
@@ -230,7 +230,7 @@
     font-size: 0.78rem;
 }
 
-/* ===== SMALL SCREENS ===== */
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 600px) {
     .mpg-card {
