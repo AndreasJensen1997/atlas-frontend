@@ -19,7 +19,6 @@
   grid-auto-rows: auto;
   gap: 20px;
   box-sizing: border-box;
-
   /* farver til haven, afledt af temaet */
   --sand: color-mix(in srgb, var(--dashboard-info-box-background) 78%, #cdb88e);
   --rake: color-mix(in srgb, var(--heading) 7%, transparent);
@@ -142,7 +141,6 @@
   box-shadow: var(--dashboard-shadow-box), inset 0 0 90px rgba(0, 0, 0, 0.07);
   overflow: hidden;
   text-align: left;
-
   /* revet sand: fine vandrette riller + en blød lysplet */
   background:
     radial-gradient(70% 55% at 50% 40%, rgba(255, 255, 255, 0.18), transparent 70%),

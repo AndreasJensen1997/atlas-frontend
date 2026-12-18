@@ -14,46 +14,36 @@
   --input-field-border: #d4c8b4;
   --placeholder: #73604f;
   --label: #73604f;
-
   /*NAVBAR*/
   --navbar-background-color: #3c2e23;
   --navbar-search-field: #4f3c2d;
   --navbar-search-field-text: #aa9a87;
   --navbar-search-field-placeholder: #aa9a87;
   --navbar-section-title: #aa9a87;
-
   /* LINK TEXT*/
   --link-text: #b17b53;
-
   /*POPUP*/
   --pop-up-background: #fbf8f3;
   --pop-up-border: #d4c8b4;
   --pop-up-title: #73604f;
   --pop-up-subtitle: #73604f;
-
   --secondary-text: #8c5c38;
   --terms-and-conditions: #aa9a87;
-
   /*BUTTONS*/
   --button-primary: #b17b53;
   --button-primary-text: #fbf8f3;
-
   --button-secondary: #faf7f2;
   --button-secondary-border: #b17b53;
   --button-secondary-text: #8c5c38;
-
   /*DASHBOARD INFO BOXES*/
   --dashboard-info-box-background: #fbf8f3;
   --long-dashboard-info-box-background: #3c2e23;
   --long-dashboard-info-box-text: #ece2d3;
   --dashboard-info-box-border: #d4c8b4;
-
   --notification-box: rgba(177, 123, 83, 0.1);
-
   /*DIVIDER*/
   --divider: #d4c8b4;
   --divider-text: #73604f;
-
   --background-color: #fff0df;
   --color-bg-input: #fbf8f3;
   --color-border: #d4c8b4;
@@ -65,13 +55,11 @@
   --color-link: #8c5c38;
   --color-secondary-border: #b17b53;
   --color-secondary-text: #8c5c38;
-
   --footer-headings: #3c2e23;
   --footer-paragraphs: #73604f;
   --footer-icons: #b17b53;
   --footer-paragraph-hover: #b17b53ff;
   --footer-icon-hover: #3c2e23;
-
   --dashboard-shadow-box:
     0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(0, 0, 0, 0.03),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
@@ -123,48 +111,36 @@ html::-webkit-scrollbar {
   --input-field-border: #4a3b2c;
   --placeholder: #a9987f;
   --label: #a9987f;
-
   /*NAVBAR*/
   --navbar-background-color: #160f0a;
-
   --navbar-search-field: #281f18;
   --navbar-search-field-text: #aa9a87;
   --navbar-search-field-placeholder: #aa9a87;
   --navbar-section-title: #aa9a87;
-
   /*POPUP*/
   --pop-up-background: #2e241b;
   --pop-up-border: #4a3b2c;
   --pop-up-title: #ede4d3;
   --pop-up-subtitle: #ede4d3;
-
   --secondary-text: #d9a579;
   --terms-and-conditions: #aa9a87;
-
   /*BUTTONS*/
   --button-primary: #b17b53;
   --button-primary-text: #fbf8f3;
-
   --button-secondary: #2e241b;
   --button-secondary-border: #b17b535e;
   --button-secondary-text: #d9a579;
-
   /*DIVIDER*/
   --divider: #4a3b2c;
   --divider-text: #a9987f;
-
   /* LINK TEXT*/
   --link-text: #8c5c38;
-
-
   /*DASHBOARD INFO BOXES*/
     --dashboard-info-box-background: rgba(177, 123, 83, 0.1);
   --long-dashboard-info-box-background: #b17b53;
   --long-dashboard-info-box-text: #fbf8f3;
   --dashboard-info-box-border: #4a3b2c;
-
   --notification-box: rgba(177, 123, 83, 0.1);
-
   --background-color: #211812;
   --color-bg-input: #e19e2d;
   --color-border: rgba(212, 200, 180, 0.4);
@@ -176,13 +152,11 @@ html::-webkit-scrollbar {
   --color-link: rgba(140, 92, 56, 0.37);
   --color-secondary-border: rgba(177, 123, 83, 0.37);
   --color-secondary-text: #8c5c38;
-
   --footer-headings: #ede4d3;
   --footer-paragraphs: #a9987f;
   --footer-icons: #a9987f;
   --footer-paragraph-hover: #a9987fff;
   --footer-icon-hover: #ede4d3;
-
   --dashboard-shadow-box:
     0 1px 3px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.2);
   --dashboard-shadow-box-hover:
@@ -211,7 +185,6 @@ html::-webkit-scrollbar {
       rgba(48, 209, 188, 0.12),
       transparent 60%
     );
-
   /* TEXT / FORM */
   --heading: #1d1d1f;
   --heading-reverse: #f5f5f7;
@@ -221,7 +194,6 @@ html::-webkit-scrollbar {
   --input-field-border: rgba(60, 60, 67, 0.16);
   --placeholder: #98989f;
   --label: #515154;
-
   /* NAVBAR: mørkt, frostet glas (lys tekst virker uændret) */
   --navbar-background-color: #1c1c21;
   --navbar-glass: rgba(28, 28, 33, 0.86);
@@ -229,7 +201,6 @@ html::-webkit-scrollbar {
   --navbar-search-field-text: #f5f5f7;
   --navbar-search-field-placeholder: #98989f;
   --navbar-section-title: #a1a1a8;
-
   /* POPUP */
   --pop-up-background: rgba(255, 255, 255, 0.78);
   --pop-up-border: rgba(255, 255, 255, 0.7);
@@ -237,25 +208,21 @@ html::-webkit-scrollbar {
   --pop-up-subtitle: #6e6e73;
   --secondary-text: #0a84ff;
   --terms-and-conditions: #98989f;
-
   /* BUTTONS */
   --button-primary: #0a84ff;
   --button-primary-text: #ffffff;
   --button-secondary: rgba(255, 255, 255, 0.6);
   --button-secondary-border: rgba(60, 60, 67, 0.16);
   --button-secondary-text: #3a3a3f;
-
   /* DASHBOARD INFO BOXES */
   --dashboard-info-box-background: rgba(255, 255, 255, 0.58);
   --long-dashboard-info-box-background: rgba(28, 28, 33, 0.82);
   --long-dashboard-info-box-text: #f5f5f7;
   --dashboard-info-box-border: rgba(255, 255, 255, 0.75);
   --notification-box: rgba(10, 132, 255, 0.1);
-
   /* DIVIDER */
   --divider: rgba(60, 60, 67, 0.12);
   --divider-text: #6e6e73;
-
   /* GENERAL */
   --background-color: #eef0f6;
   --color-bg-input: rgba(255, 255, 255, 0.65);
@@ -268,14 +235,12 @@ html::-webkit-scrollbar {
   --color-link: #0a6fe0;
   --color-secondary-border: rgba(60, 60, 67, 0.16);
   --color-secondary-text: #3a3a3f;
-
   /* FOOTER */
   --footer-headings: #1d1d1f;
   --footer-paragraphs: #6e6e73;
   --footer-icons: #0a84ff;
   --footer-paragraph-hover: #0a84ff;
   --footer-icon-hover: #1d1d1f;
-
   /* SHADOWS */
   --dashboard-shadow-box:
     0 1px 1px rgba(0, 0, 0, 0.03), 0 8px 30px rgba(31, 38, 135, 0.08);
@@ -304,7 +269,6 @@ html::-webkit-scrollbar {
       rgba(48, 209, 188, 0.11),
       transparent 60%
     );
-
   --heading: #f5f5f7;
   --heading-reverse: #f5f5f7;
   --subtitle: #a1a1a8;
@@ -313,36 +277,30 @@ html::-webkit-scrollbar {
   --input-field-border: rgba(255, 255, 255, 0.12);
   --placeholder: #7d7d85;
   --label: #c7c7cc;
-
   --navbar-background-color: #141418;
   --navbar-glass: rgba(24, 24, 29, 0.66);
   --navbar-search-field: rgba(255, 255, 255, 0.08);
   --navbar-search-field-text: #f5f5f7;
   --navbar-search-field-placeholder: #7d7d85;
   --navbar-section-title: #a1a1a8;
-
   --pop-up-background: rgba(34, 34, 40, 0.72);
   --pop-up-border: rgba(255, 255, 255, 0.12);
   --pop-up-title: #f5f5f7;
   --pop-up-subtitle: #a1a1a8;
   --secondary-text: #64b0ff;
   --terms-and-conditions: #7d7d85;
-
   --button-primary: #0a84ff;
   --button-primary-text: #ffffff;
   --button-secondary: rgba(255, 255, 255, 0.07);
   --button-secondary-border: rgba(255, 255, 255, 0.12);
   --button-secondary-text: #d1d1d6;
-
   --dashboard-info-box-background: rgba(255, 255, 255, 0.055);
   --long-dashboard-info-box-background: rgba(10, 132, 255, 0.85);
   --long-dashboard-info-box-text: #ffffff;
   --dashboard-info-box-border: rgba(255, 255, 255, 0.1);
   --notification-box: rgba(10, 132, 255, 0.16);
-
   --divider: rgba(255, 255, 255, 0.1);
   --divider-text: #a1a1a8;
-
   --background-color: #0b0b0f;
   --color-bg-input: rgba(255, 255, 255, 0.07);
   --color-border: rgba(255, 255, 255, 0.12);
@@ -354,13 +312,11 @@ html::-webkit-scrollbar {
   --color-link: #64b0ff;
   --color-secondary-border: rgba(255, 255, 255, 0.12);
   --color-secondary-text: #d1d1d6;
-
   --footer-headings: #f5f5f7;
   --footer-paragraphs: #a1a1a8;
   --footer-icons: #0a84ff;
   --footer-paragraph-hover: #64b0ff;
   --footer-icon-hover: #f5f5f7;
-
   --dashboard-shadow-box:
     0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 32px rgba(0, 0, 0, 0.35);
   --dashboard-shadow-box-hover:

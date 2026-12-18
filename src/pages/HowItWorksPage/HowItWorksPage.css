@@ -2,8 +2,6 @@
 
 .how-it-works-return-button {
     padding: 3rem 2rem 0rem;
-
-
 }
 
 .how-it-works {
@@ -17,12 +15,9 @@
 
 .how-it-works__eyebrow {
     display: block;
-
     color: var(--button-primary);
-
     font-size: 0.72rem;
     font-weight: 700;
-
     letter-spacing: 0.18em;
     text-transform: uppercase;
 }
@@ -178,9 +173,7 @@
 .structure-branch__line {
     width: 100%;
     height: 1px;
-
     margin-bottom: 35px;
-
     background: var(--dashboard-info-box-border);
 }
 
@@ -360,13 +353,11 @@
 }
 
 
-/* ===== RESPONSIVE ===== */
+/* ===== MEDIA QUERIES ===== */
 
 @media screen and (max-width: 768px) {
-
     .how-it-works__hero {
         width: calc(100% - 40px);
-
         padding-top: 90px;
         padding-bottom: 90px;
     }
@@ -377,11 +368,9 @@
         width: calc(100% - 40px);
     }
 
-
     /* Structure */
     .structure-branches {
         grid-template-columns: 1fr;
-
         gap: 20px;
     }
 
@@ -389,16 +378,12 @@
         display: none;
     }
 
-
     /* Layers */
     .how-it-works__layer {
         grid-template-columns: 45px minmax(0, 1fr);
-
         gap: 20px;
-
         padding: 65px 0;
     }
-
 
     /* Metaphor */
     .metaphor-card {
@@ -417,16 +402,13 @@
         border-right: none;
     }
 
-
     /* Ending */
     .how-it-works__ending {
         padding: 100px 20px;
     }
 }
 
-
 @media screen and (max-width: 480px) {
-
     .how-it-works__hero-title {
         font-size: 3.5rem;
     }

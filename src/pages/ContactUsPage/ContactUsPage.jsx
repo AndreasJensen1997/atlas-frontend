@@ -1,18 +1,18 @@
+// ===== IMPORTS =====
 import "./ContactUsPage.css";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import ReturnButton from "../../components/returnButton/ReturnButton.jsx";
 
 function ContactUsPage() {
+
+    // ===== RENDER =====
     return (
         <PageTransition>
             <main className="contact-page">
 
-                {/* TOP BAR */}
+                <ReturnButton />
 
-                <ReturnButton></ReturnButton>
-
-
-                {/* HERO / INTRO */}
+                {/* ===== HERO / INTRO ===== */}
                 <section className="contact-intro">
 
                     <div className="contact-intro__number">
@@ -41,11 +41,10 @@ function ContactUsPage() {
 
                 </section>
 
-
-                {/* CONTACT AREA */}
+                {/* ===== CONTACT AREA ===== */}
                 <section className="contact-main">
 
-                    {/* LEFT SIDE */}
+                    {/* ===== LEFT SIDE ===== */}
                     <div className="contact-info">
 
                         <div className="contact-info__heading">
@@ -57,7 +56,6 @@ function ContactUsPage() {
                                 Start a conversation.
                             </h2>
                         </div>
-
 
                         <div className="contact-methods">
 
@@ -75,7 +73,6 @@ function ContactUsPage() {
                                 </div>
                             </div>
 
-
                             <div className="contact-method">
                             <span className="contact-method__number">
                                 02
@@ -89,7 +86,6 @@ function ContactUsPage() {
                                     </p>
                                 </div>
                             </div>
-
 
                             <div className="contact-method">
                             <span className="contact-method__number">
@@ -109,8 +105,7 @@ function ContactUsPage() {
 
                     </div>
 
-
-                    {/* FORM */}
+                    {/* ===== FORM ===== */}
                     <div className="contact-form-container">
 
                         <form className="contact-form">
@@ -129,7 +124,6 @@ function ContactUsPage() {
                                     />
                                 </div>
 
-
                                 <div className="contact-field">
                                     <label htmlFor="contact-email">
                                         Email
@@ -143,7 +137,6 @@ function ContactUsPage() {
                                 </div>
 
                             </div>
-
 
                             <div className="contact-field">
 
@@ -159,7 +152,6 @@ function ContactUsPage() {
 
                             </div>
 
-
                             <div className="contact-field">
 
                                 <label htmlFor="contact-message">
@@ -173,7 +165,6 @@ function ContactUsPage() {
                                 />
 
                             </div>
-
 
                             <button
                                 type="button"
@@ -189,15 +180,13 @@ function ContactUsPage() {
 
                 </section>
 
-
-                {/* BEFORE CONTACTING */}
+                {/* ===== BEFORE CONTACTING ===== */}
                 <section className="contact-help">
 
                     <div className="contact-help__label">
                         <span>02</span>
                         BEFORE YOU REACH OUT
                     </div>
-
 
                     <div className="contact-help__content">
 
@@ -210,10 +199,8 @@ function ContactUsPage() {
 
                 </section>
 
-
-                {/* FINAL MESSAGE */}
+                {/* ===== FINAL MESSAGE ===== */}
                 <section className="contact-footer-message">
-
 
                     <h2>
                         Every story starts

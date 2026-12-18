@@ -97,7 +97,6 @@
   --p-line: #d4c8b4;
   --p-accent: #b17b53;
   --p-text: #382b21;
-
   display: flex;
   gap: 4px;
   width: 100%;
@@ -215,7 +214,6 @@
   --fill: 50%;               /* set from React: how much of the track is filled */
   --track-height: 8px;
   --thumb-size: 22px;
-
   flex: 1;
   min-width: 0;
   height: 1.75rem;           /* room for the thumb and the focus ring */

@@ -10,7 +10,6 @@
        so it stays sand in light mode and becomes a dark brown in dark mode. */
     --ob-card: color-mix(in srgb, var(--divider, #D4C8B4) 55%, var(--background-color, #fff0df));
     --ob-accent: var(--button-primary, #B17B53);
-
     position: relative;
     z-index: 1;
     display: flex;

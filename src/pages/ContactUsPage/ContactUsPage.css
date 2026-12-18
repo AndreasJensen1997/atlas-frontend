@@ -6,47 +6,6 @@
     grid-template-rows: 1fr;
     background: var(--background-color);
     color: var(--heading);
-
-}
-
-
-/* ===== RETURN BUTTON ===== */
-
-.contact-return-button {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    padding: 9px 14px;
-
-    background: transparent;
-    border: 1px solid rgba(237, 228, 211, 0.2);
-    border-radius: 9px;
-
-    color: var(--heading-reverse);
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition:
-            background-color 0.2s ease,
-            border-color 0.2s ease,
-            transform 0.2s ease;
-}
-
-.contact-return-button:hover {
-    background: rgba(237, 228, 211, 0.08);
-    border-color: rgba(237, 228, 211, 0.35);
-
-    transform: translateX(-2px);
-}
-
-.contact-return-button span {
-    font-size: 18px;
-    line-height: 1;
 }
 
 
@@ -56,19 +15,15 @@
     display: grid;
     grid-template-columns: 90px minmax(0, 1fr);
     gap: 30px;
-
     width: min(860px, calc(100% - 64px));
     margin: 0 auto;
     padding: 90px 0 110px;
-
     border-bottom: 1px solid var(--divider);
 }
 
 .contact-intro__number {
     padding-top: 6px;
-
     color: var(--secondary-text);
-
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -76,9 +31,7 @@
 
 .contact-eyebrow {
     margin: 0 0 16px;
-
     color: var(--secondary-text);
-
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.18em;
@@ -86,11 +39,8 @@
 
 .contact-intro h1 {
     max-width: 700px;
-
     margin: 0;
-
     color: var(--heading);
-
     font-size: clamp(45px, 6vw, 72px);
     font-weight: 700;
     line-height: 1.02;
@@ -103,11 +53,8 @@
 
 .contact-intro__text {
     max-width: 620px;
-
     margin: 30px 0 0;
-
     color: var(--subtitle);
-
     font-size: 17px;
     line-height: 1.8;
 }
@@ -119,9 +66,7 @@
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
     gap: 90px;
-
     width: min(1100px, calc(100% - 64px));
-
     margin: 0 auto;
     padding: 100px 0 120px;
 }
@@ -155,9 +100,7 @@
     display: grid;
     grid-template-columns: 35px 1fr;
     gap: 15px;
-
     padding: 22px 0;
-
     border-top: 1px solid var(--divider);
 }
 
@@ -167,26 +110,20 @@
 
 .contact-method__number {
     padding-top: 3px;
-
     color: var(--secondary-text);
-
     font-size: 11px;
     font-weight: 700;
 }
 
 .contact-method h3 {
     margin: 0 0 7px;
-
     color: var(--heading);
-
     font-size: 15px;
 }
 
 .contact-method p {
     margin: 0;
-
     color: var(--subtitle);
-
     font-size: 14px;
     line-height: 1.6;
 }
@@ -231,21 +168,14 @@
 .contact-field textarea {
     width: 100%;
     box-sizing: border-box;
-
     padding: 13px 14px;
-
     background: var(--input-field);
-
     border:none;
     border-radius: 9px;
-
     color: var(--heading);
-
     font-family: inherit;
     font-size: 14px;
-
     outline: none;
-
     transition:
             border-color 0.2s ease,
             box-shadow 0.2s ease;
@@ -268,7 +198,6 @@
 .contact-field input:focus,
 .contact-field textarea:focus {
     border-color: var(--input-focus);
-
     box-shadow: 0 0 0 3px rgba(177, 123, 83, 0.12);
 }
 
@@ -280,23 +209,16 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-
     width: 100%;
-
     padding: 14px 20px;
-
     background: var(--button-primary);
     border: 1px solid var(--button-primary);
     border-radius: 10px;
-
     color: var(--button-primary-text);
-
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-
     cursor: pointer;
-
     transition:
             transform 0.2s ease,
             filter 0.2s ease;
@@ -318,21 +240,16 @@
     display: grid;
     grid-template-columns: 220px minmax(0, 700px);
     gap: 80px;
-
     width: min(1100px, calc(100% - 64px));
-
     margin: 0 auto;
     padding: 90px 0 110px;
-
     border-top: 1px solid var(--divider);
 }
 
 .contact-help__label {
     display: flex;
     gap: 15px;
-
     color: var(--subtitle);
-
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -344,11 +261,8 @@
 
 .contact-help__content h2 {
     max-width: 500px;
-
     margin: 0 0 60px;
-
     color: var(--heading);
-
     font-size: clamp(30px, 4vw, 44px);
     line-height: 1.15;
     letter-spacing: -0.025em;
@@ -368,29 +282,23 @@
 
 .contact-footer-message {
     padding: 120px 24px;
-
     background: var(--navbar-background-color);
-
     text-align: center;
 }
 
 .contact-footer-message h2 {
     max-width: 700px;
-
     margin: 0 auto;
-
     color: var(--heading-reverse);
-
     font-size: clamp(34px, 5vw, 58px);
     line-height: 1.1;
     letter-spacing: -0.035em;
 }
 
 
-/* ===== TABLET ===== */
+/* ===== MEDIA QUERIES ===== */
 
 @media screen and (max-width: 850px) {
-
     .contact-main {
         grid-template-columns: 1fr;
         gap: 60px;
@@ -410,16 +318,7 @@
     }
 }
 
-
-/* ===== MOBILE ===== */
-
 @media screen and (max-width: 650px) {
-
-    .contact-topbar {
-        height: 68px;
-        padding: 0 18px;
-    }
-
     .contact-intro,
     .contact-main,
     .contact-help {
@@ -429,7 +328,6 @@
     .contact-intro {
         grid-template-columns: 1fr;
         gap: 12px;
-
         padding: 65px 0 75px;
     }
 
@@ -451,7 +349,6 @@
 
     .contact-help {
         display: block;
-
         padding: 70px 0 80px;
     }
 
@@ -468,20 +365,7 @@
     }
 }
 
-
-/* ===== SMALL MOBILE ===== */
-
 @media screen and (max-width: 450px) {
-
-    .contact-logo {
-        font-size: 13px;
-    }
-
-    .contact-return-button {
-        padding: 8px 11px;
-        font-size: 13px;
-    }
-
     .contact-intro h1 {
         font-size: 43px;
     }

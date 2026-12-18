@@ -13,7 +13,6 @@
 
 .action-complete-container {
   --accent: var(--button-primary);
-
   position: relative;
   display: flex;
   flex-direction: column;

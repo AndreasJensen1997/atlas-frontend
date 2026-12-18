@@ -1,103 +1,103 @@
+// ===== IMPORTS =====
 import "./HowItWorksPage.css";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import ReturnButton from "../../components/returnButton/ReturnButton.jsx";
 
-function HowItWorksPage() {
-    const layers = [
-        {
-            number: "01",
-            title: "Stories",
-            subtitle: "The big picture.",
-            description:
-                "A Story is a collection of chapters that describes a larger period, journey, or part of your life.",
-            examples: [
-                "My years in Japan",
-                "University",
-                "My childhood",
-                "A summer I'll never forget"
-            ]
-        },
-        {
-            number: "02",
-            title: "Chapters",
-            subtitle: "Break a story into meaningful sections.",
-            description:
-                "Chapters divide a Story into smaller parts. They can represent a period of time, a place, an experience, or an important phase of your life.",
-            examples: [
-                "Tokyo",
-                "Hokkaido",
-                "My first semester",
-                "Moving to Copenhagen"
-            ]
-        },
-        {
-            number: "03",
-            title: "Memories",
-            subtitle: "The moments that make up your story.",
-            description:
-                "A Memory is a specific moment you want to preserve. Memories are the heart of Atlas and can connect to the people, places, and artifacts that were part of them.",
-            examples: [
-                "Watching the sunrise in Tokyo",
-                "The day I met Emma",
-                "That rainy afternoon",
-                "Graduation day"
-            ]
-        },
-        {
-            number: "04",
-            title: "People",
-            subtitle: "The people who were part of your story.",
-            description:
-                "People can appear across many different memories, chapters, and stories. One person doesn't have to belong to just one moment.",
-            examples: [
-                "Family",
-                "Friends",
-                "Classmates",
-                "People you met along the way"
-            ]
-        },
-        {
-            number: "05",
-            title: "Places",
-            subtitle: "Where your memories happened.",
-            description:
-                "Places give your memories a physical location. A single place can connect many different memories and chapters together.",
-            examples: [
-                "Tokyo",
-                "Your childhood home",
-                "University",
-                "That café you always visited"
-            ]
-        },
-        {
-            number: "06",
-            title: "Artifacts",
-            subtitle: "The things that carry your memories.",
-            description:
-                "Artifacts are the objects, images, sounds, and other pieces of your life that help preserve a memory.",
-            examples: [
-                "Photographs",
-                "Tickets",
-                "Letters",
-                "Songs and souvenirs"
-            ]
-        }
-    ];
+// ===== CONSTANTS =====
+const LAYERS = [
+    {
+        number: "01",
+        title: "Stories",
+        subtitle: "The big picture.",
+        description:
+            "A Story is a collection of chapters that describes a larger period, journey, or part of your life.",
+        examples: [
+            "My years in Japan",
+            "University",
+            "My childhood",
+            "A summer I'll never forget"
+        ]
+    },
+    {
+        number: "02",
+        title: "Chapters",
+        subtitle: "Break a story into meaningful sections.",
+        description:
+            "Chapters divide a Story into smaller parts. They can represent a period of time, a place, an experience, or an important phase of your life.",
+        examples: [
+            "Tokyo",
+            "Hokkaido",
+            "My first semester",
+            "Moving to Copenhagen"
+        ]
+    },
+    {
+        number: "03",
+        title: "Memories",
+        subtitle: "The moments that make up your story.",
+        description:
+            "A Memory is a specific moment you want to preserve. Memories are the heart of Atlas and can connect to the people, places, and artifacts that were part of them.",
+        examples: [
+            "Watching the sunrise in Tokyo",
+            "The day I met Emma",
+            "That rainy afternoon",
+            "Graduation day"
+        ]
+    },
+    {
+        number: "04",
+        title: "People",
+        subtitle: "The people who were part of your story.",
+        description:
+            "People can appear across many different memories, chapters, and stories. One person doesn't have to belong to just one moment.",
+        examples: [
+            "Family",
+            "Friends",
+            "Classmates",
+            "People you met along the way"
+        ]
+    },
+    {
+        number: "05",
+        title: "Places",
+        subtitle: "Where your memories happened.",
+        description:
+            "Places give your memories a physical location. A single place can connect many different memories and chapters together.",
+        examples: [
+            "Tokyo",
+            "Your childhood home",
+            "University",
+            "That café you always visited"
+        ]
+    },
+    {
+        number: "06",
+        title: "Artifacts",
+        subtitle: "The things that carry your memories.",
+        description:
+            "Artifacts are the objects, images, sounds, and other pieces of your life that help preserve a memory.",
+        examples: [
+            "Photographs",
+            "Tickets",
+            "Letters",
+            "Songs and souvenirs"
+        ]
+    }
+];
 
+function HowItWorksPage() {
+
+    // ===== RENDER =====
     return (
         <PageTransition>
         <main className="how-it-works">
             <div className="how-it-works-return-button">
-            <ReturnButton
-            />
+                <ReturnButton />
             </div>
 
-            {/* =========================================
-                HERO
-            ========================================= */}
+            {/* ===== HERO ===== */}
 
             <section className="how-it-works__hero">
-
 
                 <span className="how-it-works__eyebrow">
                     HOW ATLAS WORKS
@@ -121,10 +121,7 @@ function HowItWorksPage() {
 
             </section>
 
-
-            {/* =========================================
-                STRUCTURE
-            ========================================= */}
+            {/* ===== STRUCTURE ===== */}
 
             <section className="how-it-works__structure">
 
@@ -138,7 +135,6 @@ function HowItWorksPage() {
                         with a <em>story.</em>
                     </h2>
                 </div>
-
 
                 <div className="structure-diagram">
 
@@ -196,14 +192,11 @@ function HowItWorksPage() {
 
             </section>
 
-
-            {/* =========================================
-                LAYERS
-            ========================================= */}
+            {/* ===== LAYERS ===== */}
 
             <section className="how-it-works__layers">
 
-                {layers.map((layer) => (
+                {LAYERS.map((layer) => (
                     <article
                         className="how-it-works__layer"
                         key={layer.number}
@@ -251,10 +244,7 @@ function HowItWorksPage() {
 
             </section>
 
-
-            {/* =========================================
-                BOOK METAPHOR
-            ========================================= */}
+            {/* ===== BOOK METAPHOR ===== */}
 
             <section className="how-it-works__metaphor">
 
@@ -274,7 +264,6 @@ function HowItWorksPage() {
                         the characters. Your places are the settings.
                         And your artifacts are the things that remain.
                     </p>
-
 
                     <div className="metaphor-grid">
 
@@ -314,10 +303,7 @@ function HowItWorksPage() {
 
             </section>
 
-
-            {/* =========================================
-                FINAL SECTION
-            ========================================= */}
+            {/* ===== FINAL SECTION ===== */}
 
             <section className="how-it-works__ending">
 
