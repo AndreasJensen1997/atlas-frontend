@@ -1,3 +1,5 @@
+/* ===== PAGE ===== */
+
 .dashboard {
   display: flex;
   flex-direction: column;
@@ -6,7 +8,8 @@
   text-align: left;
 }
 
-/* ----- HEADER ------ */
+
+/* ===== HEADER ===== */
 
 .dashboard-header {
   display: flex;
@@ -19,54 +22,51 @@
   color: var(--heading);
   font-family: "Lora", serif;
   font-size: 2.125rem;
-  font-style: normal;
   font-weight: 700;
   line-height: normal;
-  text-align: left;
 }
 
 .dashboard-introduction {
+  margin-top: 0;
+  margin-bottom: 20px;
   color: var(--subtitle);
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
-  font-style: normal;
   font-weight: 400;
   line-height: normal;
-  margin-top: 0;
-  margin-bottom: 20px;
 }
 
-/* ----- NOTIFICATIONS ------ */
 
+/* ===== NOTIFICATIONS ===== */
+
+/* Always the size of the closed box, so the header never grows */
 .notification-anchor {
-  position: relative; /* the box is placed inside this */
+  position: relative;
   flex-shrink: 0;
-  width: 56px; /* always the size of the closed box, so the header never grows */
+  width: 56px;
   height: 56px;
 }
 
+/* Absolute: opens on top of the page instead of pushing it down */
 .notification-box {
-  position: absolute; /* opens on top of the page instead of pushing it down */
+  position: absolute;
   top: 0;
   right: 0;
+  z-index: 100;
   width: 56px;
   height: 56px;
   padding: 8px;
   box-sizing: border-box;
+  overflow: hidden;
   border-radius: 10px;
   background: rgba(177, 123, 83, 0.1);
-  overflow: hidden;
-  z-index: 100;
+  color: var(--heading);
   transition:
     width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
     height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
     border-radius 0.35s ease,
     background 0.35s ease,
     box-shadow 0.35s ease;
-  color: var(--heading);
-}
-
-.notification-box:hover {
 }
 
 .notification-box:hover .notification-box-path {
@@ -74,24 +74,24 @@
 }
 
 .notification-box--open {
+  z-index: 1000;
   width: 400px;
   height: 400px;
-  border-radius: 18px;
-  background: var(--pop-up-background);
-  box-shadow: 0 12px 35px rgba(60, 46, 35, 0.15);
-  z-index: 1000;
   border: 1px solid var(--pop-up-border);
+  background: var(--pop-up-background);
   box-shadow: var(--dashboard-shadow-box-hover);
-  scrollbar-color: color-mix(in srgb, var(--button-primary) 40%, transparent)
-    transparent;
-  border-radius: 10px;
 }
 
-.notification-box--open .notification-content {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.15s;
-  pointer-events: auto;
+.notification-button {
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }
 
 .notification-box--open .notification-button {
@@ -101,32 +101,27 @@
   transform: rotate(180deg);
 }
 
-.notification-button {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  z-index: 1000;
+.notification-svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .notification-content {
-  font-family: "Inter", sans-serif;
   margin-left: 10px;
+  font-family: "Inter", sans-serif;
   opacity: 0;
   transform: translateY(-8px);
+  pointer-events: none;
   transition:
     opacity 0.2s ease,
     transform 0.25s ease;
-  pointer-events: none;
 }
 
-.notification-svg {
-  display: block; /* Removes baseline spacing */
-  flex-shrink: 0; /* never squeeze the icon */
+.notification-box--open .notification-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0.15s;
 }
 
 .notification-divider {
@@ -134,8 +129,7 @@
   align-items: center;
   gap: 13px;
   width: 100%;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  margin: 20px 0;
 }
 
 .notification-divider-line {
@@ -144,11 +138,8 @@
   background: var(--divider);
 }
 
-/* ============================================================
-   THE BENTO GRID
-   12 columns. Each box says how many columns it takes up.
-   Boxes in the same row get the same height.
-   ============================================================ */
+
+/* ===== BENTO GRID ===== */
 
 .bento {
   display: grid;
@@ -157,13 +148,15 @@
   margin-top: 20px;
 }
 
-/* ----- ONE BOX ------ */
+
+/* ===== BOX ===== */
 
 .bento-tile {
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: 20px 24px;
+  border: 1px solid color-mix(in srgb, var(--button-primary) 18%, transparent);
   border-radius: 10px;
   background: rgba(177, 123, 83, 0.1);
   text-decoration: none;
@@ -172,41 +165,38 @@
     transform 0.2s ease;
 }
 
-/* Only the boxes that are links lift when you point at them */
+/* Only the boxes that are links lift on hover */
 a.bento-tile:hover {
   box-shadow: var(--dashboard-shadow-box-hover);
   transform: translateY(-1px);
 }
-.bento-tile,
-.settings-box-container {
-  border: 1px solid color-mix(in srgb, var(--button-primary) 18%, transparent);
-}
 
-/* ----- BOX SIZES (how many of the 12 columns) ------ */
 
-.bento-dark {
-  grid-column: span 12;
-}
+/* ===== BOX SIZES ===== */
+
 .bento-small {
   grid-column: span 2;
 }
-.bento-hero {
-  grid-column: span 8;
-}
-.bento-side {
-  grid-column: span 4;
-}
-.bento-medium {
-  grid-column: span 4;
-}
-.bento-wide {
-  grid-column: span 6;
-}
+
 .bento-quarter {
   grid-column: span 3;
 }
 
-/* ----- INSIDE A BOX ------ */
+.bento-side,
+.bento-medium {
+  grid-column: span 4;
+}
+
+.bento-wide {
+  grid-column: span 6;
+}
+
+.bento-hero {
+  grid-column: span 8;
+}
+
+
+/* ===== INSIDE A BOX ===== */
 
 .bento-icon-row {
   display: flex;
@@ -217,20 +207,14 @@ a.bento-tile:hover {
 
 .bento-icon {
   flex-shrink: 0;
-  color: #aa9a87; /* the icons use this color (fill="currentColor") */
-}
-
-/* On the dark box the icon takes the color of the box's own text */
-.bento-dark .bento-icon {
-  color: var(--long-dashboard-info-box-text);
+  color: #aa9a87;
 }
 
 .bento-title {
   margin: 0;
   color: var(--heading);
-  font-family: Inter, sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 1.375rem;
-  font-style: normal;
   font-weight: 600;
   line-height: normal;
 }
@@ -238,9 +222,8 @@ a.bento-tile:hover {
 .bento-description {
   margin: 6px 0 0 0;
   color: var(--subtitle);
-  font-family: Inter, sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.78125rem;
-  font-style: normal;
   font-weight: 400;
   line-height: 1.4;
 }
@@ -252,38 +235,27 @@ a.bento-tile:hover {
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-align: left;
 }
 
-/* The label next to an icon: no space below it, the row handles that */
 .bento-label--inline {
   margin: 0;
 }
 
-/* ----- ON THIS DAY ------ */
 
-.onthisday-link {
-  display: block;
-  margin-top: 0.75rem;
-  text-decoration: none;
-}
+/* ===== STAT BOXES ===== */
 
-.onthisday-title {
-  color: var(--heading);
+.stat-number {
   font-family: "Lora", serif;
-  font-size: 1.375rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+  line-height: 1.1;
 }
 
-.onthisday-link:hover .onthisday-title {
-  text-decoration: underline;
-}
 
-/* ----- THE DARK BOX (quick add) ------ */
+/* ===== QUICK ADD ===== */
 
 .bento-dark {
+  grid-column: span 12;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
@@ -293,12 +265,12 @@ a.bento-tile:hover {
   background: var(--long-dashboard-info-box-background);
 }
 
+.bento-dark .bento-icon,
 .bento-title--dark,
 .bento-description--dark {
   color: var(--long-dashboard-info-box-text);
 }
 
-/* Buttons on the dark box. They borrow the colors of the box's own text. */
 .quick-add {
   display: flex;
   flex-wrap: wrap;
@@ -309,8 +281,7 @@ a.bento-tile:hover {
   display: inline-flex;
   align-items: center;
   padding: 0.65rem 1rem;
-  border: 1px solid
-    color-mix(in srgb, var(--long-dashboard-info-box-text) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--long-dashboard-info-box-text) 45%, transparent);
   border-radius: 0.5815rem;
   color: var(--long-dashboard-info-box-text);
   font-family: "Inter", sans-serif;
@@ -324,21 +295,13 @@ a.bento-tile:hover {
 }
 
 .quick-add-button:hover {
-  background: var(--long-dashboard-info-box-text);
   border-color: var(--long-dashboard-info-box-text);
+  background: var(--long-dashboard-info-box-text);
   color: var(--long-dashboard-info-box-background);
 }
 
-/* ----- SMALL BOXES (numbers) ------ */
 
-.stat-number {
-  font-family: "Lora", serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-/* ----- CONTINUE WRITING ------ */
+/* ===== CONTINUE WRITING ===== */
 
 .recent-list {
   margin: 0;
@@ -378,7 +341,8 @@ a.bento-tile:hover {
   text-decoration: underline;
 }
 
-/* ----- FROM YOUR ATLAS ------ */
+
+/* ===== FROM YOUR ATLAS ===== */
 
 .featured-type {
   margin: 0 0 0.25rem 0;
@@ -414,6 +378,31 @@ a.bento-tile:hover {
   padding-top: 1.25rem;
 }
 
+
+/* ===== ON THIS DAY ===== */
+
+.onthisday-link {
+  display: block;
+  margin-top: 0.75rem;
+  text-decoration: none;
+}
+
+.onthisday-title {
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.onthisday-link:hover .onthisday-title {
+  text-decoration: underline;
+}
+
+
+/* ===== BUTTONS ===== */
+
 .dashboard-button {
   display: inline-flex;
   align-items: center;
@@ -438,8 +427,8 @@ a.bento-tile:hover {
 }
 
 .dashboard-button--secondary {
-  background: var(--button-secondary);
   border-color: var(--button-secondary-border);
+  background: var(--button-secondary);
   color: var(--button-secondary-text);
 }
 
@@ -447,7 +436,8 @@ a.bento-tile:hover {
   border-color: var(--button-primary);
 }
 
-/* ----- LOADING, ERROR AND THE EMPTY ATLAS ------ */
+
+/* ===== LOADING AND ERROR ===== */
 
 .dashboard-message {
   grid-column: span 12;
@@ -456,6 +446,9 @@ a.bento-tile:hover {
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
 }
+
+
+/* ===== EMPTY ATLAS ===== */
 
 .dashboard-empty {
   grid-column: span 12;
@@ -487,12 +480,13 @@ a.bento-tile:hover {
   gap: 0.6rem;
 }
 
-/* ----- SMALLER SCREENS ------ */
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 1100px) {
   .bento-small {
     grid-column: span 4;
-  } /* three per row */
+  }
 }
 
 @media (max-width: 900px) {
@@ -501,9 +495,7 @@ a.bento-tile:hover {
   .bento-medium {
     grid-column: span 12;
   }
-  .bento-medium {
-    grid-column: span 12;
-  }
+
   .bento-quarter {
     grid-column: span 6;
   }
@@ -512,7 +504,8 @@ a.bento-tile:hover {
 @media (max-width: 600px) {
   .bento-small {
     grid-column: span 6;
-  } /* two per row */
+  }
+
   .bento-quarter {
     grid-column: span 12;
   }
@@ -528,4 +521,3 @@ a.bento-tile:hover {
     transition: none;
   }
 }
-

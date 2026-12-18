@@ -1,6 +1,6 @@
 // ===== IMPORTS =====
 import "./Dashboard.css";
-import { use, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getAll } from "../../api/resources.js";
 import { getCurrentUser } from "../../api/CurrentUser.js";
@@ -36,20 +36,17 @@ const ICONS = {
   words: { viewBox: "0 0 24 24", d: "M4 6h16v2H4zM4 11h16v2H4zM4 16h10v2H4z" },
 };
 
-// One request per type, all at the same time.
-// The answer is a list of lists, in the same order as TYPES: [chapters, stories, ...]
+
+// ===== DATA =====
+
+// Returns one list per type, in the same order as TYPES
 function getEverything() {
   return Promise.all(TYPES.map((type) => getAll(formConfigs[type.key].apiPath)));
 }
 
-// ===== HANDLERS =====
-function Icon({ name }) {
-  const icon = ICONS[name];
-  return (
-    <svg className="bento-icon" width="26" height="26" viewBox={icon.viewBox} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d={icon.d} fill="currentColor" fillRule={icon.evenodd ? "evenodd" : undefined} clipRule={icon.evenodd ? "evenodd" : undefined} />
-    </svg>
-  );
+// ===== HELPERS =====
+function lastChanged(item) {
+  return item.updatedAt ?? item.createdAt ?? null;
 }
 
 function byNewest(a, b) {
@@ -61,29 +58,23 @@ function byNewest(a, b) {
   return parseDate(dateB) - parseDate(dateA);
 }
 
-// ===== HELPERS =====
-function lastChanged(item) {
-  return item.updatedAt ?? item.createdAt ?? null;
-}
-
-
-
 function excerpt(text, max = 180) {
   if (!text) return "";
   return text.length > max ? text.slice(0, max).trimEnd() + "…" : text;
 }
 
-// ===== NUMBERS FOR THE THREE SMALL FEATURES =====
 function countWords(text) {
   if (!text) return 0;
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
-// A Date -> "2026-12-4". Used to compare days with each other.
+// Turns a date into "2026-12-4", so two days can be compared
 function keyOf(date) {
   return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 }
 
+
+// ===== STATS =====
 function writingStreak(items, today = new Date()) {
   const days = new Set();
   items.forEach((item) => {
@@ -117,18 +108,28 @@ function onThisDay(items, today = new Date()) {
 }
 
 
+// ===== ICON COMPONENT =====
+function Icon({ name }) {
+  const icon = ICONS[name];
+  return (
+    <svg className="bento-icon" width="26" height="26" viewBox={icon.viewBox} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d={icon.d} fill="currentColor" fillRule={icon.evenodd ? "evenodd" : undefined} clipRule={icon.evenodd ? "evenodd" : undefined} />
+    </svg>
+  );
+}
 
 
 function Dashboard() {
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
 
-  // A random number between 0 and 1. 
+  // ===== STATE =====
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [seed, setSeed] = useState(() => Math.random());
 
+  // ===== DATA =====
   const { data: user } = useFetch(getCurrentUser, null);
   const { data: everything, loading, error } = useFetch(getEverything, null);
 
-  // Put all six lists together into one list of pages, and remember which kind each one is.
+  // ===== DERIVED VALUES =====
   const items = everything
     ? everything.flatMap((list, index) =>
       list.map((item) => ({
@@ -139,7 +140,6 @@ function Dashboard() {
       }))
     )
     : [];
- 
 
   const memoryFromThisDay = onThisDay(items);
   const yearsAgo = memoryFromThisDay ? new Date().getFullYear() - parseDate(memoryFromThisDay.createdAt).getFullYear() : 0;
@@ -147,6 +147,18 @@ function Dashboard() {
   const totalWords = items.reduce((sum, item) => sum + countWords(item.content), 0);
   const recent = [...items].sort(byNewest).slice(0, 5);
   const featured = items.length > 0 ? items[Math.floor(seed * items.length)] : null;
+
+  // ===== HANDLERS =====
+  function toggleNotifications() {
+    setNotificationsOpen((prev) => !prev);
+  }
+
+  // Close only when focus leaves the box completely, not when it moves inside it
+  function handleNotificationsBlur(e) {
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setNotificationsOpen(false);
+    }
+  }
 
   // ===== RENDER =====
   return (
@@ -156,20 +168,21 @@ function Dashboard() {
       <div className="dashboard-header">
         <h1 className="dashboard-greeting">Welcome back{user ? `, ${user.name}` : ""}</h1>
 
+        {/* ===== NOTIFICATIONS ===== */}
         <div className="notification-anchor">
           <div
-            className={`notification-box ${notificationsOpen ? "notification-box--open" : ""}`} onBlur={() => setNotificationsOpen((prev) => !prev)}
+            className={`notification-box ${notificationsOpen ? "notification-box--open" : ""}`}
+            onBlur={handleNotificationsBlur}
           >
-            <button className="notification-button" onClick={() => setNotificationsOpen((prev) => !prev)}>
+            <button
+              type="button"
+              className="notification-button"
+              onClick={toggleNotifications}
+              aria-label={notificationsOpen ? "Close notifications" : "Open notifications"}
+              aria-expanded={notificationsOpen}
+            >
               {!notificationsOpen ? (
-                <svg
-                  className="notification-svg"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="43"
-                  height="43"
-                  viewBox="0 0 43 43"
-                  fill="none"
-                >
+                <svg className="notification-svg" xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 43 43" fill="none">
                   <path
                     className="notification-box-path"
                     d="M8.95833 37.625C7.97292 37.625 7.12964 37.2744 6.4285 36.5733C5.72736 35.8722 5.37619 35.0283 5.375 34.0417V8.95833C5.375 7.97292 5.72617 7.12964 6.4285 6.4285C7.13083 5.72736 7.97411 5.37619 8.95833 5.375H34.0417C35.0271 5.375 35.871 5.72617 36.5733 6.4285C37.2756 7.13083 37.6262 7.97411 37.625 8.95833V34.0417C37.625 35.0271 37.2744 35.871 36.5733 36.5733C35.8722 37.2756 35.0283 37.6262 34.0417 37.625H8.95833ZM24.5906 27.6813C25.5163 27.0243 26.1583 26.1583 26.5167 25.0833H34.0417V8.95833H8.95833V25.0833H16.4833C16.8417 26.1583 17.4837 27.0243 18.4094 27.6813C19.3351 28.3382 20.3653 28.6667 21.5 28.6667C22.6347 28.6667 23.6649 28.3382 24.5906 27.6813ZM12.5417 21.9479H30.4583V18.3646H12.5417V21.9479ZM12.5417 15.6771H30.4583V12.0938H12.5417V15.6771Z"
@@ -178,14 +191,7 @@ function Dashboard() {
                   <circle cx="34.8094" cy="8.19048" r="5.46032" fill="#FF5E5E" />
                 </svg>
               ) : (
-                <svg
-                  className="notification-svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
+                <svg className="notification-svg" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
                     d="M13 13L7 7M7 7L1 1M7 7L13 1M7 7L1 13"
                     stroke="#AA9A87"
@@ -198,7 +204,7 @@ function Dashboard() {
             </button>
 
             <div className="notification-content">
-              <h3 >Notifications</h3>
+              <h3>Notifications</h3>
 
               <div className="notification-divider">
                 <span className="notification-divider-line" />
@@ -215,6 +221,7 @@ function Dashboard() {
               <div className="notification-item">
                 <p>Your chapter was updated</p>
               </div>
+
               <div className="notification-divider">
                 <span className="notification-divider-line" />
               </div>
@@ -223,6 +230,7 @@ function Dashboard() {
         </div>
       </div>
 
+      {/* ===== INTRODUCTION ===== */}
       <p className="dashboard-introduction">
         Atlas is your personal encyclopedia—write about people, places, and
         moments, and see how they are connected
@@ -231,12 +239,14 @@ function Dashboard() {
       {/* ===== SEARCH ===== */}
       <SearchBox items={items} />
 
-      {/* ===== THE BENTO GRID: boxes of different sizes ===== */}
+      {/* ===== BENTO GRID ===== */}
       <div className="bento">
 
+        {/* ----- LOADING AND ERROR ----- */}
+        {loading && <p className="dashboard-message">Loading your atlas…</p>}
+        {error && <p className="dashboard-message" role="alert">{error}</p>}
 
-
-        {/* ----- A NEW USER WITH NOTHING YET ----- */}
+        {/* ----- EMPTY ATLAS ----- */}
         {!loading && !error && items.length === 0 && (
           <section className="dashboard-empty">
             <h2>Your atlas is empty</h2>
@@ -249,22 +259,22 @@ function Dashboard() {
           </section>
         )}
 
-
-        {/* ----- HOW MUCH YOU HAVE: six small boxes ----- */}
         {!loading && !error && items.length > 0 && (
           <>
+            {/* ----- STAT BOXES ----- */}
             {TYPES.map((type, index) => (
-              <Link key={type.key} to={formConfigs[type.key].listPath} className="bento-tile bento-small stat-card">
+              <Link key={type.key} to={formConfigs[type.key].listPath} className="bento-tile bento-small">
                 <div className="bento-icon-row">
                   <Icon name={type.key} />
                   <span className="bento-title stat-number">{everything[index].length}</span>
                 </div>
-                <p className="bento-description stat-label">{type.plural}</p>
+                <p className="bento-description">{type.plural}</p>
               </Link>
             ))}
-            {/* ----- QUICK ADD (the dark box) ----- */}
+
+            {/* ----- QUICK ADD ----- */}
             <section className="bento-tile bento-dark">
-              <div className="bento-dark-text">
+              <div>
                 <div className="bento-icon-row">
                   <Icon name="add" />
                   <h2 className="bento-title bento-title--dark">Add to your atlas</h2>
@@ -279,10 +289,6 @@ function Dashboard() {
                 ))}
               </div>
             </section>
-
-            {/* ----- WHILE LOADING, AND IF SOMETHING GOES WRONG ----- */}
-            {loading && <p className="dashboard-message">Loading your atlas…</p>}
-            {error && <p className="dashboard-message" role="alert">{error}</p>}
 
             {/* ----- CONTINUE WRITING ----- */}
             <section className="bento-tile bento-hero">
@@ -302,8 +308,8 @@ function Dashboard() {
               </ul>
             </section>
 
-            {/* ----- FROM YOUR ATLAS (a random page) ----- */}
-            <section className="bento-tile bento-side featured">
+            {/* ----- FROM YOUR ATLAS ----- */}
+            <section className="bento-tile bento-side">
               <h2 className="bento-label">FROM YOUR ATLAS</h2>
               <p className="featured-type">{featured.typeLabel}</p>
               <h3 className="featured-title">{featured.title}</h3>
@@ -361,7 +367,6 @@ function Dashboard() {
               </div>
               <p className="bento-description">{totalWords === 1 ? "word" : "words"} across {items.length} {items.length === 1 ? "page" : "pages"}</p>
             </section>
-
           </>
         )}
 
@@ -391,7 +396,6 @@ function Dashboard() {
         </Link>
 
       </div>
-
     </div>
   );
 }
