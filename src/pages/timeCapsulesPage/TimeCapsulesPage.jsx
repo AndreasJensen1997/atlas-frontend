@@ -1,12 +1,15 @@
+// ===== IMPORTS =====
 import PageTransition from "../../components/PageTransition/PageTransition";
 import "./TimeCapsulesPage.css";
 
+// A static design: the content is example data until the page is connected to the API
 function TimeCapsulesPage() {
-    return (<>
+
+    // ===== RENDER =====
+    return (
         <PageTransition>
 
             <div className="capsules-page-grid">
-
                 {/* ===== HEADER ===== */}
                 <div className="capsules-header">
                     <h1 className="capsules-title">Time Capsules</h1>
@@ -15,11 +18,11 @@ function TimeCapsulesPage() {
                     </p>
                 </div>
 
-                {/* ===== NEXT TO UNLOCK: nedtælling ===== */}
+                {/* ===== NEXT TO UNLOCK ===== */}
                 <section className="capsules-next" aria-label="Next capsule to unlock">
                     <span className="capsules-label">NEXT TO UNLOCK</span>
 
-                    {/* ringen er en conic-gradient; --progress styrer hvor meget der er fyldt */}
+                    {/* The ring is a conic-gradient. --progress sets how much of it is filled. */}
                     <div className="capsules-ring" style={{"--progress": "68%"}}>
                         <div className="capsules-ring-inner">
                             <span className="capsules-ring-number">14</span>
@@ -42,7 +45,7 @@ function TimeCapsulesPage() {
                     </ul>
                 </section>
 
-                {/* ===== COMPOSER: forsegl ny kapsel ===== */}
+                {/* ===== COMPOSER ===== */}
                 <section className="capsules-composer" aria-label="Seal a new capsule">
 
                     <div className="capsules-composer-top">
@@ -101,7 +104,7 @@ function TimeCapsulesPage() {
                     </div>
                 </section>
 
-                {/* ===== READY TO OPEN: banner ===== */}
+                {/* ===== READY TO OPEN ===== */}
                 <section className="capsules-ready" aria-label="Ready to open">
                     <div className="capsules-ready-icon" aria-hidden="true">
                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -134,7 +137,7 @@ function TimeCapsulesPage() {
 
                     <div className="capsules-grid">
 
-                        {/* --- sealed --- */}
+                        {/* ----- SEALED ----- */}
                         <article className="capsules-card capsules-card--sealed">
                             <div className="capsules-card-top">
                                 <span className="capsules-badge">
@@ -204,7 +207,7 @@ function TimeCapsulesPage() {
                             </div>
                         </article>
 
-                        {/* --- ready --- */}
+                        {/* ----- READY ----- */}
                         <article className="capsules-card capsules-card--ready">
                             <div className="capsules-card-top">
                                 <span className="capsules-badge">Ready</span>
@@ -221,7 +224,7 @@ function TimeCapsulesPage() {
                             </div>
                         </article>
 
-                        {/* --- opened --- */}
+                        {/* ----- OPENED ----- */}
                         <article className="capsules-card capsules-card--opened">
                             <div className="capsules-card-top">
                                 <span className="capsules-badge">Opened</span>
@@ -258,11 +261,9 @@ function TimeCapsulesPage() {
 
                     </div>
                 </section>
-
             </div>
-
         </PageTransition>
-    </>);
+    );
 }
 
 export default TimeCapsulesPage;

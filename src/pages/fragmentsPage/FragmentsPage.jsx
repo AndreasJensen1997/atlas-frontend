@@ -1,12 +1,15 @@
+// ===== IMPORTS =====
 import PageTransition from "../../components/PageTransition/PageTransition";
 import "./FragmentsPage.css";
 
+// A static design: the content is example data until the page is connected to the API
 function FragmentsPage() {
-    return (<>
+
+    // ===== RENDER =====
+    return (
         <PageTransition>
 
             <div className="fragments-page-grid">
-
                 {/* ===== HEADER ===== */}
                 <div className="fragments-header">
                     <h1 className="fragments-title">Fragments</h1>
@@ -15,7 +18,7 @@ function FragmentsPage() {
                     </p>
                 </div>
 
-                {/* ===== COMPOSER: stort skrivefelt ===== */}
+                {/* ===== COMPOSER ===== */}
                 <section className="fragments-composer" aria-label="New fragment">
 
                     <div className="fragments-composer-top">
@@ -63,7 +66,7 @@ function FragmentsPage() {
                     </div>
                 </section>
 
-                {/* ===== RECENTS: tidslinje ===== */}
+                {/* ===== RECENT ===== */}
                 <aside className="fragments-recents">
                     <div className="fragments-section-head">
                         <h3 className="fragments-section-title">Recent</h3>
@@ -119,7 +122,7 @@ function FragmentsPage() {
                         <button type="button" className="fragments-filter" aria-pressed="false">Dreams <span>2</span></button>
                     </div>
 
-                    {/* kortene står i spalter, så de kan have forskellig højde (som sticky notes) */}
+                    {/* Columns, so the cards can have different heights, like sticky notes */}
                     <div className="fragments-masonry">
 
                         <article className="fragments-note fragments-note--thought">
@@ -188,11 +191,9 @@ function FragmentsPage() {
 
                     </div>
                 </section>
-
             </div>
-
         </PageTransition>
-    </>);
+    );
 }
 
 export default FragmentsPage;

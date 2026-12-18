@@ -1,13 +1,8 @@
-/* =========================================================
-   ZEN GARDEN PAGE
-   Header / Garden-vælger (12) / Haven (8) + Vandring (4) / Dine haver (12)
+/* ===== PAGE ===== */
 
-   Haven er et "tørt landskab" (karesansui): revet sand med
-   sten, lanterner og træer som man kan gå forbi én ad gangen.
-   Hver type minde har sit eget symbol:
-     story = klippe   memory = lanterne   artifact = stenstabel
-     person = kirsebærtræ   place = torii-port
-   ========================================================= */
+/* A dry landscape garden: raked sand with things to walk past one at a time.
+   Each type has its own symbol: story = boulder, memory = lantern, artifact = cairn,
+   person = cherry tree, place = torii gate */
 
 .zengarden-page-grid {
   display: grid;
@@ -19,7 +14,7 @@
   grid-auto-rows: auto;
   gap: 20px;
   box-sizing: border-box;
-  /* farver til haven, afledt af temaet */
+  /* Garden colors, mixed from the theme */
   --sand: color-mix(in srgb, var(--dashboard-info-box-background) 78%, #cdb88e);
   --rake: color-mix(in srgb, var(--heading) 7%, transparent);
   --stone: #8c877d;
@@ -58,7 +53,7 @@
   line-height: normal;
 }
 
-/* ===== DEL: KORT-UDSEENDE ===== */
+/* ===== SHARED: CARD LOOK ===== */
 
 .zengarden-card,
 .zengarden-mini {
@@ -78,7 +73,7 @@
   letter-spacing: 0.12em;
 }
 
-/* ===== GARDEN-VÆLGER ===== */
+/* ===== CHOOSE A GARDEN ===== */
 
 .zengarden-picker {
   grid-column: 1 / -1;
@@ -130,7 +125,7 @@
   border-style: dashed;
 }
 
-/* ===== HAVEN ===== */
+/* ===== GARDEN ===== */
 
 .zengarden-stage {
   grid-column: span 8;
@@ -141,7 +136,7 @@
   box-shadow: var(--dashboard-shadow-box), inset 0 0 90px rgba(0, 0, 0, 0.07);
   overflow: hidden;
   text-align: left;
-  /* revet sand: fine vandrette riller + en blød lysplet */
+  /* Raked sand: fine horizontal lines and a soft spot of light */
   background:
     radial-gradient(70% 55% at 50% 40%, rgba(255, 255, 255, 0.18), transparent 70%),
     repeating-linear-gradient(0deg, var(--rake) 0 1px, transparent 1px 9px),
@@ -160,7 +155,7 @@
   z-index: 3;
 }
 
-/* den stiplede sti (hver prik = en sten at træde på) */
+/* The dotted path (each dot is a stepping stone) */
 .zengarden-path {
   position: absolute;
   inset: 0;
@@ -178,7 +173,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* ===== ELEMENTERNE I HAVEN ===== */
+/* ===== THINGS IN THE GARDEN ===== */
 
 .zengarden-item {
   position: absolute;
@@ -212,14 +207,14 @@
           drop-shadow(0 6px 5px rgba(0, 0, 0, 0.22));
 }
 
-/* størrelser: procent af havens bredde, så alt skalerer sammen */
+/* Sizes in percent of the garden width, so everything scales together */
 .zengarden-item--boulder { width: 17%; }
 .zengarden-item--lantern { width: 7.5%; }
 .zengarden-item--cairn   { width: 8.5%; }
 .zengarden-item--torii   { width: 12%; }
 .zengarden-item--sakura  { width: 15%; }
 
-/* ringene i sandet rundt om hver sten */
+/* The rings in the sand around each stone */
 .zengarden-ripple {
   position: absolute;
   left: 50%;
@@ -235,7 +230,7 @@
   pointer-events: none;
 }
 
-/* hover-label */
+/* Label on hover */
 .zengarden-tip {
   position: absolute;
   left: 50%;
@@ -274,7 +269,7 @@
   transform: translate(-50%, 0);
 }
 
-/* ===== TEGNINGERNES FARVER (SVG-KLASSER) ===== */
+/* ===== DRAWING COLORS (SVG CLASSES) ===== */
 
 .zg-stone-body  { fill: var(--stone); }
 .zg-stone-light { fill: var(--stone-light); }
@@ -287,7 +282,7 @@
 .zg-blossom--light  { fill: color-mix(in srgb, var(--blossom) 60%, white); }
 .zg-blossom--deep   { fill: color-mix(in srgb, var(--blossom) 75%, #c0527a); }
 
-/* lanternens lys: blødt flimren */
+/* The lantern light: a soft flicker */
 .zg-lantern-light {
   fill: var(--glow);
   animation: zg-flicker 4.5s ease-in-out infinite;
@@ -315,7 +310,7 @@
   padding: 24px 26px;
 }
 
-/* vandring */
+/* Walk */
 
 .zengarden-stop {
   display: flex;
@@ -390,7 +385,7 @@
   justify-content: center;
 }
 
-/* knapper */
+/* Buttons */
 
 .zengarden-button {
   display: inline-flex;
@@ -431,7 +426,7 @@
   justify-content: center;
 }
 
-/* signaturforklaring */
+/* Legend */
 
 .zengarden-legend {
   display: flex;
@@ -484,7 +479,7 @@
   font-weight: 600;
 }
 
-/* ===== DINE HAVER ===== */
+/* ===== YOUR GARDENS ===== */
 
 .zengarden-gardens {
   grid-column: 1 / -1;
@@ -520,7 +515,7 @@
   border-color: var(--button-primary);
 }
 
-/* lille forhåndsvisning af en have: sand med tre sten */
+/* A small preview of a garden: sand with three stones */
 .zengarden-mini-art {
   position: relative;
   height: 96px;
@@ -605,7 +600,8 @@
   font-weight: 600;
 }
 
-/* ===== RESPONSIVT ===== */
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 1100px) {
   .zengarden-stage,
