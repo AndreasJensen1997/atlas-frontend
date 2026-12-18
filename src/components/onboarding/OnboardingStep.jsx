@@ -1,13 +1,19 @@
+// ===== IMPORTS =====
 import { useEffect, useRef } from "react";
 
-
 function OnboardingStep({ title, description, children, actions, tutorialProgress, variant = "" }) {
+
+    // ===== REFS =====
     const headingRef = useRef(null);
 
+    // ===== EFFECTS =====
+
+    // Move focus to the title, so a screen reader starts reading the new step
     useEffect(() => {
         headingRef.current?.focus({ preventScroll: true });
     }, []);
 
+    // ===== RENDER =====
     return (
         <section className={`ob-step ${variant ? `ob-step--${variant}` : ""}`}>
             {tutorialProgress === 1 && (

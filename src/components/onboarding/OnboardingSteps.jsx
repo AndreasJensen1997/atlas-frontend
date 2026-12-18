@@ -1,3 +1,4 @@
+// ===== IMPORTS =====
 import {
     ChaptersEarlyLife, ChaptersCollege, ChaptersFamily,
     StoriesBackpacking, StoriesBreakup, StoriesInternship,
@@ -5,20 +6,20 @@ import {
     ArtifactsAlbum, ArtifactsRecipe, ArtifactsGift,
 } from "./OnboardingIcons.jsx";
 
-// All the text of the tutorial lives here. The six explanation steps used to be six
-// almost identical files; now they are six entries in this list.
-//
-// `tutorialProgress` 1 = STEPS[0], 2 = STEPS[1], and so on.
-// (Step 0, the "Account created" screen, and the last step are handled by the page.)
+// ===== CONSTANTS =====
 
-export const TOTAL_STEPS = 6;        // the steps the progress tracker counts
-export const LAST_STEP = 7;          // the "Your Atlas awaits" screen
+// All the text of the tutorial. tutorialProgress 1 = STEPS[0], 2 = STEPS[1], and so on.
+// Step 0 (account created) and the last step are handled by the page.
+
+export const TOTAL_STEPS = 6; // the steps the progress tracker counts
+export const LAST_STEP = 7; // the "Your Atlas awaits" screen
 
 export const CONCEPTS = ["chapter", "story", "memory", "artifact"];
 
-// The same palette the overview cards use for their placeholders
+// Same palette as the placeholders on the overview cards
 const COLORS = ["#c9a99a", "#7f9a96", "#b9876a"];
 
+// ===== STEPS =====
 export const STEPS = [
     {
         id: "welcome",
