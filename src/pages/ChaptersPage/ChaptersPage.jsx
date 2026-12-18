@@ -28,7 +28,7 @@ function ChaptersPage() {
             pageType="chapter"
             title="Chapters"
             subtitle="The chapters that shape your life"
-            addLabel="Add chapter"
+            addLabel=" Add chapter"
             searchPlaceholder="Search for a chapter"
             filters={["All"]}
             items={chapters.map(toOverviewItem)}
