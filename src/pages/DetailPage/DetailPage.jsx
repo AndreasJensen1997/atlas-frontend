@@ -6,6 +6,8 @@ import { useFetch } from "../../hooks/useFetch";
 import DetailBox from "../../components/DetailBox/DetailBox";
 import { formatDate } from "../../utils/dates";
 import { imageSrc } from "../../api/Client.js";
+import MentionText from "../../components/MentionText/MentionText";
+import MentionedIn from "../../components/MentionedIn/MentionedIn.jsx";
 
 
 
@@ -18,6 +20,12 @@ function DetailPage() {
     const { data: item, loading, error } = useFetch(
         () => (config ? apiFetch(`${config.apiPath}/${id}`) : Promise.resolve(null)),
         null,
+        [config?.apiPath, id]
+    );
+
+    const { data: mentions } = useFetch(
+        () => (config ? apiFetch(`/mentions/owner/${pageType}/${id}`) : Promise.resolve([])),
+        [],
         [config?.apiPath, id]
     );
 
@@ -42,11 +50,16 @@ function DetailPage() {
                         { label: "START DATE", value: item.startDate ? formatDate(item.startDate) : null },
                         { label: "END DATE", value: item.endDate ? formatDate(item.endDate) : null },
                     ]}
+                    children={<MentionedIn pageType={pageType} id={id} />}
+
                 />
+
+
             }
 
+
         >
-            <p>{item.content}</p>
+            <MentionText content={item.content} mentions={mentions ?? []} />
 
         </DetailLayout>
     );

@@ -3,6 +3,7 @@
   border-radius: 14px;
   min-width: 0;
   display: flex;
+  border: 1px solid color-mix(in srgb, var(--button-primary) 18%, transparent);
   flex-direction: column;
   box-shadow: var(--dashboard-shadow-box);
   grid-column: span 6;
@@ -11,6 +12,7 @@
     box-shadow 0.2s ease,
     transform 0.2s ease;
 }
+
 
 .settings-header-container {
   padding-top: 10px;
