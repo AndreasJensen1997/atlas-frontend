@@ -211,7 +211,11 @@
     text-align: left;
 }
 
-.terms-and-conditions-text:hover {
+.term-and-condition-button{
+    text-decoration: underline;
+}
+
+.term-and-condition-button:hover{
     cursor: pointer;
 }
 
@@ -252,3 +256,4 @@
     font-size: 0.8125rem;
     text-align: left;
 }
+

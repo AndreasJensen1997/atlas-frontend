@@ -125,12 +125,21 @@
 
 /* ----- GRID + CARDS ------ */
 
+/* ===== GRID ===== */
 .overview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem;
 }
 
+@media (max-width: 550px) {
+  .overview-grid {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* ===== CARD ===== */
 .overview-card {
   display: flex;
   flex-direction: column;
@@ -138,48 +147,46 @@
   text-align: left;
   background: var(--dashboard-info-box-background);
   border: 1px solid var(--dashboard-info-box-border);
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   box-shadow: var(--dashboard-shadow-box);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.overview-card:hover {
-  box-shadow: var(--dashboard-shadow-box-hover);
-}
-
+/* ===== PHOTO ===== */
+.overview-card-image,
 .overview-card-placeholder-image {
-  aspect-ratio: 16 / 10;
-}
-
-.overview-card-image {
-  transition: transform 0.4s ease;
-}
-.overview-card:hover .overview-card-image {
-  transform: scale(1.05);
-}
-
-.overview-card-image {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
+}
+
+.overview-card-image {
   object-fit: cover;
   object-position: center;
   background-color: var(--divider); /* vises, mens billedet indlæses */
 }
 
+/* ===== BODY ===== */
 .overview-card-body {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.75rem 0.75rem 0.875rem;
+  padding: 0.75rem 0.875rem 0.875rem;
 }
 
 .overview-card-title {
   margin: 0;
+  overflow: hidden;
   font-family: "Inter", sans-serif;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--heading);
   text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .overview-card-title:hover {
@@ -188,12 +195,29 @@
 }
 
 .overview-card-subtitle {
+  min-width: 0; /* nødvendigt for at ellipsis virker i flex */
   margin: 0;
+  overflow: hidden;
   font-family: "Inter", sans-serif;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--subtitle);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* ===== HOVER  ===== */
+@media (hover: hover) {
+  .overview-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--dashboard-shadow-box-hover);
+  }
+
+  .overview-card:hover .overview-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* ===== TOMT ===== */
 .overview-empty {
   padding: 2rem 0;
   text-align: center;
@@ -201,21 +225,84 @@
   color: var(--subtitle);
 }
 
-.overview-subtitle-and-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* ===== MEDIA-WRAPPER (anker til knappen) ===== */
+.overview-card-media {
+  position: relative;
 }
 
-.overview-arrow:hover {
-  cursor: pointer;
-  scale: calc(1.1);
+/* ===== ÅBN-KNAP I BILLEDETS HJØRNE ===== */
+.overview-card-open {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.875rem; /* var 2.25rem */
+  height: 1.875rem; /* var 2.25rem */
+  color: var(--heading);
+  background:var(--subtitle);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 0.4375rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+
+  /* skjult som udgangspunkt */
+  opacity: 0;
+  transform: translateY(-4px) scale(0.9);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-@media (min-width: 200px) and (max-width: 550px) {
-  .overview-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-    gap: 1.25rem;
+.overview-card-open svg {
+  transition: transform 0.2s ease;
+}
+
+/* vises ved hover på kortet og ved tastaturfokus */
+.overview-card:hover .overview-card-open,
+.overview-card-open:focus-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ekstra feedback, når man er på selve knappen */
+.overview-card-open:hover {
+  color: #fff;
+  background: #aa9a87;
+}
+
+.overview-card-open:hover svg {
+  transform: translate(1px, -1px);
+}
+
+.overview-card-open:focus-visible {
+  outline: 2px solid #aa9a87;
+  outline-offset: 2px;
+}
+
+/* touch-enheder har ingen hover, så knappen vises altid */
+@media (hover: none) {
+  .overview-card-open {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-card-open,
+  .overview-card-open svg {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-card,
+  .overview-arrow {
+    transition: none;
+  }
+  .overview-card:hover {
+    transform: none;
   }
 }
