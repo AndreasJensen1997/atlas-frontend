@@ -1,4 +1,4 @@
-/* ----- PAGE ------ */
+/* ===== PAGE ===== */
 
 .create-form-grid {
     display: flex;
@@ -9,6 +9,9 @@
     margin: 3% auto 3rem 8%;
     text-align: left;
 }
+
+
+/* ===== HEADER ===== */
 
 .create-form-header {
     display: flex;
@@ -34,51 +37,8 @@
     font-weight: 400;
 }
 
-/* ----- FIELDS ------ */
 
-.create-form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
-}
-
-/* Title and subtitle do not need the full width */
-.create-form-field--narrow {
-    max-width: 60%;
-}
-
-.create-form-label {
-    color: var(--label);
-    font-family: "Inter", sans-serif;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-}
-
-.create-form-input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.8rem 1rem;
-    background: var(--input-field);
-    border: 1px solid var(--input-field-border);
-    border-radius: 0.5rem;
-    color: var(--heading);
-    font-family: "Inter", sans-serif;
-    font-size: 0.875rem;
-    outline: none;
-}
-
-.create-form-input::placeholder {
-    color: var(--placeholder);
-    opacity: 0.7;
-}
-
-.create-form-input:focus {
-    border-color: var(--input-focus);
-}
-
-/* ----- PHOTO + DESCRIPTION ------ */
+/* ===== PHOTO + DESCRIPTION (side by side) ===== */
 
 .create-form-row {
     display: grid;
@@ -87,54 +47,18 @@
     align-items: start;
 }
 
-.create-form-textarea {
-    min-height: 11rem;
-    resize: vertical;
-    line-height: 1.5;
-}
 
-.create-form-dropzone {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    box-sizing: border-box;
-    min-height: 11rem;
-    background: var(--input-field);
-    border: 2px dashed var(--input-field-border);
-    border-radius: 0.75rem;
-    cursor: pointer;
-}
+/* ===== ERRORS ===== */
 
-.create-form-dropzone:hover,
-.create-form-dropzone:focus-within {
-    border-color: var(--input-focus);
-}
-
-.create-form-dropzone-text {
-    color: var(--subtitle);
+.create-form-error {
+    margin: 0;
+    color: #b3402f;
     font-family: "Inter", sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
 }
 
-.create-form-dropzone-hint {
-    color: var(--subtitle);
-    font-family: "Inter", sans-serif;
-    font-size: 0.625rem;
-    opacity: 0.8;
-}
 
-/* The real file input is hidden; the whole box acts as the button */
-.create-form-file-input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* ----- ACTIONS ------ */
+/* ===== ACTIONS ===== */
 
 .create-form-actions {
     display: flex;
@@ -176,7 +100,8 @@
     border-color: var(--button-primary);
 }
 
-/* ----- SMALL SCREENS ------ */
+
+/* ===== SMALL SCREENS (keep last) ===== */
 
 @media (max-width: 700px) {
     .create-form-grid {
@@ -184,50 +109,7 @@
         margin-left: auto;
     }
 
-    .create-form-field--narrow {
-        max-width: 100%;
-    }
-
     .create-form-row {
         grid-template-columns: 1fr;
     }
-}
-
-.create-form-error {
-    margin: 0;
-    color: #b3402f;
-    font-family: "Inter", sans-serif;
-    font-size: 0.8125rem;
-}
-
-.create-form-preview {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
-}
-.create-form-dropzone--active {
-  border-color: var(--button-primary);
-}
-.create-form-remove-photo {
-  margin-top: 8px;
-  background: none;
-  border: none;
-  color: var(--subtitle);
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.create-form-dropzone {
-    position: relative;      /* tilføj */
-    overflow: hidden;        /* tilføj */
-    /* resten er uændret */
-}
-
-.create-form-preview {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }

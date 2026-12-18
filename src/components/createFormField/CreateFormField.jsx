@@ -1,4 +1,7 @@
-function CreateFormField({ field, values, handleChange }) {
+// ===== IMPORTS =====
+import "./CreateFormField.css";
+
+function CreateFormField({ field, values, handleChange, onSelect }) {
 
     // ===== SHARED VALUES =====
     const shared = {
@@ -16,7 +19,7 @@ function CreateFormField({ field, values, handleChange }) {
 
     switch (field.type) {
         case "textarea":
-            control = <textarea {...shared} className="create-form-input create-form-textarea" />;
+            control = <textarea {...shared} className="create-form-input create-form-textarea" onSelect={onSelect} />;
             break;
         case "select":
             control = (

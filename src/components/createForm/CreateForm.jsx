@@ -25,7 +25,7 @@ function CreateForm({ pageType }) {
   const [photo, setPhoto] = useState(null);
 
   /* ===== REFS =====*/
-  const uploadedUrl = useRef(null); // husker upload, hvis oprettelsen fejler og 
+  const uploadedUrl = useRef(null); 
   const config = formConfigs[pageType]
 
   /* ===== DERIVED VALUES =====*/
@@ -131,7 +131,6 @@ function CreateForm({ pageType }) {
               </a>
             </PopUp>
           </div>
-
         </form>
       </PageTransition >
   );

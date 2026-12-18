@@ -1,0 +1,130 @@
+/* ===== FIELD WRAPPER ===== */
+
+.create-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+/* Single-line fields do not need the full width */
+.create-form-field--narrow {
+    max-width: 60%;
+}
+
+.create-form-label {
+    color: var(--label);
+    font-family: "Inter", sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+
+/* ===== INPUTS ===== */
+
+.create-form-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    background: var(--input-field);
+    border: 1px solid var(--input-field-border);
+    border-radius: 0.5rem;
+    color: var(--heading);
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+}
+
+.create-form-input::placeholder {
+    color: var(--placeholder);
+    opacity: 0.7;
+}
+
+.create-form-input:focus {
+    border-color: var(--input-focus);
+}
+
+.create-form-textarea {
+    min-height: 11rem;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+
+/* ===== PHOTO FIELD ===== */
+
+.create-form-dropzone {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    box-sizing: border-box;
+    min-height: 11rem;
+    background: var(--input-field);
+    border: 2px dashed var(--input-field-border);
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.create-form-dropzone:hover,
+.create-form-dropzone:focus-within {
+    border-color: var(--input-focus);
+}
+
+/* While a file is dragged over the box */
+.create-form-dropzone--active {
+    border-color: var(--button-primary);
+}
+
+.create-form-dropzone-text {
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+}
+
+.create-form-dropzone-hint {
+    color: var(--subtitle);
+    font-family: "Inter", sans-serif;
+    font-size: 0.625rem;
+    opacity: 0.8;
+}
+
+/* The chosen image fills the whole box */
+.create-form-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The real file input is hidden; the whole box acts as the button */
+.create-form-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.create-form-remove-photo {
+    margin-top: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--subtitle);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+
+/* ===== SMALL SCREENS (keep last) ===== */
+
+@media (max-width: 700px) {
+    .create-form-field--narrow {
+        max-width: 100%;
+    }
+}

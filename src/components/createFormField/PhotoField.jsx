@@ -1,5 +1,6 @@
   // ===== IMPORTS =====
 import { useEffect, useRef, useState } from "react";
+import "./CreateFormField.css";
 
 // ===== CONSTANTS =====//
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -26,7 +27,7 @@ function PhotoField({ onChange, onError, existingUrl }) {
 
   // ===== HELPER =====
   function setPreview(url) {
-    if (currentUrl.current) URL.revokeObjectURL(currentUrl.current); // frigiv det gamle
+    if (currentUrl.current) URL.revokeObjectURL(currentUrl.current); 
     currentUrl.current = url;
     setPreviewUrl(url);
   }
