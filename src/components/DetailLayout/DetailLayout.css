@@ -3,13 +3,12 @@
 .detail-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  margin: 3% auto 3rem auto;
   gap: 20px;
   width: 90%;
+  margin: 3% auto 3rem auto;
 }
 
-/* Left column. min-height keeps short pages from looking empty;
-   there is no fixed height, so the column grows with the content. */
+/* No fixed height, so the column grows with the content */
 .detail-main {
   display: flex;
   flex-direction: column;
@@ -19,15 +18,15 @@
   min-height: 100vh;
 }
 
-/* Right column. The layout decides where the box goes and keeps it in view
-   while scrolling. The box itself decides how it looks. */
+/* The layout places the box and keeps it in view. The box itself decides how it looks. */
 .detail-aside {
-  grid-column: span 4;
-  align-self: start;
   position: sticky;
   top: 1rem;
+  grid-column: span 4;
+  align-self: start;
   min-width: 0;
 }
+
 
 /* ===== HEADER ===== */
 
@@ -39,102 +38,89 @@
 }
 
 .detail-title {
+  margin-top: 0;
+  margin-bottom: 0;
   color: var(--heading);
   font-family: "Lora", serif;
   font-size: 2.125rem;
-  font-style: normal;
   font-weight: 700;
   line-height: normal;
   text-align: left;
-  margin-bottom: 0;
-  margin-top: 0;
   overflow-wrap: anywhere;
 }
 
 .detail-subtitle {
+  margin-top: 5px;
   color: var(--subtitle);
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
-  font-style: normal;
   font-weight: 400;
   line-height: normal;
   text-align: left;
-  margin-top: 5px;
 }
 
-/* The button that can be placed next to the title (the "action" prop) */
-.detail-action-button {
+.detail-edit-button {
   display: inline-flex;
-  padding: 0.79781rem 1.263rem;
-  justify-content: center;
   align-items: center;
-  gap: 0.46519rem;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid transparent;
   border-radius: 0.5815rem;
-  background: #b17b53;
-  color: #fbf8f3;
-  font-family: Inter, sans-serif;
-  font-size: 0.91413rem;
-  font-style: normal;
+  background-color: var(--button-primary);
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: normal;
-}
-
-.detail-action-button:hover {
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
+
 
 /* ===== DIVIDER ===== */
 
 .detail-divider {
-  display: flex;
-  align-items: center;
-  gap: 13px;
   width: 100%;
-  margin-top: 20px;
-  margin-bottom: 20px;
-}
-
-.detail-divider-line {
-  flex: 1;
   height: 1px;
+  margin: 20px 0;
+  border: none;
   background: var(--divider);
 }
 
-/* ===== CONTENT (THE TEXT AND SECTIONS) ===== */
+
+/* ===== CONTENT ===== */
 
 .detail-content {
   text-align: left;
 }
 
-/* Section headings. Use <h2> in the page: the title above is already the <h1>. */
+/* Use <h2> for sections: the title above is already the <h1> */
 .detail-content h2 {
   color: var(--heading);
-  font-family: Lora, serif;
+  font-family: "Lora", serif;
   font-size: 1.1875rem;
-  font-style: normal;
   font-weight: 700;
   line-height: normal;
   text-align: left;
 }
 
 .detail-content h2:hover {
-  cursor: pointer;
   text-decoration: underline;
+  cursor: pointer;
 }
 
 .detail-content p {
   color: var(--subtitle);
-  font-family: Inter, sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.90625rem;
-  font-style: normal;
   font-weight: 400;
   line-height: 160%;
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
 
-/* ===== SMALL SCREENS: STACK THE BOX UNDER THE TEXT ===== */
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 900px) {
   .detail-main {
@@ -144,24 +130,7 @@
   }
 
   .detail-aside {
-    grid-column: 1 / -1;
     position: static;
+    grid-column: 1 / -1;
   }
-}
-
-.edit-button {
-  display: inline-flex;
-  background-color: var(--button-primary);
-  color: white;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid transparent;
-  border-radius: 0.5815rem;
-  font-family: "Inter", sans-serif;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
 }

@@ -1,5 +1,7 @@
-// Skeleton.jsx
+// ===== IMPORTS =====
 import "./Skeleton.css";
+
+// ===== SKELETON =====
 
 // A grey block. Give it the size of what it stands in for.
 export function Skeleton({ width, height, radius, className = "" }) {
@@ -12,6 +14,7 @@ export function Skeleton({ width, height, radius, className = "" }) {
   );
 }
 
+// ===== SKELETON TEXT =====
 export function SkeletonText({ lines = 3, lastWidth = "60%" }) {
   return (
     <div className="skeleton-text" aria-hidden="true">
@@ -21,4 +24,3 @@ export function SkeletonText({ lines = 3, lastWidth = "60%" }) {
     </div>
   );
 }
-

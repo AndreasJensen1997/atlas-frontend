@@ -1,11 +1,16 @@
+/* ===== PAGE ===== */
+
 .overview-wrapper {
   display: flex;
   flex-direction: column;
-  margin-top: 3%;
   gap: 20px;
-  width: 90%;
   justify-self: center;
+  width: 90%;
+  margin-top: 3%;
 }
+
+
+/* ===== HEADER ===== */
 
 .overview-header-and-content {
   display: flex;
@@ -14,75 +19,56 @@
 
 .overview-title-row {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
+  justify-content: space-between;
 }
 
 .overview-page-title {
+  margin-top: 0;
+  margin-bottom: 0;
   color: var(--heading);
   font-family: "Lora", serif;
   font-size: 2.125rem;
-  font-style: normal;
   font-weight: 700;
   line-height: normal;
   text-align: left;
-  margin-bottom: 0;
-  margin-top: 0;
-  text-decoration: none;
 }
 
 .overview-page-subtitle {
+  margin-top: 5px;
   color: var(--subtitle);
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
-  font-style: normal;
   font-weight: 400;
   line-height: normal;
   text-align: left;
-  margin-top: 5px;
 }
 
 .overview-add-button {
   display: inline-flex;
-  padding: 0.79781rem 1.263rem;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 0.46519rem;
+  padding: 0.79781rem 1.263rem;
   border: none;
   border-radius: 0.5815rem;
   background: #b17b53;
   color: #fbf8f3;
-  font-family: Inter, sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 0.91413rem;
-  font-style: normal;
   font-weight: 600;
   line-height: normal;
-  cursor: pointer;
   text-decoration: none;
-}
-
-.overview-add-button:hover {
-  text-decoration: underline;
+  cursor: pointer;
 }
 
 .overview-add-button:hover {
   filter: brightness(1.08);
+  text-decoration: underline;
 }
 
-/* ===== NUMBER OF RESULTS ===== */
-.results {
-  margin: 0;
-  color: var(--subtitle);
-  font-family: "Inter", sans-serif;
-  font-size: 0.9375rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  text-align: left;
-  margin-top: 5px;
-}
 
-/* ===== SEARCH + FILTERS ===== */
+/* ===== SEARCH AND FILTERS ===== */
 
 .overview-toolbar {
   display: flex;
@@ -118,43 +104,54 @@
 }
 
 .overview-filter--active {
-  background: #b17b53;
   border-color: #b17b53;
+  background: #b17b53;
   color: #fbf8f3;
 }
 
-/* ===== GRID + CARDS ===== */
+
+/* ===== NUMBER OF RESULTS ===== */
+
+.overview-results {
+  margin: 5px 0 0 0;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: normal;
+  text-align: left;
+}
+
 
 /* ===== GRID ===== */
+
 .overview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: 1.5rem;
 }
 
-@media (max-width: 550px) {
-  .overview-grid {
-    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-    gap: 1rem;
-  }
-}
 
 /* ===== CARD ===== */
+
 .overview-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  text-align: left;
-  background: var(--dashboard-info-box-background);
   border: 1px solid var(--dashboard-info-box-border);
   border-radius: 0.875rem;
+  background: var(--dashboard-info-box-background);
   box-shadow: var(--dashboard-shadow-box);
+  text-align: left;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-/* ===== PHOTO ===== */
+.overview-card-media {
+  position: relative;
+}
+
 .overview-card-image,
 .overview-card-placeholder-image {
   display: block;
@@ -162,13 +159,13 @@
   aspect-ratio: 16 / 10;
 }
 
+/* The background shows while the picture loads */
 .overview-card-image {
+  background-color: var(--divider);
   object-fit: cover;
   object-position: center;
-  background-color: var(--divider); /* vises, mens billedet indlæses */
 }
 
-/* ===== BODY ===== */
 .overview-card-body {
   display: flex;
   flex-direction: column;
@@ -179,75 +176,50 @@
 .overview-card-title {
   margin: 0;
   overflow: hidden;
+  color: var(--heading);
   font-family: "Inter", sans-serif;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--heading);
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .overview-card-title:hover {
-  cursor: pointer;
   text-decoration: underline;
 }
 
 .overview-card-subtitle {
-  min-width: 0; /* nødvendigt for at ellipsis virker i flex */
+  min-width: 0;
   margin: 0;
   overflow: hidden;
+  color: var(--subtitle);
   font-family: "Inter", sans-serif;
   font-size: 0.75rem;
-  color: var(--subtitle);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* ===== HOVER ===== */
-@media (hover: hover) {
-  .overview-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--dashboard-shadow-box-hover);
-  }
 
-  .overview-card:hover .overview-arrow {
-    transform: translateX(3px);
-  }
-}
+/* ===== OPEN BUTTON IN THE PICTURE'S CORNER ===== */
 
-/* ===== TOMT ===== */
-.overview-empty {
-  padding: 2rem 0;
-  text-align: center;
-  font-family: "Inter", sans-serif;
-  color: var(--subtitle);
-}
-
-/* ===== MEDIA-WRAPPER (ANKER TIL KNAPPEN) ===== */
-.overview-card-media {
-  position: relative;
-}
-
-/* ===== ÅBN-KNAP I BILLEDETS HJØRNE ===== */
+/* Hidden until the card is hovered or the button gets keyboard focus */
 .overview-card-open {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
   display: grid;
   place-items: center;
-  width: 1.875rem; /* var 2.25rem */
-  height: 1.875rem; /* var 2.25rem */
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0.4375rem;
+  background: var(--subtitle);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   color: var(--heading);
-  background:var(--subtitle);
+  text-decoration: none;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  border-radius: 0.4375rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  text-decoration: none;
-
-  /* skjult som udgangspunkt */
   opacity: 0;
   transform: translateY(-4px) scale(0.9);
   transition:
@@ -261,17 +233,15 @@
   transition: transform 0.2s ease;
 }
 
-/* vises ved hover på kortet og ved tastaturfokus */
 .overview-card:hover .overview-card-open,
 .overview-card-open:focus-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
 
-/* ekstra feedback, når man er på selve knappen */
 .overview-card-open:hover {
-  color: #fff;
   background: #aa9a87;
+  color: #fff;
 }
 
 .overview-card-open:hover svg {
@@ -283,7 +253,34 @@
   outline-offset: 2px;
 }
 
-/* touch-enheder har ingen hover, så knappen vises altid */
+
+/* ===== EMPTY ===== */
+
+.overview-empty {
+  padding: 2rem 0;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  text-align: center;
+}
+
+
+/* ===== MEDIA QUERIES ===== */
+
+@media (max-width: 550px) {
+  .overview-grid {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (hover: hover) {
+  .overview-card:hover {
+    box-shadow: var(--dashboard-shadow-box-hover);
+    transform: translateY(-2px);
+  }
+}
+
+/* Touch screens have no hover, so the open button is always shown */
 @media (hover: none) {
   .overview-card-open {
     opacity: 1;
@@ -292,16 +289,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .overview-card,
   .overview-card-open,
   .overview-card-open svg {
     transition: none;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .overview-card,
-  .overview-arrow {
-    transition: none;
-  }
+
   .overview-card:hover {
     transform: none;
   }
