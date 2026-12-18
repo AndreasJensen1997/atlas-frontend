@@ -1,3 +1,4 @@
+// ===== IMPORTS =====
 import "./LandingPage.css";
 import { useEffect, useRef } from "react";
 import { Link, Navigate } from "react-router-dom";
@@ -5,11 +6,47 @@ import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import Footer from "../../components/footer/Footer.jsx";
 import ThemeToggler from "../../components/toggleSwitches/themeToggler/ThemeToggler.jsx";
 
+// ===== CONSTANTS =====
 
-// ===== SMALL PIECES USED ONLY ON THIS PAGE =====
+const FEATURES = [
+  {
+    title: "Chapters and stories",
+    text: "Divide your life into chapters, and write the stories and memories that belong in them.",
+    icon: "M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z",
+  },
+  {
+    title: "People and places",
+    text: "Give the people you love and the places you remember a page of their own.",
+    icon: "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
+  },
+  {
+    title: "Artifacts",
+    text: "Keep track of the objects that matter: a teddy bear, a record, a ring. Sort them in your own categories.",
+    icon: "M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z",
+  },
+  {
+    title: "Time capsules",
+    text: "Write a message to your future self. It stays sealed until the day you choose.",
+    icon: "M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5l-4-4V4h8v3.5l-4 4z",
+  },
+  {
+    title: "Writing prompts",
+    text: "Stuck on a blank page? Generate a prompt that helps you remember something worth writing down.",
+    icon: "M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z",
+  },
+  {
+    title: "Private by default",
+    text: "Only you can see and change what you write. Nobody else can open your pages.",
+    icon: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
+  },
+];
 
-// Fades and lifts its content into view the first time it is scrolled to.
-// `delay` (in ms) lets several pieces appear one after another.
+// Shown as a slowly moving line under the hero
+const PAGE_KINDS = ["Chapters", "Stories", "Memories", "Artifacts", "People", "Places", "Time capsules", "Writing prompts"];
+
+// ===== HELPER COMPONENTS =====
+
+// Fades its content into view the first time it is scrolled to. delay (ms) lets pieces appear one after another.
 function Reveal({ children, className = "", delay = 0 }) {
   const ref = useRef(null);
 
@@ -59,7 +96,7 @@ function FeatureCard({ feature, className = "" }) {
   );
 }
 
-// A word in the demo text that links to another page. Hover or focus it to see where it points.
+// A linked word in the demo text. Hover or focus it to see where it points.
 function Mention({ children, name, meta }) {
   return (
     <span className="landing-mention" tabIndex={0}>
@@ -72,8 +109,7 @@ function Mention({ children, name, meta }) {
   );
 }
 
-// A picture of the app, drawn with HTML and CSS (no image files needed).
-// It mirrors the real app: three floating cards on the left, cards on the right.
+// A picture of the app, drawn with HTML and CSS: the navbar cards on the left, the content on the right
 function AppPreview() {
   const chapters = [
     { title: "Early life", years: "1997 - 2005", color: "#c9a99a", letter: "E" },
@@ -135,50 +171,12 @@ function AppPreview() {
   );
 }
 
-
-// ===== THE FEATURES =====
-const features = [
-  {
-    title: "Chapters and stories",
-    text: "Divide your life into chapters, and write the stories and memories that belong in them.",
-    icon: "M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z",
-  },
-  {
-    title: "People and places",
-    text: "Give the people you love and the places you remember a page of their own.",
-    icon: "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
-  },
-  {
-    title: "Artifacts",
-    text: "Keep track of the objects that matter: a teddy bear, a record, a ring. Sort them in your own categories.",
-    icon: "M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z",
-  },
-  {
-    title: "Time capsules",
-    text: "Write a message to your future self. It stays sealed until the day you choose.",
-    icon: "M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2H6zm10 14.5V20H8v-3.5l4-4 4 4zm-4-5l-4-4V4h8v3.5l-4 4z",
-  },
-  {
-    title: "Writing prompts",
-    text: "Stuck on a blank page? Generate a prompt that helps you remember something worth writing down.",
-    icon: "M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z",
-  },
-  {
-    title: "Private by default",
-    text: "Only you can see and change what you write. Nobody else can open your pages.",
-    icon: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
-  },
-];
-
-
-// The kinds of pages, shown as a slowly moving line under the hero.
-const PAGE_KINDS = ["Chapters", "Stories", "Memories", "Artifacts", "People", "Places", "Time capsules", "Writing prompts"];
-
-
-// ===== THE PAGE =====
-// `props` are the theme and sound settings from App, passed on to the theme switch.
+// props: the theme and sound settings from App, passed on to the theme switch
 function LandingPage(props) {
-  // A visitor who is already logged in goes straight to the app.
+
+  // ===== RENDER =====
+
+  // A visitor who is already logged in goes straight to the app
   if (localStorage.getItem("token")) {
     return <Navigate to="/home" replace />;
   }
@@ -187,7 +185,7 @@ function LandingPage(props) {
     <PageTransition>
       <div className="landing">
 
-        {/* ===== TOP BAR: a floating pill ===== */}
+        {/* ===== TOP BAR ===== */}
         <header className="landing-header">
           <Link to="/" className="landing-brand">
             <span className="landing-brand-circle" />
@@ -242,7 +240,7 @@ function LandingPage(props) {
             </div>
           </section>
 
-          {/* ===== THE KINDS OF PAGES ===== */}
+          {/* ===== KINDS OF PAGES ===== */}
           <div className="landing-marquee" aria-hidden="true">
             <div className="landing-marquee-track">
               {[...PAGE_KINDS, ...PAGE_KINDS].map((kind, index) => (
@@ -317,7 +315,7 @@ function LandingPage(props) {
             </Reveal>
 
             <div className="landing-features">
-              {features.map((feature, index) => (
+              {FEATURES.map((feature, index) => (
                 <Reveal
                   key={feature.title}
                   className={`landing-feature-slot landing-feature-slot--${index + 1}`}

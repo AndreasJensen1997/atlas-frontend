@@ -1,18 +1,13 @@
-/* ============================================================
-   LANDING PAGE
-   Uses the project's own CSS variables, so it follows the theme.
-   Note: the global `p { ... }` rule from Navbar.css also reaches
-   this page, so every paragraph here sets its own color and
-   text-align.
-   ============================================================ */
+/* ===== PAGE ===== */
+
+/* The global p rule reaches this page too, so every paragraph here sets its own color and text-align */
 
 .landing {
-    text-align: left; /* #root centers text; this page reads left to right */
+    text-align: left;
     background: var(--background-color);
     overflow-x: clip;
 }
 
-/* Keeps the content in a readable column */
 .landing-inner {
     width: min(72rem, 90%);
     margin: 0 auto;
@@ -163,7 +158,7 @@
     outline-offset: 3px;
 }
 
-/* ===== TOP BAR: A FLOATING PILL ===== */
+/* ===== TOP BAR ===== */
 
 .landing-header {
     position: sticky;
@@ -354,7 +349,7 @@
     text-align: center;
 }
 
-/* ===== THE PICTURE OF THE APP ===== */
+/* ===== APP PREVIEW ===== */
 
 .landing-preview {
     position: relative;
@@ -595,7 +590,7 @@
     50%      { transform: translateY(-10px); }
 }
 
-/* ===== THE KINDS OF PAGES (SLOWLY MOVING LINE) ===== */
+/* ===== KINDS OF PAGES ===== */
 
 .landing-marquee {
     overflow: hidden;
@@ -732,7 +727,7 @@
     text-align: left;
 }
 
-/* ===== THE DEMO (A LINKED PAGE AND ITS BACKLINKS) ===== */
+/* ===== DEMO: A LINKED PAGE AND ITS BACKLINKS ===== */
 
 .landing-demo {
     position: relative;
@@ -893,7 +888,7 @@
     font-size: 0.75rem;
 }
 
-/* ===== FEATURES: A BENTO GRID, 6 COLUMNS ===== */
+/* ===== FEATURES ===== */
 
 .landing-features {
     display: grid;
@@ -1081,7 +1076,8 @@
     box-shadow: none;
 }
 
-/* ===== SMALLER SCREENS ===== */
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 1000px) {
     .landing-feature-slot--3,
