@@ -1,3 +1,5 @@
+/* ===== FRAME ===== */
+
 .login-frame {
     display: flex;
     flex-direction: column;
@@ -9,66 +11,34 @@
     font-family: "Inter", sans-serif;
 }
 
-/* Tabs */
-.login-frame__tabs {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding: 5px;
-    background: var(--color-bg-input);
-    border: 1px solid var(--color-border);
-    border-radius: 13px;
-    box-sizing: border-box;
-}
 
-.login-frame__tab {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--color-text-inactive-tab);
-    font-family: inherit;
-    font-weight: 600;
-    font-size: clamp(14px, 3vw, 18px);
-    padding: 12px 8px;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
+/* ===== HEADING ===== */
 
-.login-frame__tab--active {
-    background: var(--color-primary);
-    color: var(--color-primary-text);
-}
-
-/* Heading */
 .login-frame__heading {
     display: flex;
     flex-direction: column;
 }
 
-
 .login-frame__title {
     margin: 0;
-    text-align: left;
-    font-family: "Lora", serif;
-    font-weight: 700;
-    font-size: clamp(20px, 5vw, 29px);
     color: var(--heading);
+    font-family: "Lora", serif;
+    font-size: clamp(20px, 5vw, 29px);
+    font-weight: 700;
+    text-align: left;
 }
 
 .login-frame__subtitle {
     margin: 0;
-    text-align: left;
-
-    font-weight: 400;
-    font-size: clamp(14px, 3vw, 17px);
     color: var(--subtitle);
+    font-size: clamp(14px, 3vw, 17px);
+    font-weight: 400;
+    text-align: left;
 }
 
-/* Form */
+
+/* ===== FORM ===== */
+
 .login-frame__form {
     display: flex;
     flex-direction: column;
@@ -84,26 +54,24 @@
 }
 
 .login-frame__label {
-    font-weight: 600;
-    text-align: left;
-
-    font-size: clamp(12px, 2.5vw, 14px);
     color: var(--subtitle);
+    font-size: clamp(12px, 2.5vw, 14px);
+    font-weight: 600;
     letter-spacing: 0.02em;
+    text-align: left;
 }
 
 .login-frame__input {
     width: 100%;
     padding: 14px 16px;
-    background: var(--input-field);
+    box-sizing: border-box;
+    border: 2px solid transparent;
     border-radius: 11px;
+    background: var(--input-field);
+    box-shadow: var(--dashboard-shadow-box);
+    color: var(--placeholder);
     font-family: inherit;
     font-size: clamp(14px, 3vw, 18px);
-    color: var(--placeholder);
-    box-sizing: border-box;
-    box-shadow: var(--dashboard-shadow-box);
-    border:  2px solid transparent;
-
 }
 
 .login-frame__input::placeholder {
@@ -116,8 +84,6 @@
     border-color: var(--dashboard-info-box-border);
 }
 
-
-/* Forgot password */
 .login-frame__forgot-row {
     display: flex;
     justify-content: flex-end;
@@ -125,9 +91,9 @@
 }
 
 .login-frame__forgot-link {
-    font-weight: 500;
-    font-size: clamp(13px, 3vw, 17px);
     color: var(--secondary-text);
+    font-size: clamp(13px, 3vw, 17px);
+    font-weight: 500;
     text-decoration: none;
 }
 
@@ -136,43 +102,48 @@
     cursor: pointer;
 }
 
+.login-frame__error {
+    margin: 0;
+    color: #b3402f;
+    font-family: "Inter", sans-serif;
+    font-size: 0.8125rem;
+    text-align: left;
+}
 
-/* Buttons */
+
+/* ===== BUTTONS ===== */
+
 .login-frame__button {
     width: 100%;
     padding: clamp(12px, 3vw, 16px) clamp(16px, 5vw, 27px);
+    box-sizing: border-box;
     border-radius: 10px;
     font-family: inherit;
-    font-weight: 600;
     font-size: clamp(14px, 3.5vw, 19px);
+    font-weight: 600;
     text-align: center;
     cursor: pointer;
-    box-sizing: border-box;
 }
 
 .login-frame__button:hover {
-    cursor: pointer;
-    background: #443428
+    background: #443428;
 }
 
 .login-frame__button--primary {
-    background: var(--button-primary);
     border: none;
+    background: var(--button-primary);
     color: var(--button-primary-text);
 }
 
 .login-frame__button--secondary {
-    background: var(--button-secondary);
     border: 2px solid var(--button-secondary-border);
+    background: var(--button-secondary);
     color: var(--button-secondary-text);
 }
 
-.login-frame__button--unactive {
-    background: var(--color-bg-input);
 
-}
+/* ===== DIVIDER ===== */
 
-/* Divider */
 .login-frame__divider {
     display: flex;
     align-items: center;
@@ -187,15 +158,7 @@
 }
 
 .login-frame__divider-text {
-    font-size: clamp(12px, 2.5vw, 15px);
     color: var(--divider-text);
+    font-size: clamp(12px, 2.5vw, 15px);
     white-space: nowrap;
-}
-
-.login-frame__error {
-    margin: 0;
-    color: #b3402f;
-    font-family: "Inter", sans-serif;
-    font-size: 0.8125rem;
-    text-align: left;
 }

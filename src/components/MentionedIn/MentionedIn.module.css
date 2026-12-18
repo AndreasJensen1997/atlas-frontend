@@ -1,3 +1,5 @@
+/* ===== HEADING ===== */
+
 .label {
   margin: 0 0 0.5rem 0;
   color: var(--subtitle);
@@ -6,6 +8,9 @@
   font-weight: 600;
   letter-spacing: 0.08em;
 }
+
+
+/* ===== LIST ===== */
 
 .list {
   margin: 0;

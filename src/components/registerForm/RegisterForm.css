@@ -1,14 +1,13 @@
+/* ===== FRAME ===== */
+
 .register-frame {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: clamp(16px, 4vw, 24px);
-
     width: 100%;
     max-width: 480px;
-
     box-sizing: border-box;
-
     font-family: "Inter", sans-serif;
 }
 
@@ -22,25 +21,19 @@
 
 .register-frame__title {
     margin: 0;
-
-    text-align: left;
-
-    font-family: "Lora", serif;
-    font-weight: 700;
-    font-size: clamp(20px, 5vw, 29px);
-
     color: var(--heading);
+    font-family: "Lora", serif;
+    font-size: clamp(20px, 5vw, 29px);
+    font-weight: 700;
+    text-align: left;
 }
 
 .register-frame__subtitle {
     margin: 0;
-
-    text-align: left;
-
-    font-weight: 400;
-    font-size: clamp(14px, 3vw, 17px);
-
     color: var(--subtitle);
+    font-size: clamp(14px, 3vw, 17px);
+    font-weight: 400;
+    text-align: left;
 }
 
 
@@ -48,60 +41,42 @@
 
 .register-frame__form {
     display: flex;
-    flex-direction: column ;
-
+    flex-direction: column;
     gap: clamp(16px, 4vw, 24px);
-
     width: 100%;
 }
 
-.register-frame-form-inputs{
+.register-frame-form-inputs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
-
- }
-
-
-/* ===== FORM FIELDS ===== */
+}
 
 .register-frame__field {
     display: flex;
     flex-direction: column;
-
     gap: 8px;
-
     width: 100%;
 }
 
 .register-frame__label {
-    font-weight: 600;
-
-    text-align: left;
-
-    font-size: clamp(12px, 2.5vw, 14px);
-
     color: var(--label);
-
+    font-size: clamp(12px, 2.5vw, 14px);
+    font-weight: 600;
     letter-spacing: 0.02em;
+    text-align: left;
 }
 
 .register-frame__input {
     width: 100%;
-
     padding: 14px 16px;
-
-    background: var(--input-field);
-
+    box-sizing: border-box;
     border: 1px solid var(--input-field-border);
     border-radius: 11px;
-
+    background: var(--input-field);
+    color: var(--placeholder);
     font-family: inherit;
     font-size: clamp(14px, 3vw, 18px);
-
-    color: var(--placeholder);
-
-    box-sizing: border-box;
 }
 
 .register-frame__input::placeholder {
@@ -111,130 +86,7 @@
 
 .register-frame__input:focus {
     outline: none;
-
     border-color: var(--input-focus);
-}
-
-
-/* ===== BUTTONS ===== */
-
-.register-frame__button {
-    width: 100%;
-
-    padding: clamp(12px, 3vw, 16px) clamp(16px, 5vw, 27px);
-
-    border-radius: 10px;
-
-    font-family: inherit;
-    font-weight: 600;
-    font-size: clamp(14px, 3.5vw, 19px);
-
-    text-align: center;
-
-    cursor: pointer;
-
-    box-sizing: border-box;
-
-    transition: background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-
-/* Primary button */
-
-.register-frame__button--primary {
-    background: var(--button-primary);
-
-    border: none;
-
-    color: var(--button-primary-text);
-}
-
-.register-frame__button--primary:hover {
-    background: #443428;
-}
-
-
-/* Secondary button */
-
-.register-frame__button--secondary {
-    background: var(--button-secondary);
-    border: 2px solid var(--button-secondary-border);
-    color: var(--button-secondary-text);
-}
-
-.register-frame__button--secondary:hover {
-    background: #443428;
-    border-color: #443428;
-    color: var(--color-primary-text);
-}
-
-/* ===== TERMS & CONDITIONS ===== */
-
-.terms-and-conditions {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-}
-
-.terms-and-conditions-button {
-    width: 1rem;
-    height: 1rem;
-    border-radius: 0.25rem;
-    background: var(--button-primary);
-}
-
-.terms-and-conditions-button:hover {
-    cursor: pointer;
-}
-
-.terms-and-conditions-text {
-    color: var(--terms-and-conditions);
-    font-family: "Inter", sans-serif;
-    font-size: 1rem;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-right: auto;
-    text-align: left;
-}
-
-.term-and-condition-button{
-    text-decoration: underline;
-}
-
-.term-and-condition-button:hover{
-    cursor: pointer;
-}
-
-
-/* ===== DIVIDER ===== */
-
-.register-frame__divider {
-    display: flex;
-    align-items: center;
-
-    gap: 13px;
-
-    width: 100%;
-}
-
-.register-frame__divider-line {
-    flex: 1;
-
-    height: 1px;
-
-    background: var(--divider);
-}
-
-.register-frame__divider-text {
-    font-size: clamp(12px, 2.5vw, 15px);
-
-    color: var(--divider-text);
-
-    white-space: nowrap;
 }
 
 .register-frame__error {
@@ -243,4 +95,85 @@
     font-family: "Inter", sans-serif;
     font-size: 0.8125rem;
     text-align: left;
+}
+
+
+/* ===== TERMS ===== */
+
+.register-frame__terms {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.register-frame__terms-checkbox {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.25rem;
+    background: var(--button-primary);
+    cursor: pointer;
+}
+
+
+/* ===== BUTTONS ===== */
+
+.register-frame__button {
+    width: 100%;
+    padding: clamp(12px, 3vw, 16px) clamp(16px, 5vw, 27px);
+    box-sizing: border-box;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: clamp(14px, 3.5vw, 19px);
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.register-frame__button--primary {
+    border: none;
+    background: var(--button-primary);
+    color: var(--button-primary-text);
+}
+
+.register-frame__button--primary:hover {
+    background: #443428;
+}
+
+.register-frame__button--secondary {
+    border: 2px solid var(--button-secondary-border);
+    background: var(--button-secondary);
+    color: var(--button-secondary-text);
+}
+
+.register-frame__button--secondary:hover {
+    border-color: #443428;
+    background: #443428;
+    color: var(--color-primary-text);
+}
+
+
+/* ===== DIVIDER ===== */
+
+.register-frame__divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+}
+
+.register-frame__divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+}
+
+.register-frame__divider-text {
+    color: var(--divider-text);
+    font-size: clamp(12px, 2.5vw, 15px);
+    white-space: nowrap;
 }
