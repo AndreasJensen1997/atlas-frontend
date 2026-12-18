@@ -1,49 +1,195 @@
 /* Only what is different from the create page. The rest comes from CreateForm.css. */
 
-.edit-form-danger {
-    /* Red for the dangerous action. Belongs only to this section. */
-    --edit-danger: #b3402f;
-    --edit-danger-text: #fbf8f3;
+/* ===== COLORS FOR THE RED "DANGER" LOOK ===== */
+/* Used by the delete section and by the trash buttons in the link list */
 
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--divider);
+.edit-form-danger,
+.mention-list {
+  --edit-danger: #b3402f;
+  --edit-danger-text: #fbf8f3;
 }
 
-[data-mode="dark"] .edit-form-danger {
-    --edit-danger: #d8604d;
-    --edit-danger-text: #211812;
+[data-mode="dark"] .edit-form-danger,
+[data-mode="dark"] .mention-list {
+  --edit-danger: #d8604d;
+  --edit-danger-text: #211812;
+}
+
+/* ===== DELETE SECTION ===== */
+
+.edit-form-danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--divider);
 }
 
 .edit-form-danger h2 {
-    margin: 0 0 0.25rem 0;
-    color: var(--heading);
-    font-family: "Inter", sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .edit-form-danger p {
-    margin: 0;
-    max-width: 32rem;
-    color: var(--subtitle);
-    font-family: "Inter", sans-serif;
-    font-size: 0.875rem;
-    line-height: 1.5;
+  margin: 0;
+  max-width: 32rem;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .create-form-button--danger {
-    background: transparent;
-    border-color: var(--edit-danger);
-    color: var(--edit-danger);
+  background: transparent;
+  border-color: var(--edit-danger);
+  color: var(--edit-danger);
 }
 
 .create-form-button--danger:hover {
-    background: var(--edit-danger);
-    color: var(--edit-danger-text);
+  background: var(--edit-danger);
+  color: var(--edit-danger-text);
+}
+
+/* ===== LINK BAR: the fixed box under the text ===== */
+
+.mention-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem; /* always the same height, so nothing jumps */
+  margin-top: 8px;
+  padding: 0.5rem 1rem;
+  box-sizing: border-box;
+  background: transparent;
+  border: 1px dashed var(--input-field-border);
+  border-radius: 0.5rem;
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mention-bar--active {
+  background: var(--input-field);
+  border: 1px solid var(--button-primary);
+  color: var(--heading);
+}
+
+.mention-bar__icon {
+  flex-shrink: 0;
+  color: var(--subtitle);
+}
+
+.mention-bar--active .mention-bar__icon {
+  color: var(--button-primary);
+}
+
+.mention-bar__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mention-bar__button {
+  flex-shrink: 0;
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mention-bar__button:hover {
+  filter: brightness(1.08);
+}
+
+/* ===== LIST OF LINKS ===== */
+
+.mention-list {
+  margin-top: 8px;
+  padding: 0.8rem 1rem;
+  background: var(--input-field);
+  border: 1px solid var(--input-field-border);
+  border-radius: 0.5rem;
+}
+
+.mention-list__title {
+  margin: 0 0 0.25rem 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--divider); /* the line under the title */
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.mention-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One row. The line is on the row itself, so it runs the full width. */
+.mention-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--divider);
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+}
+
+
+.mention-list__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mention-list__item em {
+  color: var(--secondary-text);
+  font-size: 0.75rem;
+}
+
+/* The trash button: transparent, grey icon, turns red on hover */
+.mention-list__item .remove-link-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--subtitle); /* the icon takes this color (fill="currentColor") */
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.mention-list__item .remove-link-button:hover,
+.mention-list__item .remove-link-button:focus-visible {
+  background: color-mix(in srgb, var(--edit-danger) 12%, transparent);
+  color: var(--edit-danger);
+  outline: none;
 }
