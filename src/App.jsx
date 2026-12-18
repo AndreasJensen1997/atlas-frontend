@@ -1,11 +1,8 @@
+// ===== IMPORTS =====
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-import "./App.css";
-
 import LoginPage from "./pages/LoginPage/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage/RegisterPage.jsx";
-
 import Homepage from "./pages/Homepage/Homepage.jsx";
 import FAQPage from "./pages/FAQPage/FAQPage.jsx";
 import AboutUsPage from "./pages/AboutUsPage/AboutUsPage.jsx";
@@ -17,10 +14,8 @@ import ZenGardenPage from "./pages/ZenGardenPage/ZenGardenPage.jsx";
 import ChaptersPage from "./pages/ChaptersPage/ChaptersPage.jsx";
 import SettingsPage from "./pages/settingsPage/SettingsPage.jsx";
 import ListsPage from "./pages/listsPage/ListsPage.jsx";
-
 import ScrollProgress from "./components/progressBars/scrollProgress/ScrollProgress.jsx";
 import AppLayout from "./components/appLayout/AppLayout.jsx";
-
 import YourPage from "./pages/YourPage/YourPage.jsx";
 import ProfilePage from "./pages/ProfilePage/ProfilePage.jsx";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop.js";
@@ -43,7 +38,8 @@ import TimeCapsulesPage from "./pages/timeCapsulesPage/TimeCapsulesPage.jsx";
 import ToastProvider from "./components/Toast/ToastProvider.jsx";
 
 function App() {
-    /* ===== USE STATES ===== */
+
+    // ===== STATE =====
     const [soundOn, setSoundOn] = useState(() => {
         const savedSound = localStorage.getItem("soundOn");
         return savedSound !== null ? JSON.parse(savedSound) : false;
@@ -66,7 +62,7 @@ function App() {
         return saved !== null ? JSON.parse(saved) : 0.5;
     });
 
-    /* ===== SIDE EFFECTS =====*/
+    // ===== EFFECTS =====
     useEffect(() => {
         localStorage.setItem("soundOn", JSON.stringify(soundOn));
         localStorage.setItem("soundLevel", JSON.stringify(soundLevel));
@@ -84,15 +80,14 @@ function App() {
         document.documentElement.setAttribute("language", currentLanguage);
     }, [currentLanguage]);
 
-    /* ===== RENDER ===== */
+    // ===== RENDER =====
     return (
         <BrowserRouter>
             <ToastProvider>
                 <ScrollToTop />
                 <ScrollProgress />
                 <Routes>
-                    {/* ===== VALIDATION ===== */}
-
+                    {/* ===== LANDING, LOGIN AND REGISTER ===== */}
                     <Route path="/" element={<LandingPage soundOn={soundOn} setSoundOn={setSoundOn} currentTheme={currentTheme}
                         setTheme={setTheme} soundLevel={soundLevel} setSoundLevel={setSoundLevel} />} />
                     <Route path="/login" element={<LoginPage soundOn={soundOn} setSoundOn={setSoundOn} currentTheme={currentTheme}
@@ -109,7 +104,7 @@ function App() {
                                 setSoundLevel={setSoundLevel}
                             />
                         }
-                    ></Route>
+                    />
 
                     {/* ===== INFORMATION PAGES ===== */}
                     <Route path="/faq" element={<FAQPage />} />

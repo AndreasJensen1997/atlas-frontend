@@ -1,11 +1,12 @@
-// A date from the API can arrive as "2005-09-01" or as [2005, 9, 1],
-// depending on how the backend's Jackson mapper is configured.
+// ===== DATES =====
+
+// A date from the API arrives as "2005-09-01" or as [2005, 9, 1], depending on the backend's settings
 export function yearOf(date) {
     if (!date) return null;
     return Array.isArray(date) ? date[0] : String(date).slice(0, 4);
 }
 
-
+// "March 2019 - June 2019", "March 2019 - present", or ""
 export function simpleDate(start, end) {
     const from = formatDateNoDay(start);
     const to = formatDateNoDay(end);
@@ -25,7 +26,6 @@ export function yearRange(start, end) {
 
 // "1997-03-15" -> a Date. Built from its parts so the time zone cannot shift the day.
 export function parseDate(date) {
-    // The API may send "1997-03-15" or [1997, 3, 15]
     const [year, month, day] = Array.isArray(date) ? date : date.split("-").map(Number);
     return new Date(year, month - 1, day);
 }
@@ -43,13 +43,14 @@ export function formatDate(text) {
     return parseDate(text).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
 }
 
-// formatDate("1997-03-15") -> "15. marts 1997"
+// formatDateNoDay("1997-03-15") -> "marts 1997"
 export function formatDateNoDay(text) {
     return parseDate(text).toLocaleDateString("da-DK", { month: "long", year: "numeric" });
 }
 
-// "today", "yesterday", "3 days ago", "2 weeks ago", "5 months ago".
-// The API only knows the DAY a page was changed, not the time, so days are the smallest unit.
+// ===== TIME AGO =====
+
+// "today", "yesterday", "3 days ago" … The API only knows the day, not the time, so days are the smallest unit.
 export function timeAgo(date, now = new Date()) {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const days = Math.round((today - parseDate(date)) / 86400000);

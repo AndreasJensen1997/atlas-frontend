@@ -122,7 +122,7 @@ function AppPreview() {
     { title: "Home", years: "2020 - now", color: "#c9a99a", letter: "H" },
   ];
 
-  
+
 
   return (
     <div className="landing-preview" role="img" aria-label="A preview of the Chapters page in Atlas">

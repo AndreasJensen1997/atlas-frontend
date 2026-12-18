@@ -1,6 +1,8 @@
+// ===== IMPORTS =====
 import { getAll } from "../api/resources.js";
 import formConfigs from "./formConfigs.js";
 
+// ===== CONSTANTS =====
 export const TYPES = [
     { key: "chapter", singular: "Chapter" },
     { key: "story", singular: "Story" },
@@ -9,6 +11,8 @@ export const TYPES = [
     { key: "person", singular: "Person" },
     { key: "place", singular: "Place" },
 ];
+
+// ===== HELPERS =====
 
 // One request per type, all at once: [chapters, stories, ...]
 export function getEverything() {

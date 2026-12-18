@@ -96,18 +96,6 @@
     display: none;
 }
 
-/* Global rule: reaches every <p> in the app, so it is left as it is */
-p {
-    margin-right: auto;
-    color: var(--navbar-section-title);
-    font-family: "Inter", sans-serif;
-    font-size: 1rem;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    text-align: left;
-}
-
 .navbar p:hover {
     text-decoration: underline;
 }
