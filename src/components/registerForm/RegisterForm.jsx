@@ -1,8 +1,10 @@
 import "./RegisterForm.css";
-import { useState } from "react";
+import { useState } from "react";  
 import { Link, useNavigate } from "react-router-dom";
 import { register, login } from "../../api/Auth.js";
 import { ApiError } from "../../api/Client.js";
+import TermsAndConditions from "../TermsAndConditions/TermsAndConditions.jsx";
+import TermsText from "../TermsAndConditions/TermsText.jsx";
 
 
 function RegisterForm() {
@@ -15,7 +17,6 @@ function RegisterForm() {
     const [passwordCheck, setPasswordCheck] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
-
 
     async function handleSubmit(event) {
         event.preventDefault(); // ellers genindlæser browseren siden
@@ -107,8 +108,14 @@ function RegisterForm() {
                 </div>
 
                 <div className="terms-and-conditions">
-                    <input type="checkbox" id="accept" className="terms-and-conditions-button" required />
-                    <label htmlFor="accept" className="terms-and-conditions-text">I accept the terms and conditions</label>
+                    <input type="checkbox" id="accept" className="terms-and-conditions-button"
+                        aria-label="Accept the terms and conditions" required />
+                    <p>
+                        I accept the{" "}
+                        <TermsAndConditions label="Terms and Conditions" title="Terms and Conditions">
+                            <TermsText />
+                        </TermsAndConditions>
+                    </p>
                 </div>
 
                 {error && <p className="register-frame__error" role="alert">{error}</p>}
