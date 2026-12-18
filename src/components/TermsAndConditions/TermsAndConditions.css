@@ -1,0 +1,168 @@
+/* ===== THE LINK THAT OPENS THE BOX ===== */
+
+.terms-trigger {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--button-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.terms-trigger:hover {
+  filter: brightness(1.15);
+}
+
+/* ===== THE BOX ===== */
+
+.terms {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(80dvh, 720px);
+  padding: 0;
+  border: 1px solid var(--pop-up-border);
+  border-radius: 14px;
+  background: var(--pop-up-background);
+  color: var(--heading);
+  box-shadow: var(--dashboard-shadow-box-hover);
+  overflow: hidden;
+}
+
+/* A <dialog> is only visible when open, so flex must only apply then */
+.terms[open] {
+  display: flex;
+  animation: termsIn 0.2s ease-out;
+}
+
+.terms::backdrop {
+  background: rgba(20, 14, 10, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes termsIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.terms-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+/* ----- title ----- */
+
+.terms-title {
+  margin: 0;
+  padding: 1.5rem 1.75rem 1rem;
+  border-bottom: 1px solid var(--divider);
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* ----- the scrolling text ----- */
+
+.terms-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 1.25rem 1.75rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--button-primary) 40%, transparent) transparent;
+  /* the text fades out at the bottom edge, so it is clear there is more */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
+
+/* The elements inside the text */
+
+.terms-scroll h2 {
+  margin: 1.5rem 0 0.5rem 0;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.terms-scroll p,
+.terms-scroll li {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.terms-scroll p {
+  margin: 0 0 1rem 0;
+}
+
+.terms-scroll ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.25rem;
+}
+
+.terms-scroll strong {
+  color: var(--heading);
+}
+
+.terms-updated {
+  font-size: 0.8125rem;
+}
+
+/* ----- footer ----- */
+
+.terms-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.75rem;
+  border-top: 1px solid var(--divider);
+}
+
+.terms-button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 0.5815rem;
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.terms-button:hover {
+  filter: brightness(1.08);
+}
+
+/* ----- small screens ----- */
+
+@media (max-width: 480px) {
+  .terms-title,
+  .terms-scroll,
+  .terms-footer {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .terms-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terms[open] {
+    animation: none;
+  }
+}
