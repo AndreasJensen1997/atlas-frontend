@@ -16,9 +16,7 @@ function SettingsPage() {
         { key: "modern", label: "Modern" },
     ];
 
-
     return (
-
         <>
             <PageTransition>
                 <div className="settings-page-grid">
@@ -32,7 +30,6 @@ function SettingsPage() {
 
 
                     {/* THEME */}
-
                     <SettingsBox
                         icon={
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -83,7 +80,6 @@ function SettingsPage() {
 
 
                     {/* SOUND */}
-
                     <SettingsBox
                         icon={
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -105,19 +101,19 @@ function SettingsPage() {
                         }
                     >
                         <h1 className="volume-button-title">Volume control</h1>
-                        <div className="volume-button-grid">
-                            <div className="volume-button-grid">
-                                <a onClick={() => setSoundLevel(0.1)}
-                                    className={`volume-button ${soundLevel === 0.1 ? "volume-button-active" : ""}`}>1</a>
-                                <a onClick={() => setSoundLevel(0.3)}
-                                    className={`volume-button ${soundLevel === 0.3 ? "volume-button-active" : ""}`}>2</a>
-                                <a onClick={() => setSoundLevel(0.5)}
-                                    className={`volume-button ${soundLevel === 0.5 ? "volume-button-active" : ""}`}>3</a>
-                                <a onClick={() => setSoundLevel(0.7)}
-                                    className={`volume-button ${soundLevel === 0.7 ? "volume-button-active" : ""}`}>4</a>
-                                <a onClick={() => setSoundLevel(1.0)}
-                                    className={`volume-button ${soundLevel === 1.0 ? "volume-button-active" : ""}`}>5</a>
-                            </div>
+                        <div className="volume-control">
+                            <input
+                                type="range"
+                                className="volume-slider"
+                                min="0"
+                                max="1"
+                                step="0.1"
+                                value={soundLevel}
+                                onChange={(e) => setSoundLevel(Number(e.target.value))}
+                                style={{ "--fill": `${soundLevel * 100}%` }}
+                                aria-label="Volume"
+                            />
+                            <span className="volume-value">{Math.round(soundLevel * 100)}%</span>
                         </div>
                     </SettingsBox>
 

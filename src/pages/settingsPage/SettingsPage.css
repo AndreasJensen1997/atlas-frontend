@@ -38,24 +38,9 @@
   margin-bottom: 20px;
 }
 
-.volume-button-grid {
-  display: flex;
-  flex-direction: row;
-  gap: 40px;
-  margin: auto;
-}
 
-.volume-button {
-  color: var(--heading);
-  padding: 20px 20px;
-  background: var(--notification-box);
-  border-radius: 999px;
-  font-size: 1.2rem;
-  transition:
-    background 0.25s ease,
-    transform 0.25s ease;
-}
 
+/* ===== VOLUME ===== */
 .volume-button-title {
   font-family: "Inter", sans-serif;
   color: var(--heading);
@@ -63,16 +48,123 @@
   margin-bottom: 0;
 }
 
-.volume-button:hover {
-  transform: translateY(-2px);
-  background: var(--dashboard-info-box-border);
+/* ===== VOLUME SLIDER ===== */
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.volume-value {
+  min-width: 3.5ch;
+  color: var(--heading);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.volume-slider {
+  --fill: 50%;               /* set from React: how much of the track is filled */
+  --track-height: 8px;
+  --thumb-size: 22px;
+
+  flex: 1;
+  min-width: 0;
+  height: 1.75rem;           /* room for the thumb and the focus ring */
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
   cursor: pointer;
 }
 
-.volume-button-active {
-  transform: translateY(-2px);
+/* ----- the track (Chrome, Safari, Edge) ----- */
+.volume-slider::-webkit-slider-runnable-track {
+  height: var(--track-height);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--button-primary) var(--fill),
+    var(--dashboard-info-box-border) var(--fill)
+  );
+}
+
+/* ----- the track (Firefox) ----- */
+.volume-slider::-moz-range-track {
+  height: var(--track-height);
+  border-radius: 999px;
   background: var(--dashboard-info-box-border);
 }
+
+.volume-slider::-moz-range-progress {
+  height: var(--track-height);
+  border-radius: 999px;
+  background: var(--button-primary);
+}
+
+/* ----- the thumb (Chrome, Safari, Edge) ----- */
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  margin-top: calc((var(--track-height) - var(--thumb-size)) / 2); /* centers it on the track */
+  border: 3px solid var(--background-color);
+  border-radius: 50%;
+  background: var(--button-primary);
+  box-shadow: 0 2px 8px rgba(60, 46, 35, 0.3);
+  transition: transform 0.15s ease;
+}
+
+/* ----- the thumb (Firefox) ----- */
+.volume-slider::-moz-range-thumb {
+  width: calc(var(--thumb-size) - 6px);
+  height: calc(var(--thumb-size) - 6px);
+  border: 3px solid var(--background-color);
+  border-radius: 50%;
+  background: var(--button-primary);
+  box-shadow: 0 2px 8px rgba(60, 46, 35, 0.3);
+  transition: transform 0.15s ease;
+}
+
+.volume-slider:hover::-webkit-slider-thumb,
+.volume-slider:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.volume-slider:hover::-moz-range-thumb,
+.volume-slider:active::-moz-range-thumb {
+  transform: scale(1.15);
+}
+
+/* ----- keyboard focus ----- */
+.volume-slider:focus-visible {
+  outline: none;
+}
+
+.volume-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--button-primary);
+  outline-offset: 2px;
+}
+
+.volume-slider:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--button-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volume-slider::-webkit-slider-thumb,
+  .volume-slider::-moz-range-thumb {
+    transition: none;
+  }
+}
+
+
 
 /* ===== LANGUAGE ===== */
 .language-list-grid {
