@@ -1,3 +1,5 @@
+/* ===== PAGE ===== */
+
 .profile-page-grid {
   --profile-danger: #b3402f;
   --profile-danger-text: #fbf8f3;
@@ -16,6 +18,9 @@
   --profile-danger-text: #211812;
 }
 
+
+/* ===== HEADER ===== */
+
 .profile-header {
   display: flex;
   flex-direction: column;
@@ -27,7 +32,6 @@
   color: var(--heading);
   font-family: "Lora", serif;
   font-size: 2.125rem;
-  font-style: normal;
   font-weight: 700;
   line-height: normal;
   text-align: left;
@@ -37,14 +41,14 @@
   color: var(--subtitle);
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
-  font-style: normal;
   font-weight: 400;
   line-height: normal;
   margin-top: 0;
   margin-bottom: 20px;
 }
 
-/* ===== IDENTITY (HERO) ===== */
+
+/* ===== YOUR ACCOUNT ===== */
 
 .profile-identity {
   display: flex;
@@ -105,12 +109,6 @@
   white-space: nowrap;
 }
 
-.profile-tag--muted {
-  background: transparent;
-  border: 1px solid var(--divider);
-  color: var(--subtitle);
-  letter-spacing: 0.04em;
-}
 
 /* ===== FORMS ===== */
 
@@ -162,6 +160,7 @@
   cursor: not-allowed;
 }
 
+
 /* ===== BUTTONS ===== */
 
 .profile-actions {
@@ -178,6 +177,7 @@
   font-family: "Inter", sans-serif;
   font-size: 0.875rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
