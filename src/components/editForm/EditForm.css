@@ -1,7 +1,6 @@
-/* Only what is different from the create page. The rest comes from CreateForm.css. */
+/* Only what differs from the create page. The rest comes from CreateForm.css. */
 
-/* ===== COLORS FOR THE RED "DANGER" LOOK ===== */
-/* Used by the delete section and by the trash buttons in the link list */
+/* ===== DANGER COLORS ===== */
 
 .edit-form-danger,
 .mention-list {
@@ -14,6 +13,7 @@
   --edit-danger: #d8604d;
   --edit-danger-text: #211812;
 }
+
 
 /* ===== DELETE SECTION ===== */
 
@@ -56,13 +56,14 @@
   color: var(--edit-danger-text);
 }
 
-/* ===== LINK BAR: the fixed box under the text ===== */
+
+/* ===== LINK BAR ===== */
 
 .mention-bar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 3.25rem; /* always the same height, so nothing jumps */
+  min-height: 3.25rem;
   margin-top: 8px;
   padding: 0.5rem 1rem;
   box-sizing: border-box;
@@ -117,7 +118,8 @@
   filter: brightness(1.08);
 }
 
-/* ===== LIST OF LINKS ===== */
+
+/* ===== LINKS IN THIS TEXT ===== */
 
 .mention-list {
   margin-top: 8px;
@@ -130,7 +132,7 @@
 .mention-list__title {
   margin: 0 0 0.25rem 0;
   padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--divider); /* the line under the title */
+  border-bottom: 1px solid var(--divider);
   color: var(--subtitle);
   font-family: "Inter", sans-serif;
   font-size: 0.6875rem;
@@ -144,7 +146,6 @@
   list-style: none;
 }
 
-/* One row. The line is on the row itself, so it runs the full width. */
 .mention-list__item {
   display: flex;
   align-items: center;
@@ -157,7 +158,6 @@
   font-size: 0.875rem;
 }
 
-
 .mention-list__text {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -168,7 +168,6 @@
   font-size: 0.75rem;
 }
 
-/* The trash button: transparent, grey icon, turns red on hover */
 .mention-list__item .remove-link-button {
   display: flex;
   align-items: center;
@@ -180,7 +179,7 @@
   border: none;
   border-radius: 0.375rem;
   background: transparent;
-  color: var(--subtitle); /* the icon takes this color (fill="currentColor") */
+  color: var(--subtitle);
   cursor: pointer;
   transition:
     background-color 0.15s ease,

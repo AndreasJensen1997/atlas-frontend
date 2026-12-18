@@ -1,19 +1,22 @@
+// ===== IMPORTS =====
 import "./TermsAndConditions.css";
 import { useRef } from "react";
 
-// A box with text you can scroll.
-//   label    = the words the user clicks on to open it
-//   title    = heading inside the box
-//   children = the text itself (put whatever JSX you like inside)
+// A dialog with text you can scroll.
+// label: the words the user clicks to open it. children: the text itself.
 function TermsAndConditions({ label, title, children }) {
+
+    // ===== REFS =====
     const dialogRef = useRef(null);
 
+    // ===== RENDER =====
     return (
         <>
             <button type="button" className="terms-trigger" onClick={() => dialogRef.current.showModal()}>
                 {label}
             </button>
 
+            {/* ===== DIALOG ===== */}
             <dialog ref={dialogRef} className="terms">
                 <div className="terms-card">
                     <h1 className="terms-title">{title}</h1>

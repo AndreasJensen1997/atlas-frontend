@@ -1,5 +1,6 @@
-// Cuts `content` into pieces: plain text, and text that is a link.
-// Returns a list like:
+// ===== SPLIT TEXT INTO LINKS =====
+
+// Cuts content into plain text and linked text. Returns a list like:
 //   [{ text: "I met " }, { text: "Maya", mention: {...} }, { text: " in Nørrebro." }]
 export function splitIntoParts(content, mentions) {
     if (!content) return [];
@@ -34,6 +35,8 @@ export function splitIntoParts(content, mentions) {
     }
     return parts;
 }
+
+// ===== MOVE LINKS WITH AN EDIT =====
 
 // Moves mentions along with an edit, so they keep pointing at the same words.
 // Returns the mentions that survived, with new startIndex/endIndex.

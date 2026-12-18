@@ -1,20 +1,21 @@
+// ===== IMPORTS =====
 import "./PrivacyPolicyPage.css";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import ReturnButton from "../../components/returnButton/ReturnButton.jsx";
 
 function PrivacyPolicyPage() {
+
+    // ===== RENDER =====
     return (
         <PageTransition>
         <main className="privacy-page">
 
-            {/* RETURN BUTTON */}
+            {/* ===== RETURN BUTTON ===== */}
             <div>
-                <ReturnButton
-                extraClass={"privacy-return-button"}/>
+                <ReturnButton extraClass="privacy-return-button" />
             </div>
 
-
-            {/* HEADER */}
+            {/* ===== HEADER ===== */}
             <header className="privacy-header">
 
                 <p className="privacy-eyebrow">
@@ -36,8 +37,7 @@ function PrivacyPolicyPage() {
 
             </header>
 
-
-            {/* CONTENT */}
+            {/* ===== CONTENT ===== */}
             <div className="privacy-content">
 
                 <section className="privacy-section">
@@ -57,7 +57,6 @@ function PrivacyPolicyPage() {
                     </p>
                 </section>
 
-
                 <section className="privacy-section">
                     <h2>2. Information We Collect</h2>
 
@@ -74,7 +73,6 @@ function PrivacyPolicyPage() {
                         to associate with your story.
                     </p>
                 </section>
-
 
                 <section className="privacy-section">
                     <h2>3. How We Use Your Information</h2>
@@ -93,7 +91,6 @@ function PrivacyPolicyPage() {
                     </ul>
                 </section>
 
-
                 <section className="privacy-section">
                     <h2>4. Your Content</h2>
 
@@ -110,7 +107,6 @@ function PrivacyPolicyPage() {
                     </p>
                 </section>
 
-
                 <section className="privacy-section">
                     <h2>5. Sharing Your Information</h2>
 
@@ -122,7 +118,6 @@ function PrivacyPolicyPage() {
                         security of the application.
                     </p>
                 </section>
-
 
                 <section className="privacy-section">
                     <h2>6. Cookies and Local Storage</h2>
@@ -140,7 +135,6 @@ function PrivacyPolicyPage() {
                     </p>
                 </section>
 
-
                 <section className="privacy-section">
                     <h2>7. Data Security</h2>
 
@@ -155,7 +149,6 @@ function PrivacyPolicyPage() {
                         reliability of the application.
                     </p>
                 </section>
-
 
                 <section className="privacy-section">
                     <h2>8. Your Rights</h2>
@@ -172,7 +165,6 @@ function PrivacyPolicyPage() {
                     </p>
                 </section>
 
-
                 <section className="privacy-section">
                     <h2>9. Changes to This Policy</h2>
 
@@ -183,7 +175,6 @@ function PrivacyPolicyPage() {
                         within the application.
                     </p>
                 </section>
-
 
                 <section className="privacy-section privacy-contact">
                     <h2>10. Contact</h2>

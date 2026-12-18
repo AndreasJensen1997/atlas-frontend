@@ -1,10 +1,10 @@
-// One description per entity. The create form is drawn from this.
-//
-//   apiPath   where the backend lives   (used with apiFetch)
-//   listPath  where the page lives in the app (used with navigate / Cancel)
-//   fields    one entry per input. `name` must be EXACTLY the key the backend expects.
-//             required: true  = the backend rejects the request without it.
+// One description per type. The create and edit forms are drawn from this.
+//   apiPath:  where the backend lives (used with apiFetch)
+//   listPath: where the page lives in the app (used with navigate and Cancel)
+//   fields:   one entry per input. name must be exactly the key the backend expects.
+//             required: true means the backend rejects the request without it.
 
+// ===== SHARED FIELDS =====
 const visibilityField = {
     name: "visibility",
     label: "VISIBILITY",
@@ -33,6 +33,7 @@ const relationOptions = [
     "ADOPTIVE_PARENT", "ADOPTIVE_CHILD", "FOSTER_PARENT", "FOSTER_CHILD",
 ];
 
+// ===== CONFIGS =====
 const formConfigs = {
     chapter: {
         apiPath: "/chapters",
@@ -133,4 +134,5 @@ const formConfigs = {
     },
 };
 
+// ===== EXPORTS =====
 export default formConfigs;

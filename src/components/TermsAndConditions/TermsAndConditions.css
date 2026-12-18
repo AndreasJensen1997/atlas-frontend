@@ -1,4 +1,4 @@
-/* ===== THE LINK THAT OPENS THE BOX ===== */
+/* ===== OPEN LINK ===== */
 
 .terms-trigger {
   padding: 0;
@@ -16,7 +16,8 @@
   filter: brightness(1.15);
 }
 
-/* ===== THE BOX ===== */
+
+/* ===== DIALOG ===== */
 
 .terms {
   width: min(640px, calc(100vw - 32px));
@@ -30,7 +31,7 @@
   overflow: hidden;
 }
 
-/* A <dialog> is only visible when open, so flex must only apply then */
+/* Flex only when open, or the closed dialog would show */
 .terms[open] {
   display: flex;
   animation: termsIn 0.2s ease-out;
@@ -59,7 +60,8 @@
   min-height: 0;
 }
 
-/* ----- title ----- */
+
+/* ===== TITLE ===== */
 
 .terms-title {
   margin: 0;
@@ -71,7 +73,8 @@
   font-weight: 700;
 }
 
-/* ----- the scrolling text ----- */
+
+/* ===== SCROLLING TEXT ===== */
 
 .terms-scroll {
   flex: 1;
@@ -81,12 +84,9 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--button-primary) 40%, transparent) transparent;
-  /* the text fades out at the bottom edge, so it is clear there is more */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
-
-/* The elements inside the text */
 
 .terms-scroll h2 {
   margin: 1.5rem 0 0.5rem 0;
@@ -121,7 +121,8 @@
   font-size: 0.8125rem;
 }
 
-/* ----- footer ----- */
+
+/* ===== FOOTER ===== */
 
 .terms-footer {
   display: flex;
@@ -146,7 +147,8 @@
   filter: brightness(1.08);
 }
 
-/* ----- small screens ----- */
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 480px) {
   .terms-title,

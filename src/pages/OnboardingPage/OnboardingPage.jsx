@@ -1,3 +1,4 @@
+// ===== IMPORTS =====
 import "./OnboardingPage.css";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -11,19 +12,27 @@ import { useFetch } from "../../hooks/useFetch.js";
 import { getCurrentUser } from "../../api/CurrentUser.js";
 import RegisterSuccess from "../../components/registerSuccess/RegisterSuccess.jsx";
 
-
 function OnboardingPage(props) {
+
+    // ===== HOOKS =====
     const navigate = useNavigate();
+
+    // ===== STATE =====
 
     // 0 = "Account created", 1 to 6 = the tutorial, 7 = "Your Atlas awaits"
     const [tutorialProgress, setTutorialProgress] = useState(0);
     const [furthest, setFurthest] = useState(0);
     const [direction, setDirection] = useState(1); // 1 = moving forward, -1 = moving back
 
-    // The name is nice to have. If the call fails, the welcome simply has no name in it.
+    // ===== DATA =====
+
+    // If this call fails, the welcome simply has no name in it
     const { data: user } = useFetch(getCurrentUser);
+
+    // ===== DERIVED VALUES =====
     const firstName = user?.name?.split(" ")[0];
 
+    // ===== HANDLERS =====
     const go = useCallback((to) => {
         const next = Math.max(0, Math.min(LAST_STEP, to));
         setDirection(next >= tutorialProgress ? 1 : -1);
@@ -31,11 +40,12 @@ function OnboardingPage(props) {
         setFurthest((current) => Math.max(current, next));
     }, [tutorialProgress]);
 
-    // SuccessScreen calls setTutorialProgress((prev) => prev + 1) itself, so give it a version that understands that
+    // RegisterSuccess calls setTutorialProgress((prev) => prev + 1) itself, so it gets a version that understands that
     const advanceFromSuccess = (update) => go(typeof update === "function" ? update(tutorialProgress) : update);
 
-    // ← and → move between steps. Enter continues, but not when a button or link has focus,
-    // otherwise Enter would press that button and ALSO move on.
+    // ===== EFFECTS =====
+
+    // ← and → move between steps. Enter continues, unless a button or link has focus (then Enter presses it).
     useEffect(() => {
         if (tutorialProgress === 0) return;
 
@@ -55,7 +65,9 @@ function OnboardingPage(props) {
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [go, navigate, tutorialProgress]);
 
-   
+    // ===== RENDER =====
+
+    // The buttons most steps share
     const next = (label = "Continue") => (
         <button type="button" className="ob-btn ob-btn--primary" onClick={() => go(tutorialProgress + 1)}>
             {label}
@@ -134,9 +146,10 @@ function OnboardingPage(props) {
                         soundOn={props.soundOn}
                         soundLevel={props.soundLevel}
                         setTutorialProgress={advanceFromSuccess}
-                        message={"Account successfully created!"} />
+                        message="Account successfully created!" />
                 ) : (
                     <>
+                        {/* ===== PROGRESS AND SKIP ===== */}
                         <header className="ob-top">
                             <ProgressTracker
                                 current={Math.min(tutorialProgress, TOTAL_STEPS)}
@@ -150,6 +163,7 @@ function OnboardingPage(props) {
                             )}
                         </header>
 
+                        {/* ===== STEP ===== */}
                         <main className="ob-main">
                             {/* key: a new element for each step, so the slide animation plays every time */}
                             <div key={tutorialProgress} className={`ob-slide ob-slide--${direction > 0 ? "forward" : "back"}`}>
@@ -157,6 +171,7 @@ function OnboardingPage(props) {
                             </div>
                         </main>
 
+                        {/* ===== KEYBOARD HINT ===== */}
                         <p className="ob-hint" aria-hidden="true">Use the ← → arrow keys to move between steps</p>
                     </>
                 )}

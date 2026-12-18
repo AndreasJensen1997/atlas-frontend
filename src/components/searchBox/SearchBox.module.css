@@ -1,10 +1,13 @@
-/* The anchor: the popup is placed relative to this */
+/* ===== SEARCH BOX ===== */
+
 .root {
   position: relative;
   width: 100%;
 }
 
-/* ----- The popup: same look as the bento boxes ----- */
+
+/* ===== POPUP ===== */
+
 .popup {
   position: absolute;
   top: calc(100% + 20px);
@@ -37,7 +40,6 @@
   }
 }
 
-/* Small caps label, same as "CONTINUE WRITING" on the dashboard */
 .label {
   margin: 0 0 6px 12px;
   color: var(--subtitle);
@@ -57,7 +59,9 @@
   margin-top: 2px;
 }
 
-/* ----- One result ----- */
+
+/* ===== RESULT ===== */
+
 .result {
   display: flex;
   align-items: center;
@@ -104,6 +108,9 @@
   background: var(--button-primary);
   color: var(--button-primary-text);
 }
+
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (prefers-reduced-motion: reduce) {
   .popup {

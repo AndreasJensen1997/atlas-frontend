@@ -1,3 +1,5 @@
+/* ===== OVERLAY AND DIALOG ===== */
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -23,6 +25,9 @@
   box-shadow: var(--dashboard-shadow-box-hover);
 }
 
+
+/* ===== SEARCH ===== */
+
 .title {
   margin: 0;
   color: var(--heading);
@@ -46,6 +51,9 @@
   outline: none;
   border-color: var(--button-primary);
 }
+
+
+/* ===== RESULTS ===== */
 
 .list {
   margin: 0;
@@ -94,6 +102,9 @@
   font-size: 0.72rem;
   font-weight: 600;
 }
+
+
+/* ===== MESSAGES AND CANCEL ===== */
 
 .message {
   margin: 0;

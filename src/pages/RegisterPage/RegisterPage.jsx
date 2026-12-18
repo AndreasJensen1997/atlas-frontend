@@ -1,28 +1,26 @@
-import "./RegisterPage.css"
+// ===== IMPORTS =====
 import RegisterForm from "../../components/registerForm/RegisterForm.jsx";
 import LoginLogoBox from "../../components/loginLogoBox/LoginLogoBox.jsx";
+import "../LoginPage/LoginPage.css"; // same layout as the login page
 
+function RegisterPage(props) {
 
-
-
-function RegisterPage(props){
-
-
-    return(
-
+    // ===== RENDER =====
+    return (
         <div className="login-grid">
-            <div className="title-card">
-                <LoginLogoBox
-                    {...props}/>
+
+            {/* ===== LOGO ===== */}
+            <div className="login-logo-card">
+                <LoginLogoBox {...props} />
             </div>
-            <div className="login-form">
-                <RegisterForm/>
+
+            {/* ===== FORM ===== */}
+            <div className="login-form-area">
+                <RegisterForm />
             </div>
+
         </div>
-
-    )
-
+    );
 }
 
-
-export default RegisterPage
+export default RegisterPage;

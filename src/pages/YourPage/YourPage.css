@@ -1,100 +1,15 @@
-.your-page-grid {
-  display: grid;
-  flex-direction: row;
-  grid-template-columns: repeat(12, 1fr);
-  margin-top: 3%;
-  gap: 20px;
-  width: 90%;
-  justify-self: center;
-}
+/* ===== MAIN CONTENT ===== */
 
-.header-and-content {
-  display: flex;
-  flex-direction: column;
-  grid-column: span 8;
-  width: 95%;
-  min-height: 100vh;
-}
-.profile-header-and-edit-button-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.your-page-divider {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  margin-top: 20px;
-  margin-bottom: 20px;
-}
-
-.your-page-divider-line {
-  flex: 1;
-  height: 1px;
-  background: var(--divider);
-}
-
-.header-and-content-container {
-  display: flex;
-  flex-direction: row;
-}
-
-.your-page-title {
-  color: var(--heading);
-  font-family: "Lora", serif;
-  font-size: 2.125rem;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
+.your-page-main-content {
   text-align: left;
-  margin-bottom: 0;
-  margin-top: 0;
-}
-
-.your-page-introduction {
-  color: var(--subtitle);
-  font-family: "Inter", sans-serif;
-  font-size: 0.9375rem;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  margin-top: 5px;
-}
-
-.profile-edit-button {
-  display: inline-flex;
-  padding: 0.79781rem 1.263rem;
-  justify-content: center;
-  align-items: center;
-  gap: 0.46519rem;
-  border-radius: 0.5815rem;
-  background: #b17b53;
-  color: #fbf8f3;
-  font-family: Inter;
-  font-size: 0.91413rem;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-}
-
-.profile-edit-button:hover {
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 .your-page-main-content h2 {
   color: var(--heading);
-  font-family: Lora;
+  font-family: "Lora", serif;
   font-size: 1.1875rem;
-  font-style: normal;
   font-weight: 700;
   line-height: normal;
-  text-align: left;
-}
-.your-page-main-content {
   text-align: left;
 }
 
@@ -104,98 +19,45 @@
 }
 
 .your-page-main-content h2:hover {
-  cursor: pointer;
   text-decoration: underline;
+  cursor: pointer;
 }
 
 .your-page-main-content p {
   color: var(--subtitle);
-  font-family: Inter;
+  font-family: "Inter", sans-serif;
   font-size: 0.90625rem;
-  font-style: normal;
   font-weight: 400;
-  line-height: 160%; /* 1.45rem */
+  line-height: 160%;
 }
 
-.profile-box {
-  grid-column: span 4;
-  border-radius: 14px;
-  background: rgba(177, 123, 83, 0.1);
-  text-align: left;
-  padding-bottom: 20px;
-  align-self: start;
-  position: sticky;
-  top: 1rem;
-}
 
-.profile-pic {
-  width: 100%;
-  height: 250px;
-  border-radius: 14px 14px 0 0;
-  object-fit: cover; /* prevents stretching/distortion */
-}
-
-.profile-info {
-  display: flex;
-  flex-direction: column;
-  width: 85%;
-  justify-self: center;
-}
-
-.profile-name {
-  color: var(--heading);
-  font-family: Lora;
-  font-size: 1.55rem;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
-  text-align: left;
-}
-
-.profile-box-label {
-  color: var(--subtitle);
-  font-family: Inter;
-  font-size: 0.65625rem;
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-}
-
-.profile-box-info {
-  color: var(--subtitle);
-  font-family: Inter;
-  font-size: 0.875rem;
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-}
+/* ===== ALL CHAPTERS (IN THE INFO BOX) ===== */
 
 .all-chapters-box-label {
   color: var(--subtitle);
-  font-family: Inter;
+  font-family: "Inter", sans-serif;
   font-size: 0.65625rem;
-  font-style: normal;
   font-weight: 600;
   line-height: normal;
-}
-
-.all-chapters-box-info {
-  color: var(--subtitle);
-  font-family: Inter;
-  font-size: 0.875rem;
-  font-style: normal;
-  font-weight: 500;
-  line-height: normal;
-  text-decoration: none;
-}
-
-.all-chapters-box-info:hover {
-  cursor: pointer;
-  text-decoration: underline;
 }
 
 .all-chapters-section {
   display: flex;
   flex-direction: column;
   row-gap: 10px;
+}
+
+.all-chapters-box-info {
+  color: var(--subtitle);
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: normal;
+  text-decoration: none;
+}
+
+.all-chapters-box-info:hover {
+  text-decoration: underline;
+  cursor: pointer;
 }

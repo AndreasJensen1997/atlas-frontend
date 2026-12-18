@@ -1,6 +1,7 @@
-// Generated from your CompletitionStep: the diagram is exactly the one you drew.
-// The only changes: it is a component, it has no fixed width/height (CSS sizes it), and it has an accessible label.
+// The diagram on the last onboarding step. CSS decides its size.
 function AtlasTreeDiagram(props) {
+
+    // ===== RENDER =====
     return (
         <svg viewBox="0 0 926 568" fill="none" role="img"
              aria-label="How Atlas fits together: a chapter holds stories, a story holds memories, and memories link to people, places and artifacts"

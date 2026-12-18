@@ -1,14 +1,23 @@
+// ===== IMPORTS =====
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFetch } from "../../hooks/useFetch.js";
 import { getEverything, flattenPages } from "../../utils/allPages.js";
 import styles from "./MentionPicker.module.css";
 
-// exclude = { type, id } of the page being edited (a page should not link to itself)
+// exclude: { type, id } of the page being edited, so a page cannot link to itself
 function MentionPicker({ selectedText, exclude, onPick, onClose }) {
+
+    // ===== STATE =====
     const [query, setQuery] = useState("");
+
+    // ===== REFS =====
     const inputRef = useRef(null);
+
+    // ===== DATA =====
     const { data: everything, loading, error } = useFetch(getEverything, null);
+
+    // ===== EFFECTS =====
 
     // Focus the search field when the pop-up opens, close on Escape
     useEffect(() => {
@@ -20,6 +29,7 @@ function MentionPicker({ selectedText, exclude, onPick, onClose }) {
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [onClose]);
 
+    // ===== DERIVED VALUES =====
     const pages = everything
         ? flattenPages(everything).filter((p) => !(p.type === exclude.type && String(p.id) === String(exclude.id)))
         : [];
@@ -27,8 +37,9 @@ function MentionPicker({ selectedText, exclude, onPick, onClose }) {
     const text = query.trim().toLowerCase();
     const results = pages.filter((p) => p.title.toLowerCase().includes(text)).slice(0, 8);
 
-    // A portal puts the pop-up directly in <body>, outside the <form>,
-    // so Enter in the search field can never submit the edit form.
+    // ===== RENDER =====
+
+    // A portal puts the pop-up in <body>, outside the <form>, so Enter in the search field cannot submit the form
     return createPortal(
         <div className={styles.overlay} onMouseDown={onClose}>
             <div

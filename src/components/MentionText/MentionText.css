@@ -1,3 +1,5 @@
-.test{
-    color: var(--link-text)
+/* ===== LINK ===== */
+
+.mention-text-link {
+    color: var(--link-text);
 }

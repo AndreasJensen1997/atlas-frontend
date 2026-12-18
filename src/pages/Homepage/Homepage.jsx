@@ -1,17 +1,15 @@
+// ===== IMPORTS =====
 import Dashboard from "../../components/dashboard/Dashboard.jsx";
-import "./Homepage.css"
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
-
 
 function Homepage() {
 
-
+    // ===== RENDER =====
     return (
         <PageTransition>
-            <Dashboard/>
+            <Dashboard />
         </PageTransition>
     );
 }
 
-
-export default Homepage
+export default Homepage;

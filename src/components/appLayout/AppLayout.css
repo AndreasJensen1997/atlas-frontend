@@ -1,10 +1,12 @@
+/* ===== LAYOUT ===== */
+
 .app-layout {
     --navbar-width: clamp(240px, 16vw, 300px);
     --page-gap: 12px;
     display: grid;
     grid-template-columns: var(--navbar-width) minmax(0, 1fr);
-    min-height: 100vh;
     align-items: start;
+    min-height: 100vh;
     transition: grid-template-columns 0.25s ease;
 }
 
@@ -12,14 +14,20 @@
     --navbar-width: 84px;
 }
 
+
+/* ===== NAVBAR ===== */
+
 .navbar-grid {
-    grid-column: 1; /* overstyrer "span 3" i Homepage.css */
     position: sticky;
     top: 0;
+    grid-column: 1;
     height: 100vh;
     padding: var(--page-gap) 0 var(--page-gap) var(--page-gap);
     box-sizing: border-box;
 }
+
+
+/* ===== PAGE CONTENT ===== */
 
 .app-content {
     grid-column: 2;

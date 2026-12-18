@@ -1,34 +1,29 @@
-import "./ProfileBox.css"
+// ===== IMPORTS =====
+import "./ProfileBox.css";
 
-// En boks på profilsiden.
-//   title, description, icon   overskrift, forklaring og ikon øverst
-//   size                       "hero" (hel række) eller "regular" (halv række)
-//   children                   boksens indhold under delelinjen (formularer, knapper …)
-function ProfileBox({title, description, icon, size = "regular", children}) {
+// A box on the profile page.
+// size: "hero" (full row) or "regular" (half a row)
+// children: the content under the divider (forms, buttons …)
+function ProfileBox({ title, description, icon, size = "regular", children }) {
 
+    // ===== RENDER =====
     return (
-
         <div className={`profile-box-container profile-box-container-${size}`}>
 
-            <div className="profile-header-container">
-                <div className="profile-box-header">
-                    <div className="profile-svg">{icon}</div>
-                    <h2 className="profile-box-title">{title}</h2>
-                </div>
-            
+            {/* ===== HEADER ===== */}
+            <div className="profile-box-header">
+                <div className="profile-box-icon">{icon}</div>
+                <h2 className="profile-box-title">{title}</h2>
             </div>
-
-
             <p className="profile-box-description">{description}</p>
 
-            <div className="profile-divider">
-                <span className="profile-divider-line"/>
-            </div>
+            <hr className="profile-box-divider" />
 
+            {/* ===== CONTENT ===== */}
             {children && <div className="profile-box-content">{children}</div>}
 
         </div>
-    )
+    );
 }
 
-export default ProfileBox
+export default ProfileBox;

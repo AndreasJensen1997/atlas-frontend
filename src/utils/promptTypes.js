@@ -1,4 +1,4 @@
-
+// ===== PROMPT TYPES =====
 export const PROMPT_TYPES = [
     { key: "all", label: "All" },
     { key: "chapter", label: "Chapter" },
@@ -9,7 +9,9 @@ export const PROMPT_TYPES = [
     { key: "place", label: "Place" },
 ];
 
-// This is what you will send as `prompt` when a button is pressed.
+// ===== INSTRUCTIONS =====
+
+// Sent to the API as prompt when "New prompt" is pressed
 export const INSTRUCTIONS = {
     all: "Write one short writing prompt that helps someone remember and write about something from their life. Reply with only the prompt.",
     chapter: "Write one short writing prompt that helps someone describe a chapter of their life, like their school years or a first job. Reply with only the prompt.",

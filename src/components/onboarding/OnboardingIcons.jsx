@@ -1,6 +1,6 @@
-// Generated from your original step files: the icon paths are exactly the ones you drew.
-// The only change: the copper color is `currentColor`, so an icon can change color when its card is selected.
-// Size comes from CSS (the .ob-icon class), not from width/height here.
+// ===== ICONS =====
+
+// The icons use currentColor, so they change color when their card is selected. CSS (.ob-icon) sets the size.
 
 export const ChaptersEarlyLife = (props) => (
     <svg viewBox="0 0 73 73" fill="none" aria-hidden="true" focusable="false" {...props}>

@@ -1,16 +1,18 @@
+// ===== IMPORTS =====
 import "./RegisterForm.css";
-import { useState } from "react";  
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { register, login } from "../../api/Auth.js";
 import { ApiError } from "../../api/Client.js";
 import TermsAndConditions from "../TermsAndConditions/TermsAndConditions.jsx";
 import TermsText from "../TermsAndConditions/TermsText.jsx";
 
-
 function RegisterForm() {
 
+    // ===== HOOKS =====
     const navigate = useNavigate();
 
+    // ===== STATE =====
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -18,8 +20,9 @@ function RegisterForm() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
+    // ===== HANDLERS =====
     async function handleSubmit(event) {
-        event.preventDefault(); // ellers genindlæser browseren siden
+        event.preventDefault();
         setError("");
         setLoading(true);
 
@@ -39,18 +42,21 @@ function RegisterForm() {
         }
     }
 
+    // ===== RENDER =====
     return (
         <div className="register-frame">
 
+            {/* ===== HEADING ===== */}
             <div className="register-frame__heading">
                 <h1 className="register-frame__title">Create your account</h1>
                 <p className="register-frame__subtitle">Start documenting your story</p>
             </div>
 
+            {/* ===== FORM ===== */}
             <form className="register-frame__form" onSubmit={handleSubmit}>
 
+                {/* ----- FIELDS ----- */}
                 <div className="register-frame-form-inputs">
-
                     <div className="register-frame__field">
                         <label className="register-frame__label" htmlFor="name">NAME</label>
                         <input
@@ -71,7 +77,7 @@ function RegisterForm() {
                             id="email"
                             type="email"
                             className="register-frame__input"
-                            placeholder="dig@eksempel.dk"
+                            placeholder="you@example.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             autoComplete="email"
@@ -107,8 +113,9 @@ function RegisterForm() {
                     </div>
                 </div>
 
-                <div className="terms-and-conditions">
-                    <input type="checkbox" id="accept" className="terms-and-conditions-button"
+                {/* ----- TERMS ----- */}
+                <div className="register-frame__terms">
+                    <input type="checkbox" id="accept" className="register-frame__terms-checkbox"
                         aria-label="Accept the terms and conditions" required />
                     <p>
                         I accept the{" "}
@@ -120,27 +127,20 @@ function RegisterForm() {
 
                 {error && <p className="register-frame__error" role="alert">{error}</p>}
 
-                <button
-                    type="submit" disabled={loading}
-                    className="register-frame__button register-frame__button--primary"
-                >
-                    {loading ? "Registering" : "Register"}
+                <button type="submit" disabled={loading} className="register-frame__button register-frame__button--primary">
+                    {loading ? "Registering…" : "Register"}
                 </button>
 
+                {/* ===== LOG IN INSTEAD ===== */}
                 <div className="register-frame__divider">
                     <span className="register-frame__divider-line" />
                     <span className="register-frame__divider-text">or</span>
                     <span className="register-frame__divider-line" />
                 </div>
 
-                <Link
-                    to="/login"
-                    type="button"
-                    className="register-frame__button register-frame__button--secondary"
-                >
+                <Link to="/login" className="register-frame__button register-frame__button--secondary">
                     I already have an account
                 </Link>
-
             </form>
         </div>
     );

@@ -1,9 +1,6 @@
-/* =========================================================
-   FRAGMENTS PAGE
-   Header / Composer (7) + Recent (5) / All fragments (12, masonry)
-   Hver type har en "tone" (--tone), som styrer farven på prikker,
-   tags og kanter. Den sættes én gang pr. type og bruges overalt.
-   ========================================================= */
+/* ===== PAGE ===== */
+
+/* Every type has a tone (--tone) that colors its dots, tags and borders */
 
 .fragments-page-grid {
   display: grid;
@@ -44,7 +41,7 @@
   line-height: normal;
 }
 
-/* ===== TONER: én farve pr. type ===== */
+/* ===== TONES: ONE COLOR PER TYPE ===== */
 
 .fragments-type--thought, .fragments-timeline-item--thought, .fragments-note--thought { --tone: #6f8fd6; }
 .fragments-type--idea,    .fragments-timeline-item--idea,    .fragments-note--idea    { --tone: #d9a441; }
@@ -52,7 +49,7 @@
 .fragments-type--todo,    .fragments-timeline-item--todo,    .fragments-note--todo    { --tone: #5fa588; }
 .fragments-type--dream,   .fragments-timeline-item--dream,   .fragments-note--dream   { --tone: #8a78c9; }
 
-/* ===== DEL: kort-udseende ===== */
+/* ===== SHARED: CARD LOOK ===== */
 
 .fragments-composer,
 .fragments-recents,
@@ -95,7 +92,7 @@
   font-size: 0.8125rem;
 }
 
-/* type-knapperne */
+/* The type buttons */
 
 .fragments-types {
   display: flex;
@@ -138,7 +135,7 @@
   color: var(--heading);
 }
 
-/* det store skrivefelt */
+/* The big text field */
 
 .fragments-input {
   width: 100%;
@@ -185,7 +182,7 @@
   gap: 10px;
 }
 
-/* ===== KNAPPER ===== */
+/* ===== BUTTONS ===== */
 
 .fragments-button {
   display: inline-flex;
@@ -221,7 +218,7 @@
   color: var(--button-secondary-text);
 }
 
-/* ===== RECENTS: tidslinje ===== */
+/* ===== RECENT ===== */
 
 .fragments-recents {
   grid-column: span 5;
@@ -268,7 +265,7 @@
   list-style: none;
 }
 
-/* den lodrette linje */
+/* The vertical line */
 .fragments-timeline::before {
   content: "";
   position: absolute;
@@ -294,7 +291,7 @@
   background: color-mix(in srgb, var(--tone) 10%, transparent);
 }
 
-/* prikken på linjen */
+/* The dot on the line */
 .fragments-timeline-item::before {
   content: "";
   position: absolute;
@@ -375,7 +372,7 @@
   color: var(--placeholder);
 }
 
-/* filter-faner */
+/* Filter tabs */
 
 .fragments-filters {
   display: flex;
@@ -423,7 +420,7 @@
   color: var(--color-primary-text);
 }
 
-/* masonry: CSS-spalter giver kort i forskellig højde uden JavaScript */
+/* Masonry: CSS columns give cards of different heights without JavaScript */
 
 .fragments-masonry {
   column-count: 3;
@@ -436,7 +433,7 @@
   gap: 12px;
   margin-bottom: 20px;
   padding: 20px 22px;
-  break-inside: avoid;       /* et kort må ikke flækkes mellem to spalter */
+  break-inside: avoid; /* a card is never split between two columns */
   border-top: 3px solid var(--tone);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -489,7 +486,8 @@
   font-size: 0.75rem;
 }
 
-/* ===== RESPONSIVT ===== */
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 1100px) {
   .fragments-composer,

@@ -1,15 +1,16 @@
-/* The whole bar: icon + input */
+/* ===== BAR ===== */
+
 .root {
   display: flex;
   flex-direction: row;
   align-self: center;
   align-items: center;
   width: 100%;
-  padding: 0 0 0 20px; /* left only, so the icon gets some air */
+  padding: 0 0 0 20px;
   cursor: text;
-  background: rgba(177, 123, 83, 0.1); /* same color as the boxes below */
+  background: rgba(177, 123, 83, 0.1);
   border: 2px solid transparent;
-  border-radius: 10px; /* same corners as the boxes below */
+  border-radius: 10px;
   font-family: "Inter", sans-serif;
   font-size: clamp(14px, 3vw, 18px);
   box-sizing: border-box;
@@ -22,8 +23,11 @@
   border-color: var(--button-primary);
 }
 
+
+/* ===== ICON AND INPUT ===== */
+
 .icon {
-  flex-shrink: 0; /* never squeeze the icon */
+  flex-shrink: 0;
 }
 
 .input {

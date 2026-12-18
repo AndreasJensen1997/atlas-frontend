@@ -1,18 +1,23 @@
+// ===== IMPORTS =====
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import SearchInput from "../searchInput/SearchInput.jsx";
 import styles from "./SearchBox.module.css";
 
 function SearchBox({ items }) {
+
+  // ===== STATE =====
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
 
+  // ===== DERIVED VALUES =====
   const trimmed = query.trim().toLowerCase();
   const results = trimmed
     ? items.filter((item) => item.title.toLowerCase().includes(trimmed))
     : [];
   const shown = results.slice(0, 8);
 
+  // ===== RENDER =====
   return (
     <div className={styles.root}>
       <SearchInput
@@ -23,6 +28,7 @@ function SearchBox({ items }) {
         onBlur={() => setTimeout(() => setOpen(false), 150)}
       />
 
+      {/* ===== RESULTS ===== */}
       {open && trimmed && (
         <div className={styles.popup}>
           <p className={styles.label}>

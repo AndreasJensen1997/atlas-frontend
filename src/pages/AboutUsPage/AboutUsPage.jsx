@@ -1,15 +1,17 @@
+// ===== IMPORTS =====
 import "./AboutUsPage.css";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import ReturnButton from "../../components/returnButton/ReturnButton.jsx";
 
 function AboutUsPage() {
+
+    // ===== RENDER =====
     return (
         <PageTransition>
             <main className="about-page">
-                <ReturnButton
-                    extraClass={"about-return-button"}/>
+                <ReturnButton extraClass="about-return-button" />
 
-                {/* HERO */}
+                {/* ===== HERO ===== */}
                 <section className="about-hero">
 
                     <div className="about-hero__content">
@@ -27,8 +29,7 @@ function AboutUsPage() {
                     </div>
                 </section>
 
-
-                {/* INTRODUCTION */}
+                {/* ===== INTRODUCTION ===== */}
                 <section className="about-section about-intro">
                     <div className="about-section__heading">
                         <p className="about-section__eyebrow">OUR PURPOSE</p>
@@ -53,8 +54,7 @@ function AboutUsPage() {
                     </div>
                 </section>
 
-
-                {/* FEATURES */}
+                {/* ===== FEATURES ===== */}
                 <section className="about-section about-features">
 
                     <div className="about-section__heading">
@@ -79,7 +79,6 @@ function AboutUsPage() {
                             </p>
                         </article>
 
-
                         <article className="about-feature">
                             <div className="about-feature__number">02</div>
 
@@ -92,7 +91,6 @@ function AboutUsPage() {
                             </p>
                         </article>
 
-
                         <article className="about-feature">
                             <div className="about-feature__number">03</div>
 
@@ -104,7 +102,6 @@ function AboutUsPage() {
                                 you discovered along the way.
                             </p>
                         </article>
-
 
                         <article className="about-feature">
                             <div className="about-feature__number">04</div>
@@ -120,8 +117,7 @@ function AboutUsPage() {
                     </div>
                 </section>
 
-
-                {/* PHILOSOPHY */}
+                {/* ===== PHILOSOPHY ===== */}
                 <section className="about-philosophy">
 
                     <div className="about-philosophy__content">
@@ -146,8 +142,7 @@ function AboutUsPage() {
 
                 </section>
 
-
-                {/* CTA */}
+                {/* ===== CTA ===== */}
                 <section className="about-cta">
 
                     <p className="about-section__eyebrow">

@@ -1,8 +1,11 @@
+// ===== IMPORTS =====
 import { apiFetch } from "./Client.js";
 
-// Returnerer { url: "/uploads/10/abc.png" }
+// ===== IMAGES =====
+
+// Returns { url: "/uploads/10/abc.png" }
 export function uploadImage(file) {
     const formData = new FormData();
-    formData.append("image", file); // feltnavnet "image" skal matche backenden
+    formData.append("image", file); // the field name must match the backend
     return apiFetch("/images", { method: "POST", body: formData });
 }

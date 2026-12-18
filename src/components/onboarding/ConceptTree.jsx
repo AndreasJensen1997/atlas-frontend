@@ -1,12 +1,17 @@
+// ===== IMPORTS =====
 import AtlasTreeDiagram from "./AtlasTreeDiagram.jsx";
 
-// Your diagram for wide screens (it draws itself in), and a simple stacked version for phones,
-// where the diagram's text would be far too small to read.
+// The diagram on wide screens, and a simple stacked list on phones, where the diagram's text is too small
 function ConceptTree() {
+
+    // ===== RENDER =====
     return (
         <div className="ob-tree">
-            <AtlasTreeDiagram className="ob-tree__svg"/>
 
+            {/* ===== DIAGRAM (WIDE SCREENS) ===== */}
+            <AtlasTreeDiagram className="ob-tree__svg" />
+
+            {/* ===== LIST (PHONES) ===== */}
             <ol className="ob-tree__stack">
                 <li className="ob-tree__node">
                     <strong>Chapter</strong>

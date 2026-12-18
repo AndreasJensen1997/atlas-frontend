@@ -1,12 +1,15 @@
+// ===== IMPORTS =====
 import PageTransition from "../../components/PageTransition/PageTransition";
 import "./ReminiscePage.css";
 
+// A static design: the content is example data until the page is connected to the API
 function ReminiscePage() {
-    return (<>
+
+    // ===== RENDER =====
+    return (
         <PageTransition>
 
             <div className="reminisce-page-grid">
-
                 {/* ===== HEADER ===== */}
                 <div className="reminisce-header">
                     <h1 className="reminisce-title">Reminisce</h1>
@@ -132,11 +135,9 @@ function ReminiscePage() {
                         </a>
                     </div>
                 </section>
-
             </div>
-
         </PageTransition>
-    </>);
+    );
 }
 
 export default ReminiscePage;

@@ -1,3 +1,5 @@
+/* ===== PAGE ===== */
+
 .mpg-page {
     display: flex;
     flex-direction: column;
@@ -7,7 +9,7 @@
     text-align: left;
 }
 
-/* ----- HEADER ------ */
+/* ===== HEADER ===== */
 
 .mpg-header {
     display: flex;
@@ -35,7 +37,7 @@
     margin-bottom: 0;
 }
 
-/* ----- PROMPT TYPE (the buttons) ------ */
+/* ===== PROMPT TYPE ===== */
 
 .mpg-types {
     display: flex;
@@ -84,7 +86,7 @@
     color: var(--button-primary-text);
 }
 
-/* ----- THE PROMPT CARD ------ */
+/* ===== PROMPT CARD ===== */
 
 .mpg-card {
     display: flex;
@@ -198,7 +200,7 @@
     background: var(--notification-box);
 }
 
-/* ----- RECENTLY GENERATED ------ */
+/* ===== RECENTLY GENERATED ===== */
 
 .mpg-recent {
     display: flex;
@@ -230,7 +232,7 @@
     font-size: 0.78rem;
 }
 
-/* ----- SMALL SCREENS ------ */
+/* ===== MEDIA QUERIES ===== */
 
 @media (max-width: 600px) {
     .mpg-card {

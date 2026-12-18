@@ -1,12 +1,15 @@
+// ===== IMPORTS =====
 import PageTransition from "../../components/PageTransition/PageTransition";
 import "./ZenGardenPage.css";
 
+// A static design: the content is example data until the page is connected to the API
 function ZenGardenPage() {
-    return (<>
+
+    // ===== RENDER =====
+    return (
         <PageTransition>
 
             <div className="zengarden-page-grid">
-
                 {/* ===== HEADER ===== */}
                 <div className="zengarden-header">
                     <h1 className="zengarden-title">Zen Garden</h1>
@@ -15,7 +18,7 @@ function ZenGardenPage() {
                     </p>
                 </div>
 
-                {/* ===== VÆLG HAVE ===== */}
+                {/* ===== CHOOSE A GARDEN ===== */}
                 <div className="zengarden-picker" role="group" aria-label="Choose a garden">
                     <button type="button" className="zengarden-garden-chip zengarden-garden-chip--active" aria-pressed="true">
                         Japan 2025 <span>6</span>
@@ -31,17 +34,17 @@ function ZenGardenPage() {
                     </button>
                 </div>
 
-                {/* ===== HAVEN ===== */}
+                {/* ===== GARDEN ===== */}
                 <section className="zengarden-stage" aria-label="The garden: Japan 2025">
 
-                    {/* den stiplede sti viser rækkefølgen på vandringen */}
+                    {/* The dotted path shows the order of the walk */}
                     <svg className="zengarden-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M10 58 C16 40, 22 32, 28 32 C36 32, 34 72, 40 72 C47 72, 46 48, 52 48 C60 48, 62 24, 68 24 C78 24, 80 58, 86 58"/>
                     </svg>
 
                     <span className="zengarden-stage-label">JAPAN 2025 · 6 THINGS PLANTED</span>
 
-                    {/* --- TORII (place) --- */}
+                    {/* ----- TORII (PLACE) ----- */}
                     <button type="button" className="zengarden-item zengarden-item--torii" style={{left: "10%", top: "58%"}}>
                         <span className="zengarden-ripple" aria-hidden="true"/>
                         <svg viewBox="0 0 100 80" aria-hidden="true">
@@ -53,7 +56,7 @@ function ZenGardenPage() {
                         <span className="zengarden-tip"><b>Fushimi Inari</b><small>Place · Kyoto</small></span>
                     </button>
 
-                    {/* --- LANTERN (memory) --- */}
+                    {/* ----- LANTERN (MEMORY) ----- */}
                     <button type="button" className="zengarden-item zengarden-item--lantern" style={{left: "28%", top: "32%"}}>
                         <span className="zengarden-ripple" aria-hidden="true"/>
                         <svg viewBox="0 0 60 100" aria-hidden="true">
@@ -67,7 +70,7 @@ function ZenGardenPage() {
                         <span className="zengarden-tip"><b>The train to Hakodate</b><small>Memory · 18 Mar 2025</small></span>
                     </button>
 
-                    {/* --- LANTERN (memory) --- */}
+                    {/* ----- LANTERN (MEMORY) ----- */}
                     <button type="button" className="zengarden-item zengarden-item--lantern" style={{left: "40%", top: "72%"}}>
                         <span className="zengarden-ripple" aria-hidden="true"/>
                         <svg viewBox="0 0 60 100" aria-hidden="true">
@@ -81,7 +84,7 @@ function ZenGardenPage() {
                         <span className="zengarden-tip"><b>Cherry blossoms</b><small>Memory · Tokyo, spring</small></span>
                     </button>
 
-                    {/* --- BOULDER (story) --- */}
+                    {/* ----- BOULDER (STORY) ----- */}
                     <button type="button" className="zengarden-item zengarden-item--boulder zengarden-item--active" style={{left: "52%", top: "48%"}}>
                         <span className="zengarden-ripple" aria-hidden="true"/>
                         <svg viewBox="0 0 100 70" aria-hidden="true">
@@ -93,7 +96,7 @@ function ZenGardenPage() {
                         <span className="zengarden-tip"><b>Forty-five days of solitude</b><small>Story · Japan, 2025</small></span>
                     </button>
 
-                    {/* --- CAIRN (artifact) --- */}
+                    {/* ----- CAIRN (ARTIFACT) ----- */}
                     <button type="button" className="zengarden-item zengarden-item--cairn" style={{left: "68%", top: "24%"}}>
                         <span className="zengarden-ripple" aria-hidden="true"/>
                         <svg viewBox="0 0 60 70" aria-hidden="true">
@@ -107,7 +110,7 @@ function ZenGardenPage() {
                         <span className="zengarden-tip"><b>Ticket stub, Shinkansen</b><small>Artifact · Souvenir</small></span>
                     </button>
 
-                    {/* --- SAKURA (person) --- */}
+                    {/* ----- SAKURA (PERSON) ----- */}
                     <button type="button" className="zengarden-item zengarden-item--sakura" style={{left: "86%", top: "58%"}}>
                         <span className="zengarden-ripple" aria-hidden="true"/>
                         <svg viewBox="0 0 100 110" aria-hidden="true">
@@ -122,7 +125,7 @@ function ZenGardenPage() {
                     </button>
                 </section>
 
-                {/* ===== SIDE: VANDRING + SYMBOLER ===== */}
+                {/* ===== SIDE: WALK AND SYMBOLS ===== */}
                 <aside className="zengarden-side">
 
                     <section className="zengarden-card">
@@ -214,7 +217,7 @@ function ZenGardenPage() {
 
                 </aside>
 
-                {/* ===== DINE HAVER ===== */}
+                {/* ===== YOUR GARDENS ===== */}
                 <section className="zengarden-gardens">
                     <h3 className="zengarden-section-title">Your gardens</h3>
 
@@ -260,11 +263,9 @@ function ZenGardenPage() {
 
                     </div>
                 </section>
-
             </div>
-
         </PageTransition>
-    </>);
+    );
 }
 
 export default ZenGardenPage;

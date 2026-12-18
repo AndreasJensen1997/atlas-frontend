@@ -3,18 +3,20 @@ import "./CreateFormField.css";
 
 function CreateFormField({ field, values, handleChange, onSelect }) {
 
-    // ===== SHARED VALUES =====
+    // ===== DERIVED VALUES =====
+
+    // Props every kind of field gets
     const shared = {
         id: field.name,
         name: field.name,
-        subtitle: field.subtitle,
         value: values[field.name] ?? "",
         onChange: handleChange,
         required: field.required,
         className: "create-form-input",
     };
 
-    // ===== ELEMENT VARIABLE =====
+    const widthClass = field.type === "textarea" ? "" : "create-form-field--narrow";
+
     let control;
 
     switch (field.type) {
@@ -34,9 +36,6 @@ function CreateFormField({ field, values, handleChange, onSelect }) {
         default:
             control = <input type={field.type} {...shared} />;
     }
-
-    // ===== INPUT WIDTH VARIABLE =====
-    const widthClass = field.type === "textarea" ? "" : "create-form-field--narrow";
 
     // ===== RENDER =====
     return (

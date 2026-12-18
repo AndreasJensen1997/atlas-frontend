@@ -1,10 +1,6 @@
+// Not built yet: the Lists page is still empty
 function ListsPage() {
-    return (<>
-
-
-
-
-    </>);
+    return null;
 }
 
 export default ListsPage;

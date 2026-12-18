@@ -1,4 +1,6 @@
 function TermsText() {
+
+    // ===== RENDER =====
     return (
         <>
             <p className="terms-updated">Last updated: December 17, 2026</p>

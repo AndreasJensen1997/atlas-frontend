@@ -1,3 +1,5 @@
+/* ===== PAGE FADE ===== */
+
 .page-transition {
     width: 100%;
     min-height: 100%;
@@ -8,17 +10,18 @@
     from { opacity: 0; }
 }
 
-/* Delene på siden: børn af sidens yderste element, undtagen gridsene
-   (de animerer i stedet deres egne børn). */
-.page-transition:not(.page-transition--simple) > :first-child > :not(.bento):not(.overview-grid):not(.settings-page-grid),
 
-/* Kortene inde i gridsene. Tilføj dine egne grid-klasser her. */
+/* ===== PARTS RISING INTO PLACE ===== */
+
+/* The parts of the page, except the grids: they animate their own children instead.
+   Add new grid classes to both selectors. */
+.page-transition:not(.page-transition--simple) > :first-child > :not(.bento):not(.overview-grid):not(.settings-page-grid),
 .page-transition:not(.page-transition--simple) :is(.bento, .overview-grid, .settings-page-grid) > * {
     animation: page-rise 560ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: calc((var(--base, 0) + var(--i, 0)) * 55ms + 40ms);
 }
 
-/* Kort starter lidt efter header/toolbar over dem */
+/* Cards start a little after the header above them */
 .page-transition :is(.bento, .overview-grid, .settings-page-grid) > * {
     --base: 3;
 }
@@ -30,7 +33,9 @@
     }
 }
 
-/* Rækkefølgen: element nr. n venter n trin */
+
+/* ===== ORDER (element n waits n steps) ===== */
+
 .page-transition :nth-child(1)  { --i: 0; }
 .page-transition :nth-child(2)  { --i: 1; }
 .page-transition :nth-child(3)  { --i: 2; }
@@ -42,6 +47,9 @@
 .page-transition :nth-child(9)  { --i: 8; }
 .page-transition :nth-child(10) { --i: 9; }
 .page-transition :nth-child(n + 11) { --i: 10; }
+
+
+/* ===== MEDIA QUERIES ===== */
 
 @media (prefers-reduced-motion: reduce) {
     .page-transition,

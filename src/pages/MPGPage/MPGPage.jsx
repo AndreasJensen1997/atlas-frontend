@@ -1,60 +1,55 @@
-import "./MPGPage.css"
+// ===== IMPORTS =====
+import "./MPGPage.css";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import { PROMPT_TYPES, INSTRUCTIONS } from "../../utils/promptTypes.js";
 import { useState } from "react";
 import { create } from "../../api/resources.js";
 import { ApiError } from "../../api/Client.js";
 
+// TODO:
+// - errors: 502-504 means the AI service is down
+// - recent: the last few prompts (a list in state, or GET /gemini-prompts for the saved ones)
+// - "Save this prompt": save it (POST /gemini-prompts) and/or take it to the create page
+
+// ===== CONSTANTS =====
+
+// Static examples until the recent prompts come from the API
+const RECENT = [
+    "A smell that instantly takes you back",
+    "The first time you felt truly proud",
+    "An object you can't bring yourself to throw away",
+];
 
 function MPGPage() {
 
-    // ===== TODO (the part for you) =====
-    // - generate: POST /gemini-prompts/generate with INSTRUCTIONS[selected] (import it from utils/promptTypes.js). Show "Generating…" while waiting
-    // - errors: 429 means "too many requests" (10 per hour), 502-504 means the AI service is down
-    // - recent: the last few prompts (a list in state, or GET /gemini-prompts for the saved ones)
-    // - "Use this prompt": save it (POST /gemini-prompts) and/or take it to the create page
-    // Static example, so the page can be styled:
+    // ===== STATE =====
     const [selected, setSelected] = useState("all");
-    const prompt = {
-        kind: selected,
-    };
-
     const [promptText, setPromptText] = useState("Click new prompt to generate a sentence for the prompt type");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-
+    // ===== HANDLERS =====
     async function handleSubmit() {
-    setError("");
-    setLoading(true);
+        setError("");
+        setLoading(true);
 
-    try {
-        const result = await create("/gemini-prompts/generate", { prompt: INSTRUCTIONS[selected] });
-        setPromptText(result.promptText)
-    } catch (err) {
-        console.error(err);   // <-- den nye linje
-        if (err instanceof ApiError) {
-            setError(err.status === 429 ? "Too many requests" : err.message);
-        } else {
-            setError("Could not reach the server. Try again.");
+        try {
+            const result = await create("/gemini-prompts/generate", { prompt: INSTRUCTIONS[selected] });
+            setPromptText(result.promptText);
+        } catch (err) {
+            if (err instanceof ApiError) {
+                setError(err.status === 429 ? "Too many requests" : err.message);
+            } else {
+                setError("Could not reach the server. Try again.");
+            }
+        } finally {
+            setLoading(false);
         }
-    } finally {
-        setLoading(false);
     }
-}
 
-    const recent = [
-        "A smell that instantly takes you back",
-        "The first time you felt truly proud",
-        "An object you can't bring yourself to throw away",
-    ];
-
-
-
+    // ===== RENDER =====
     return (
-
         <PageTransition>
-
             <div className="mpg-page">
 
                 {/* ===== HEADER ===== */}
@@ -73,9 +68,7 @@ function MPGPage() {
                             <button
                                 key={type.key}
                                 type="button"
-                                onClick={() => {
-                                    setSelected(type.key)
-                                }}
+                                onClick={() => setSelected(type.key)}
                                 className={`mpg-chip ${type.key === selected ? "mpg-chip--active" : ""}`}
                                 aria-pressed={type.key === selected}
                             >
@@ -87,9 +80,8 @@ function MPGPage() {
 
                 {/* ===== THE PROMPT ===== */}
                 <section className="mpg-card" aria-live="polite">
-
                     <div className="mpg-card-top">
-                        <span className="mpg-badge">{prompt.kind}</span>
+                        <span className="mpg-badge">{selected}</span>
                         <span className="mpg-meta">Generated just now</span>
                     </div>
 
@@ -113,15 +105,14 @@ function MPGPage() {
                             Save this prompt →
                         </button>
                     </div>
-
                 </section>
 
                 {/* ===== RECENT ===== */}
-                {recent.length > 0 && (
+                {RECENT.length > 0 && (
                     <div className="mpg-recent">
                         <p className="mpg-recent-label">Recently generated:</p>
                         <div className="mpg-recent-list">
-                            {recent.map((text) => (
+                            {RECENT.map((text) => (
                                 <span key={text} className="mpg-recent-chip">{text}</span>
                             ))}
                         </div>
@@ -130,7 +121,7 @@ function MPGPage() {
 
             </div>
         </PageTransition>
-    )
+    );
 }
 
-export default MPGPage
+export default MPGPage;

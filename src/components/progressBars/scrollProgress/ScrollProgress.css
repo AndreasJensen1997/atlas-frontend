@@ -1,11 +1,12 @@
+/* ===== CIRCLE ===== */
+
 .scroll-progress {
     position: fixed;
-    bottom: 15px;
     right: 15px;
-
+    bottom: 15px;
+    z-index: 100;
     width: 40px;
     height: 40px;
-    z-index: 100;
 }
 
 .scroll-progress svg {
@@ -20,6 +21,10 @@
     stroke-width: 10;
 }
 
+
+/* ===== PROGRESS ===== */
+
+/* Follows how far the page is scrolled */
 .scroll-progress__circle {
     fill: none;
     stroke: var(--button-primary);
@@ -29,17 +34,9 @@
     stroke-linecap: round;
     animation: progress linear;
     animation-timeline: scroll(root);
-
 }
 
 @keyframes progress {
-    from {
-        stroke-dashoffset: 283;
-    }
-
-    to {
-        stroke-dashoffset: 0;
-    }
+    from { stroke-dashoffset: 283; }
+    to   { stroke-dashoffset: 0; }
 }
-
-

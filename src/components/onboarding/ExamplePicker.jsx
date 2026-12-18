@@ -1,15 +1,22 @@
-import {useState} from "react";
+// ===== IMPORTS =====
+import { useState } from "react";
 
-// Three example cards. Tap one and a preview shows how it could look in Atlas.
-// Tapping the same card again closes the preview.
-function ExamplePicker({examples, kind}) {
+// Three example cards. Tap one to see a preview, tap it again to close the preview.
+function ExamplePicker({ examples, kind }) {
+
+    // ===== STATE =====
     const [selectedId, setSelectedId] = useState(null);
+
+    // ===== DERIVED VALUES =====
     const selected = examples.find((example) => example.id === selectedId);
 
+    // ===== RENDER =====
     return (
         <div className="ob-examples">
+
+            {/* ===== EXAMPLES ===== */}
             <ul className="ob-examples__grid">
-                {examples.map(({id, label, Icon}) => (
+                {examples.map(({ id, label, Icon }) => (
                     <li key={id}>
                         <button
                             type="button"
@@ -18,7 +25,7 @@ function ExamplePicker({examples, kind}) {
                             onClick={() => setSelectedId(id === selectedId ? null : id)}
                         >
                             <span className="ob-example__box">
-                                <Icon className="ob-icon"/>
+                                <Icon className="ob-icon" />
                             </span>
                             <span className="ob-example__label">{label}</span>
                         </button>
@@ -26,12 +33,13 @@ function ExamplePicker({examples, kind}) {
                 ))}
             </ul>
 
-            {/* aria-live: a screen reader reads out the preview when it changes */}
+            {/* ===== PREVIEW ===== */}
+            {/* aria-live: a screen reader reads the preview out when it changes */}
             <div className="ob-preview-slot" aria-live="polite">
                 {selected ? (
                     <article key={selected.id} className="ob-preview">
-                        <div className="ob-preview__thumb" style={{backgroundColor: selected.color}} aria-hidden="true">
-                            <selected.Icon className="ob-icon"/>
+                        <div className="ob-preview__thumb" style={{ backgroundColor: selected.color }} aria-hidden="true">
+                            <selected.Icon className="ob-icon" />
                         </div>
                         <div className="ob-preview__body">
                             <p className="ob-preview__kind">{kind}</p>

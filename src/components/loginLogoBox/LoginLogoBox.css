@@ -1,72 +1,73 @@
+/* ===== BOX ===== */
 
 .login-text-box {
-    text-align: left;
-    padding: 50px 50px 0px;
     height: auto;
     margin-top: 50px;
+    padding: 50px 50px 0px;
+    text-align: left;
 }
 
-.title-logo-box {
+
+/* ===== CIRCLES ===== */
+
+.login-logo-box-big-circle {
+    margin-bottom: 10px;
+    margin-left: 20px;
+}
+
+
+/* ===== LOGO AND TEXT ===== */
+
+.login-logo-box-title-row {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-
-.login-text-box h1 {
-    color: var(--heading-reverse);
-}
-
 .login-box-title {
-    text-align: left;
-    font-family: Lora;
+    color: var(--heading-reverse);
+    font-family: "Lora", serif;
     font-size: 1.875rem;
-    font-style: normal;
     font-weight: 700;
     line-height: normal;
+    text-align: left;
 }
 
-.subtitle {
-    color: #ECE2D3;
-    font-family: Lora;
-    font-size: 1.875rem;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
+.login-logo-box-subtitle {
     margin-top: 0;
+    color: #ECE2D3;
+    font-family: "Lora", serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: normal;
     text-align: left;
 }
 
-.paragraph {
+.login-logo-box-paragraph {
     color: #AA9A87;
-    font-family: Inter;
+    font-family: "Inter", sans-serif;
     font-size: 0.875rem;
-    font-style: normal;
     font-weight: 400;
     line-height: normal;
 }
 
-.big-circle {
-    margin-bottom: 10px;
-    margin-left: 20px;
-}
+
+/* ===== THEME AND SOUND ===== */
 
 .login-box-theme-box {
-    width: 50%;
-    text-align: left;
     display: flex;
     flex-direction: row;
     gap: 20px;
+    width: 50%;
+    text-align: left;
 }
 
 
-@media screen and (min-width: 1600px) {
+/* ===== MEDIA QUERIES ===== */
 
+@media screen and (min-width: 1600px) {
     .login-text-box {
         margin-top: 100px;
         padding: 100px;
     }
-
 }
-
-

@@ -1,6 +1,9 @@
+// ===== IMPORTS =====
 import styles from "./SearchInput.module.css";
 
 function SearchInput({ value, onChange, placeholder = "Search...", ...rest }) {
+
+    // ===== RENDER =====
     return (
         <label className={styles.root}>
             <svg className={styles.icon} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
