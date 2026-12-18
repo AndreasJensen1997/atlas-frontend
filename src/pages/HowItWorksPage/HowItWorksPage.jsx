@@ -2,7 +2,7 @@ import "./HowItWorksPage.css";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import ReturnButton from "../../components/returnButton/ReturnButton.jsx";
 
-function HowItWorksPage(props) {
+function HowItWorksPage() {
     const layers = [
         {
             number: "01",
@@ -89,7 +89,7 @@ function HowItWorksPage(props) {
         <main className="how-it-works">
             <div className="how-it-works-return-button">
             <ReturnButton
-                setActivePage={props.setActivePage}/>
+            />
             </div>
 
             {/* =========================================

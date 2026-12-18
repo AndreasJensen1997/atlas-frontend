@@ -1,35 +1,31 @@
-import "./SettingsBox.css"
+// ===== IMPORTS =====
+import "./SettingsBox.css";
 
+function SettingsBox({ title, description, icon, toggler, children }) {
 
-function SettingsBox({title, description, icon,toggler,children}) {
-
+    // ===== RENDER =====
     return (
-
         <div className="settings-box-container">
 
-            <div className="settings-header-container">
-            <div className="settings-box-header">
-                <div className="settings-svg">{icon}</div>
-                <h1 className="settings-box-title">{title}</h1>
-            </div>
+            {/* ===== HEADER ===== */}
+            <div className="settings-box-top">
+                <div className="settings-box-header">
+                    <div className="settings-box-icon">{icon}</div>
+                    <h1 className="settings-box-title">{title}</h1>
+                </div>
                 <div className="settings-box-buttons">
                     {toggler}
                 </div>
             </div>
-
-
             <p className="settings-box-description">{description}</p>
 
-            <div className="settings-divider">
-                <span className="settings-divider-line"/>
-            </div>
+            <hr className="settings-box-divider" />
 
+            {/* ===== CONTENT ===== */}
             {children}
 
-
-
         </div>
-    )
+    );
 }
 
-export default SettingsBox
+export default SettingsBox;

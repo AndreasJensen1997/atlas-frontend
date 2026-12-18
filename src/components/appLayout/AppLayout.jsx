@@ -15,7 +15,7 @@ function AppLayout({ soundOn, setSoundOn, currentTheme, setTheme, soundLevel, se
         }
     });
 
-    /* ===== DERIVED VALUES =====*/
+    // ===== DERIVED VALUES =====
     const isCompact = navbarMode === "compact";
 
     // ===== EFFECTS =====
@@ -23,33 +23,35 @@ function AppLayout({ soundOn, setSoundOn, currentTheme, setTheme, soundLevel, se
         try {
             localStorage.setItem("navbarMode", navbarMode);
         } catch {
-            // ingen storage: valget glemmes bare
+            // No storage available: the choice is simply not remembered
         }
     }, [navbarMode]);
 
-
+    // ===== HANDLERS =====
+    function handleToggleCompact() {
+        setNavbarMode(isCompact ? "full" : "compact");
+    }
 
     // ===== RENDER =====
     return (
-        <>
-            <div className={`app-layout ${isCompact ? "app-layout--compact" : ""}`}>
+        <div className={`app-layout ${isCompact ? "app-layout--compact" : ""}`}>
 
-                {/* ===== NAVBAR =====*/}
-                <div className="navbar-grid">
-                    <Navbar
-                        compact={isCompact}
-                        onToggleCompact={() => setNavbarMode(isCompact ? "full" : "compact")}
-                        currentTheme={currentTheme}
-                        setTheme={setTheme} />
-                </div>
-
-                {/* ===== PAGE CONTENT =====*/}
-                <main className="app-content">
-                    <Outlet context={{ navbarMode, setNavbarMode, soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel, language, setLanguage, themeFamily, setThemeFamily }} />
-                </main>
+            {/* ===== NAVBAR ===== */}
+            <div className="navbar-grid">
+                <Navbar
+                    compact={isCompact}
+                    onToggleCompact={handleToggleCompact}
+                    currentTheme={currentTheme}
+                    setTheme={setTheme}
+                />
             </div>
 
-        </>
+            {/* ===== PAGE CONTENT ===== */}
+            <main className="app-content">
+                <Outlet context={{ navbarMode, setNavbarMode, soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel, language, setLanguage, themeFamily, setThemeFamily }} />
+            </main>
+
+        </div>
     );
 }
 

@@ -1,4 +1,4 @@
-/* ===== NAVBAR: TRE SVÆVENDE KORT (HEADER / MENU / DIG + GENVEJE) ===== */
+/* ===== NAVBAR: THREE FLOATING CARDS ===== */
 
 .navbar {
     display: flex;
@@ -11,17 +11,18 @@
 .navbar-header-container,
 .navbar-scroll,
 .navbar-footer {
-    background: var(--navbar-background-color);
-    border: 1px solid rgba(236, 226, 211, 0.07);
-    border-radius: 18px; /* samme hjørner som boksene på dashboardet */
     box-sizing: border-box;
+    border: 1px solid rgba(236, 226, 211, 0.07);
+    border-radius: 18px;
+    background: var(--navbar-background-color);
 }
 
-/* ===== KORT 1: HEADER ===== */
+
+/* ===== HEADER ===== */
 
 .navbar-header-container {
-    flex-shrink: 0;
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
     padding: 14px 14px 14px 20px;
@@ -31,8 +32,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    text-decoration: none;
     min-width: 0;
+    text-decoration: none;
 }
 
 .navbar-circle-icon {
@@ -41,13 +42,12 @@
 }
 
 .navbar-title {
+    margin: 0;
     color: var(--heading-reverse);
     font-family: "Lora", serif;
     font-size: 1.7rem;
-    font-style: normal;
     font-weight: 700;
     line-height: normal;
-    margin: 0;
     transition: color 0.15s ease;
 }
 
@@ -56,8 +56,8 @@
 }
 
 .navbar-toggle {
-    flex-shrink: 0;
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: 36px;
@@ -80,14 +80,15 @@
     transition: transform 0.25s ease;
 }
 
-/* ===== KORT 2: MENU ===== */
+
+/* ===== LINKS ===== */
 
 .navbar-scroll {
     flex: 1;
     min-height: 0;
+    padding: 10px 0 12px;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 10px 0 12px;
     scrollbar-width: none;
 }
 
@@ -95,15 +96,15 @@
     display: none;
 }
 
-/* Global p-regel fra før (lækker til hele appen, derfor uændret) */
+/* Global rule: reaches every <p> in the app, so it is left as it is */
 p {
+    margin-right: auto;
     color: var(--navbar-section-title);
     font-family: "Inter", sans-serif;
     font-size: 1rem;
     font-style: normal;
     font-weight: 400;
     line-height: normal;
-    margin-right: auto;
     text-align: left;
 }
 
@@ -112,8 +113,8 @@ p {
 }
 
 .navbar-collapsible-inner {
-    animation: expandMenu 0.25s ease forwards;
     overflow: hidden;
+    animation: expandMenu 0.25s ease forwards;
 }
 
 @keyframes expandMenu {
@@ -129,7 +130,8 @@ p {
     }
 }
 
-/* ===== GRUPPEOVERSKRIFT (NAVIGATION / SOCIALS / TOOLS) ===== */
+
+/* ===== GROUP HEADINGS ===== */
 
 .navbar-group {
     display: flex;
@@ -137,9 +139,9 @@ p {
     gap: 10px;
     width: 100%;
     padding: 16px 22px 6px 22px;
+    box-sizing: border-box;
     border: none;
     background: none;
-    box-sizing: border-box;
     color: var(--navbar-section-title);
     font-family: "Inter", sans-serif;
     cursor: pointer;
@@ -152,7 +154,6 @@ p {
     transition: color 0.15s ease;
 }
 
-/* Tæller hvor mange links der er gemt væk, når gruppen er lukket */
 .navbar-group-count {
     min-width: 18px;
     padding: 1px 7px;
@@ -164,7 +165,7 @@ p {
     text-align: center;
 }
 
-/* Stregen fylder resten. Åben = fuld streg, lukket = stiplet */
+/* Open group: a solid line. Closed group: a dashed line. */
 .navbar-group-line {
     flex: 1;
     height: 1px;
@@ -198,21 +199,22 @@ p {
 }
 
 .navbar-group:focus-visible {
+    border-radius: 10px;
     outline: 2px solid var(--button-primary);
     outline-offset: -2px;
-    border-radius: 10px;
 }
 
-/* ===== MENURÆKKE ===== */
+
+/* ===== MENU ITEM ===== */
 
 .navbar-section {
     position: relative;
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: 12px;
     margin: 2px 10px;
     padding: 10px 14px;
-    gap: 12px;
     border-radius: 12px;
     text-decoration: none;
     transition: background-color 0.15s ease;
@@ -227,12 +229,17 @@ p {
     margin-bottom: 0;
 }
 
-/* Indikator: en lille streg ved kortets kant, der vokser frem ved hover */
+.navbar-section svg,
+.navbar-section p {
+    transition: transform 0.18s ease;
+}
+
+/* A small line at the edge of the card that grows in on hover */
 .navbar-section::before {
     content: "";
     position: absolute;
-    left: -10px;
     top: 50%;
+    left: -10px;
     width: 4px;
     height: 60%;
     border-radius: 0 4px 4px 0;
@@ -242,24 +249,17 @@ p {
 }
 
 .navbar-section:hover::before,
-.navbar-section.active::before {
+.navbar-section--active::before {
     transform: translateY(-50%) scaleY(1);
 }
 
-/* Ikon og tekst rykker en anelse mod højre */
-.navbar-section svg,
-.navbar-section p {
-    transition: transform 0.18s ease;
+.navbar-section:hover {
+    background: rgba(177, 123, 83, 0.10);
 }
 
 .navbar-section:hover svg,
 .navbar-section:hover p {
     transform: translateX(3px);
-}
-
-.navbar-section:hover {
-    background: rgba(177, 123, 83, 0.10);
-    cursor: pointer;
 }
 
 .navbar-section:hover p {
@@ -274,26 +274,21 @@ p {
     stroke: #ECE2D3;
 }
 
-.active {
+.navbar-section--active,
+.navbar-section--active:hover {
     background: #B17B53;
-    border-radius: 12px;
 }
 
-.navbar-section.active:hover {
-    background: #B17B53;
-    box-shadow: none;
-}
-
-.active p {
+.navbar-section--active p {
     color: #ECE2D3;
 }
 
-.active .navbar-icons {
+.navbar-section--active .navbar-icons {
     fill: #ECE2D3;
     animation: home-lift 0.3s ease-out;
 }
 
-.active .navbar-filter-icon {
+.navbar-section--active .navbar-filter-icon {
     stroke: #ECE2D3;
     animation: home-lift 0.3s ease-out;
 }
@@ -304,11 +299,12 @@ p {
     100% { transform: translateY(0); }
 }
 
-/* ===== KORT 3: PROFIL + GENVEJE ===== */
+
+/* ===== FOOTER: PROFILE AND QUICK ACTIONS ===== */
 
 .navbar-footer {
-    flex-shrink: 0;
     display: flex;
+    flex-shrink: 0;
     flex-direction: column;
     gap: 10px;
     padding: 10px;
@@ -336,15 +332,15 @@ p {
 }
 
 .navbar-avatar {
+    display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     width: 38px;
     height: 38px;
     border-radius: 50%;
     background: #B17B53;
     color: #ECE2D3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-family: "Inter", sans-serif;
     font-size: 1rem;
     font-weight: 600;
@@ -366,14 +362,13 @@ p {
 .navbar-profile-name,
 .navbar-profile-button {
     display: block;
+    max-width: 100%;
     margin: 0;
     overflow: hidden;
+    font-family: "Inter", sans-serif;
+    line-height: normal;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 100%;
-    font-family: "Inter", sans-serif;
-    font-style: normal;
-    line-height: normal;
 }
 
 .navbar-profile-name {
@@ -422,7 +417,35 @@ p {
     color: #ECE2D3;
 }
 
-/* ===== KOMPAKT TILSTAND: KUN IKONER, NAVNET VISES VED HOVER ===== */
+
+/* ===== TOOLTIP ===== */
+
+/* Fixed, so it is not cut off by the scrolling menu */
+.navbar-tooltip {
+    position: fixed;
+    z-index: 100;
+    padding: 7px 12px;
+    border: 1px solid rgba(236, 226, 211, 0.12);
+    border-radius: 9px;
+    background: var(--navbar-background-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    color: #ECE2D3;
+    font-family: "Inter", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateY(-50%);
+    animation: tooltipIn 0.12s ease-out;
+}
+
+@keyframes tooltipIn {
+    from { opacity: 0; transform: translateY(-50%) translateX(-4px); }
+    to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+
+/* ===== COMPACT MODE: ONLY ICONS ===== */
 
 .navbar--compact .navbar-header-container {
     flex-direction: column;
@@ -442,7 +465,7 @@ p {
     transform: scaleX(-1);
 }
 
-/* Gruppeoverskrifterne bliver til tynde streger mellem grupperne */
+/* The group headings become thin lines between the groups */
 .navbar--compact .navbar-group {
     padding: 10px 18px;
     pointer-events: none;
@@ -458,14 +481,13 @@ p {
     display: none;
 }
 
-.navbar--compact .navbar-section:hover svg {
-    transform: none;
-}
-
 .navbar--compact .navbar-section {
     justify-content: center;
-    margin: 2px 10px;
     padding: 11px 0;
+}
+
+.navbar--compact .navbar-section:hover svg {
+    transform: none;
 }
 
 .navbar--compact .navbar-footer {
@@ -483,28 +505,4 @@ p {
 
 .navbar--compact .navbar-action {
     padding: 10px 0;
-}
-
-/* Boblen: position fixed, så den ikke klippes af menuens scroll */
-.navbar-tooltip {
-    position: fixed;
-    z-index: 100;
-    transform: translateY(-50%);
-    padding: 7px 12px;
-    border-radius: 9px;
-    background: var(--navbar-background-color);
-    border: 1px solid rgba(236, 226, 211, 0.12);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    color: #ECE2D3;
-    font-family: "Inter", sans-serif;
-    font-size: 0.85rem;
-    font-weight: 500;
-    white-space: nowrap;
-    pointer-events: none;
-    animation: tooltipIn 0.12s ease-out;
-}
-
-@keyframes tooltipIn {
-    from { opacity: 0; transform: translateY(-50%) translateX(-4px); }
-    to   { opacity: 1; transform: translateY(-50%) translateX(0); }
 }

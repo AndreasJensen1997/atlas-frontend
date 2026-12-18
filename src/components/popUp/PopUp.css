@@ -47,7 +47,6 @@
   font-weight: 700;
   line-height: 1.2;
   font-family: "Inter", sans-serif;
-  font-style: normal;
 }
 
 .pop-up-subtitle {
@@ -73,9 +72,11 @@
   padding-top: 13px;
   padding-bottom: 13px;
   border-radius: 10px;
+  border: 1px solid transparent;
   font-family: "Inter", sans-serif;
   font-size: 15px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -92,10 +93,7 @@
   transform: translateY(0);
 }
 
-/* Secondary */
-
 .pop-up-button-cancel {
-  border-radius: 0.625rem;
   background: #e7ddc9;
   color: var(--button-secondary-text);
 }
@@ -103,8 +101,6 @@
 .pop-up-button-cancel:hover {
   background: var(--heading);
 }
-
-/* Primary */
 
 .pop-up-button-confirm {
   background: var(--button-primary);
@@ -123,7 +119,7 @@
   backdrop-filter: blur(3px);
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== MEDIA QUERIES ===== */
 
 @media screen and (max-width: 500px) {
   .pop-up {
