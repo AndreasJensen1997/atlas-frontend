@@ -6,7 +6,7 @@ function TermsText() {
             <p className="terms-updated">Last updated: December 17, 2026</p>
 
             <p>
-                Welcome to <strong>Atlas. Inc</strong> ("Company", "we", "our", "us"). These Terms and Conditions govern your access to and use of our website and services (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms. If you do not agree, please do not use our Services.
+                Welcome to <strong>Atlas. Inc</strong>. These Terms and Conditions govern your access to and use of our website and services (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms. If you do not agree, please do not use our Services.
             </p>
 
             <h2>1. Use of the Services</h2>
@@ -62,15 +62,15 @@ function TermsText() {
 
             <h2>10. Governing Law</h2>
             <p>
-                These Terms shall be governed by and construed in accordance with the laws of [Insert Country / Jurisdiction, e.g., Denmark], without regard to its conflict of law principles.
+                These Terms shall be governed by and construed in accordance with the laws of Denmark, without regard to its conflict of law principles.
             </p>
 
             <h2>11. Contact Us</h2>
             <p>If you have any questions about these Terms and Conditions, please contact us at:</p>
             <ul>
                 <li><strong>Company:</strong> Atlas. Inc</li>
-                <li><strong>Email:</strong> [Insert contact email, e.g., legal@atlasinc.com]</li>
-                <li><strong>Address:</strong> [Insert business address]</li>
+                <li><strong>Email:</strong> legal@atlasinc.com</li>
+                <li><strong>Address:</strong> Tårnvej 151, A.2, Rødovre</li>
             </ul>
         </>
     );
