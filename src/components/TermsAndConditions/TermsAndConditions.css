@@ -59,7 +59,7 @@
   min-height: 0;
 }
 
-/* ----- title ----- */
+/* ===== TITLE ===== */
 
 .terms-title {
   margin: 0;
@@ -71,7 +71,7 @@
   font-weight: 700;
 }
 
-/* ----- the scrolling text ----- */
+/* ===== THE SCROLLING TEXT ===== */
 
 .terms-scroll {
   flex: 1;
@@ -121,7 +121,7 @@
   font-size: 0.8125rem;
 }
 
-/* ----- footer ----- */
+/* ===== FOOTER ===== */
 
 .terms-footer {
   display: flex;
@@ -146,7 +146,7 @@
   filter: brightness(1.08);
 }
 
-/* ----- small screens ----- */
+/* ===== SMALL SCREENS ===== */
 
 @media (max-width: 480px) {
   .terms-title,

@@ -59,7 +59,7 @@
   line-height: normal;
 }
 
-/* ===== DEL: kort-udseende ===== */
+/* ===== DEL: KORT-UDSEENDE ===== */
 
 .zengarden-card,
 .zengarden-mini {
@@ -276,7 +276,7 @@
   transform: translate(-50%, 0);
 }
 
-/* ===== TEGNINGERNES FARVER (SVG-klasser) ===== */
+/* ===== TEGNINGERNES FARVER (SVG-KLASSER) ===== */
 
 .zg-stone-body  { fill: var(--stone); }
 .zg-stone-light { fill: var(--stone-light); }

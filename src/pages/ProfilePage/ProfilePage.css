@@ -44,7 +44,7 @@
   margin-bottom: 20px;
 }
 
-/* ----- IDENTITY (hero) ------ */
+/* ===== IDENTITY (HERO) ===== */
 
 .profile-identity {
   display: flex;
@@ -112,7 +112,7 @@
   letter-spacing: 0.04em;
 }
 
-/* ----- FORMS ------ */
+/* ===== FORMS ===== */
 
 .profile-form {
   display: flex;
@@ -162,7 +162,7 @@
   cursor: not-allowed;
 }
 
-/* ----- BUTTONS ------ */
+/* ===== BUTTONS ===== */
 
 .profile-actions {
   display: flex;

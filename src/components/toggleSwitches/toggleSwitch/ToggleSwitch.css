@@ -1,6 +1,4 @@
-/* =========================================
-   THEME TOGGLE
-   ========================================= */
+/* ===== THEME TOGGLE ===== */
 
 .theme-toggle {
     display: flex;
@@ -9,9 +7,7 @@
 }
 
 
-/* =========================================
-   TRACK
-   ========================================= */
+/* ===== TRACK ===== */
 
 .theme-toggle__track {
     position: relative;
@@ -44,9 +40,7 @@
 }
 
 
-/* =========================================
-   MOVING INDICATOR
-   ========================================= */
+/* ===== MOVING INDICATOR ===== */
 
 .theme-toggle__indicator {
     position: absolute;
@@ -84,9 +78,7 @@
 }
 
 
-/* =========================================
-   SUN / MOON BUTTONS
-   ========================================= */
+/* ===== SUN / MOON BUTTONS ===== */
 
 .theme-toggle__option {
     position: relative;
@@ -114,9 +106,7 @@
 }
 
 
-/* =========================================
-   ICONS
-   ========================================= */
+/* ===== ICONS ===== */
 
 .theme-toggle__icon {
     display: block;
@@ -147,9 +137,7 @@
 }
 
 
-/* =========================================
-   DARK MODE ICON HOVER
-   ========================================= */
+/* ===== DARK MODE ICON HOVER ===== */
 
 /*
    When the track is dark, use a lighter
@@ -165,16 +153,13 @@
 }
 
 
-/* =========================================
-   ACCESSIBILITY
-   ========================================= */
+/* ===== ACCESSIBILITY ===== */
 
 .theme-toggle__option:focus-visible,
 .theme-toggle__indicator:focus-visible {
     outline: 2px solid #B17B53;
     outline-offset: 2px;
 }
-
 
 
 .toast-center {

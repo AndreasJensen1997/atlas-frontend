@@ -40,7 +40,7 @@
 }
     */
 
-/* ----- the badge ----- */
+/* ===== THE BADGE ===== */
 
 .action-complete-badge {
   position: relative;
@@ -85,7 +85,7 @@
   animation: ac-draw 0.5s ease-out 0.4s forwards;
 }
 
-/* ----- text ----- */
+/* ===== TEXT ===== */
 
 .action-complete-title {
   margin-top: 25px;
@@ -134,7 +134,7 @@
   outline-offset: 2px;
 }
 
-/* ----- animations ----- */
+/* ===== ANIMATIONS ===== */
 
 @keyframes ac-pop {
   from {

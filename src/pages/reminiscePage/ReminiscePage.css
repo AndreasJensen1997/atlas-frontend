@@ -17,7 +17,7 @@
   box-sizing: border-box;
 }
 
-/* ===== HEADER (din egen) ===== */
+/* ===== HEADER (DIN EGEN) ===== */
 
 .reminisce-header {
   display: flex;
@@ -47,7 +47,7 @@
   margin-bottom: 20px;
 }
 
-/* ===== DEL: kort-udseende (bruges af flere bokse) ===== */
+/* ===== DEL: KORT-UDSEENDE (BRUGES AF FLERE BOKSE) ===== */
 
 .reminisce-stage,
 .reminisce-card,

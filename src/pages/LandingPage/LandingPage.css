@@ -26,7 +26,7 @@
     text-align: center;
 }
 
-/* ----- TYPE ------ */
+/* ===== TYPE ===== */
 
 .landing-eyebrow {
     margin: 0 0 0.75rem 0;
@@ -86,7 +86,7 @@
     text-align: left;
 }
 
-/* ----- BUTTONS ------ */
+/* ===== BUTTONS ===== */
 
 .landing-button {
     display: inline-flex;
@@ -163,7 +163,7 @@
     outline-offset: 3px;
 }
 
-/* ----- TOP BAR: a floating pill ------ */
+/* ===== TOP BAR: A FLOATING PILL ===== */
 
 .landing-header {
     position: sticky;
@@ -237,7 +237,7 @@
     margin-right: 0.4rem;
 }
 
-/* ----- HERO ------ */
+/* ===== HERO ===== */
 
 .landing-hero {
     position: relative;
@@ -354,7 +354,7 @@
     text-align: center;
 }
 
-/* ----- THE PICTURE OF THE APP ------ */
+/* ===== THE PICTURE OF THE APP ===== */
 
 .landing-preview {
     position: relative;
@@ -595,7 +595,7 @@
     50%      { transform: translateY(-10px); }
 }
 
-/* ----- THE KINDS OF PAGES (slowly moving line) ------ */
+/* ===== THE KINDS OF PAGES (SLOWLY MOVING LINE) ===== */
 
 .landing-marquee {
     overflow: hidden;
@@ -642,7 +642,7 @@
     to   { transform: translateX(calc(-50% - 1.5rem)); }
 }
 
-/* ----- SCROLL REVEAL ------ */
+/* ===== SCROLL REVEAL ===== */
 
 .reveal {
     opacity: 0;
@@ -657,7 +657,7 @@
     transform: translateY(0);
 }
 
-/* ----- HOW IT WORKS ------ */
+/* ===== HOW IT WORKS ===== */
 
 .landing-how {
     display: grid;
@@ -732,7 +732,7 @@
     text-align: left;
 }
 
-/* ----- THE DEMO (a linked page and its backlinks) ------ */
+/* ===== THE DEMO (A LINKED PAGE AND ITS BACKLINKS) ===== */
 
 .landing-demo {
     position: relative;
@@ -893,7 +893,7 @@
     font-size: 0.75rem;
 }
 
-/* ----- FEATURES: a bento grid, 6 columns ------ */
+/* ===== FEATURES: A BENTO GRID, 6 COLUMNS ===== */
 
 .landing-features {
     display: grid;
@@ -1010,7 +1010,7 @@
     margin-bottom: 0;
 }
 
-/* ----- CALL TO ACTION ------ */
+/* ===== CALL TO ACTION ===== */
 
 .landing-cta {
     position: relative;
@@ -1081,7 +1081,7 @@
     box-shadow: none;
 }
 
-/* ----- SMALLER SCREENS ------ */
+/* ===== SMALLER SCREENS ===== */
 
 @media (max-width: 1000px) {
     .landing-feature-slot--3,

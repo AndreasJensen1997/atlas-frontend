@@ -1,4 +1,4 @@
-/* ----- PAGE GRID ------ */
+/* ===== PAGE GRID ===== */
 
 .detail-grid {
   display: grid;
@@ -29,7 +29,7 @@
   min-width: 0;
 }
 
-/* ----- HEADER ------ */
+/* ===== HEADER ===== */
 
 .detail-title-row {
   display: flex;
@@ -84,7 +84,7 @@
   cursor: pointer;
 }
 
-/* ----- DIVIDER ------ */
+/* ===== DIVIDER ===== */
 
 .detail-divider {
   display: flex;
@@ -101,7 +101,7 @@
   background: var(--divider);
 }
 
-/* ----- CONTENT (the text and sections) ------ */
+/* ===== CONTENT (THE TEXT AND SECTIONS) ===== */
 
 .detail-content {
   text-align: left;
@@ -134,7 +134,7 @@
   white-space: pre-line;
 }
 
-/* ----- SMALL SCREENS: stack the box under the text ------ */
+/* ===== SMALL SCREENS: STACK THE BOX UNDER THE TEXT ===== */
 
 @media (max-width: 900px) {
   .detail-main {

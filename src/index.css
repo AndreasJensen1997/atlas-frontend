@@ -156,7 +156,7 @@ html::-webkit-scrollbar {
   /* LINK TEXT*/
   --link-text: #8c5c38;
 
-  
+
   /*DASHBOARD INFO BOXES*/
     --dashboard-info-box-background: rgba(177, 123, 83, 0.1);
   --long-dashboard-info-box-background: #b17b53;
@@ -189,7 +189,7 @@ html::-webkit-scrollbar {
     0 2px 6px rgba(0, 0, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- MODERN, LIGHT ---------- */
+/* ===== MODERN, LIGHT ===== */
 [data-theme="modern"][data-mode="light"] {
   /* glas-opskrift */
   --glass-blur: 22px;
@@ -283,7 +283,7 @@ html::-webkit-scrollbar {
     0 2px 4px rgba(0, 0, 0, 0.04), 0 14px 40px rgba(31, 38, 135, 0.14);
 }
 
-/* ---------- MODERN, DARK ---------- */
+/* ===== MODERN, DARK ===== */
 [data-theme="modern"][data-mode="dark"] {
   --glass-blur: 24px;
   --glass-saturate: 160%;
@@ -367,7 +367,7 @@ html::-webkit-scrollbar {
     0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 44px rgba(0, 0, 0, 0.5);
 }
 
-/* ---------- GLASS: kun for modern ---------- */
+/* ===== GLASS: KUN FOR MODERN ===== */
 
 /* gløden bag glasset */
 [data-theme="modern"] body {

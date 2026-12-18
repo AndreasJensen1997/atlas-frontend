@@ -44,7 +44,7 @@
   line-height: normal;
 }
 
-/* ===== TONER: én farve pr. type ===== */
+/* ===== TONER: ÉN FARVE PR. TYPE ===== */
 
 .fragments-type--thought, .fragments-timeline-item--thought, .fragments-note--thought { --tone: #6f8fd6; }
 .fragments-type--idea,    .fragments-timeline-item--idea,    .fragments-note--idea    { --tone: #d9a441; }
@@ -52,7 +52,7 @@
 .fragments-type--todo,    .fragments-timeline-item--todo,    .fragments-note--todo    { --tone: #5fa588; }
 .fragments-type--dream,   .fragments-timeline-item--dream,   .fragments-note--dream   { --tone: #8a78c9; }
 
-/* ===== DEL: kort-udseende ===== */
+/* ===== DEL: KORT-UDSEENDE ===== */
 
 .fragments-composer,
 .fragments-recents,
@@ -221,7 +221,7 @@
   color: var(--button-secondary-text);
 }
 
-/* ===== RECENTS: tidslinje ===== */
+/* ===== RECENTS: TIDSLINJE ===== */
 
 .fragments-recents {
   grid-column: span 5;

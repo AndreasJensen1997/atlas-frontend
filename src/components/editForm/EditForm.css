@@ -56,7 +56,7 @@
   color: var(--edit-danger-text);
 }
 
-/* ===== LINK BAR: the fixed box under the text ===== */
+/* ===== LINK BAR: THE FIXED BOX UNDER THE TEXT ===== */
 
 .mention-bar {
   display: flex;

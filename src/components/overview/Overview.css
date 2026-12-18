@@ -69,7 +69,7 @@
   filter: brightness(1.08);
 }
 
-/* ----- NUMBER OF RESULTS  ------ */
+/* ===== NUMBER OF RESULTS ===== */
 .results {
   margin: 0;
   color: var(--subtitle);
@@ -82,7 +82,7 @@
   margin-top: 5px;
 }
 
-/* ----- SEARCH + FILTERS ------ */
+/* ===== SEARCH + FILTERS ===== */
 
 .overview-toolbar {
   display: flex;
@@ -123,7 +123,7 @@
   color: #fbf8f3;
 }
 
-/* ----- GRID + CARDS ------ */
+/* ===== GRID + CARDS ===== */
 
 /* ===== GRID ===== */
 .overview-grid {
@@ -205,7 +205,7 @@
   white-space: nowrap;
 }
 
-/* ===== HOVER  ===== */
+/* ===== HOVER ===== */
 @media (hover: hover) {
   .overview-card:hover {
     transform: translateY(-2px);
@@ -225,7 +225,7 @@
   color: var(--subtitle);
 }
 
-/* ===== MEDIA-WRAPPER (anker til knappen) ===== */
+/* ===== MEDIA-WRAPPER (ANKER TIL KNAPPEN) ===== */
 .overview-card-media {
   position: relative;
 }

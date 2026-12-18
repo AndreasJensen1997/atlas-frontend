@@ -4,7 +4,7 @@
   width: 100%;
 }
 
-/* ----- The popup: same look as the bento boxes ----- */
+/* ===== THE POPUP: SAME LOOK AS THE BENTO BOXES ===== */
 .popup {
   position: absolute;
   top: calc(100% + 20px);
@@ -57,7 +57,7 @@
   margin-top: 2px;
 }
 
-/* ----- One result ----- */
+/* ===== ONE RESULT ===== */
 .result {
   display: flex;
   align-items: center;

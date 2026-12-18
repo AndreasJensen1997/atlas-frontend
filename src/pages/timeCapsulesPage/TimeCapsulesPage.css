@@ -52,7 +52,7 @@
 .capsules-card--ready  { --tone: #d9a441; }
 .capsules-card--opened { --tone: #5fa588; }
 
-/* ===== DEL: kort-udseende ===== */
+/* ===== DEL: KORT-UDSEENDE ===== */
 
 .capsules-next,
 .capsules-composer,
@@ -327,7 +327,7 @@
   box-shadow: 0 6px 18px color-mix(in srgb, var(--button-primary) 35%, transparent);
 }
 
-/* ===== READY TO OPEN: banner ===== */
+/* ===== READY TO OPEN: BANNER ===== */
 
 .capsules-ready {
   grid-column: 1 / -1;

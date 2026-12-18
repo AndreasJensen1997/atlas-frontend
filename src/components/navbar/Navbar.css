@@ -1,6 +1,4 @@
-/* =========================================================
-   NAVBAR: tre svævende kort (header / menu / dig + genveje)
-   ========================================================= */
+/* ===== NAVBAR: TRE SVÆVENDE KORT (HEADER / MENU / DIG + GENVEJE) ===== */
 
 .navbar {
     display: flex;
@@ -424,9 +422,7 @@ p {
     color: #ECE2D3;
 }
 
-/* =========================================================
-   KOMPAKT TILSTAND: kun ikoner, navnet vises ved hover
-   ========================================================= */
+/* ===== KOMPAKT TILSTAND: KUN IKONER, NAVNET VISES VED HOVER ===== */
 
 .navbar--compact .navbar-header-container {
     flex-direction: column;

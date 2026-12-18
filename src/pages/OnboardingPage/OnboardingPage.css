@@ -20,7 +20,7 @@
     background: var(--background-color);
 }
 
-/* ===== TOP: progress and skip ===== */
+/* ===== TOP: PROGRESS AND SKIP ===== */
 
 .ob-top {
     position: relative;
@@ -133,7 +133,7 @@
     font-weight: 600;
 }
 
-/* ===== MAIN: the step, sliding in ===== */
+/* ===== MAIN: THE STEP, SLIDING IN ===== */
 
 .ob-main {
     flex: 1;
@@ -268,7 +268,7 @@
 
 .ob-btn--secondary:hover { filter: brightness(0.97); }
 
-/* ===== STEP 2: what is Atlas ===== */
+/* ===== STEP 2: WHAT IS ATLAS ===== */
 
 .ob-points {
     display: grid;
@@ -317,7 +317,7 @@
     font-style: italic;
 }
 
-/* ===== STEPS 3-6: the "you are here" line ===== */
+/* ===== STEPS 3-6: THE "YOU ARE HERE" LINE ===== */
 
 .ob-trail__list {
     display: flex;
@@ -358,7 +358,7 @@
     color: var(--button-primary-text, #FBF8F3);
 }
 
-/* ===== STEPS 3-6: the examples ===== */
+/* ===== STEPS 3-6: THE EXAMPLES ===== */
 
 .ob-examples {
     display: flex;
@@ -504,7 +504,7 @@
     text-align: center;
 }
 
-/* ===== STEP 7: the diagram ===== */
+/* ===== STEP 7: THE DIAGRAM ===== */
 
 .ob-tree { width: 100%; }
 
@@ -660,7 +660,7 @@
     .ob-hint { display: none; }
 }
 
-/* ===== REDUCED MOTION: everything just appears ===== */
+/* ===== REDUCED MOTION: EVERYTHING JUST APPEARS ===== */
 
 @media (prefers-reduced-motion: reduce) {
     .ob-page *,

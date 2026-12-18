@@ -39,7 +39,6 @@
 }
 
 
-
 /* ===== VOLUME ===== */
 .volume-button-title {
   font-family: "Inter", sans-serif;
@@ -83,7 +82,7 @@
   cursor: pointer;
 }
 
-/* ----- the track (Chrome, Safari, Edge) ----- */
+/* ===== THE TRACK (CHROME, SAFARI, EDGE) ===== */
 .volume-slider::-webkit-slider-runnable-track {
   height: var(--track-height);
   border-radius: 999px;
@@ -94,7 +93,7 @@
   );
 }
 
-/* ----- the track (Firefox) ----- */
+/* ===== THE TRACK (FIREFOX) ===== */
 .volume-slider::-moz-range-track {
   height: var(--track-height);
   border-radius: 999px;
@@ -107,7 +106,7 @@
   background: var(--button-primary);
 }
 
-/* ----- the thumb (Chrome, Safari, Edge) ----- */
+/* ===== THE THUMB (CHROME, SAFARI, EDGE) ===== */
 .volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -121,7 +120,7 @@
   transition: transform 0.15s ease;
 }
 
-/* ----- the thumb (Firefox) ----- */
+/* ===== THE THUMB (FIREFOX) ===== */
 .volume-slider::-moz-range-thumb {
   width: calc(var(--thumb-size) - 6px);
   height: calc(var(--thumb-size) - 6px);
@@ -142,7 +141,7 @@
   transform: scale(1.15);
 }
 
-/* ----- keyboard focus ----- */
+/* ===== KEYBOARD FOCUS ===== */
 .volume-slider:focus-visible {
   outline: none;
 }
@@ -163,7 +162,6 @@
     transition: none;
   }
 }
-
 
 
 /* ===== LANGUAGE ===== */

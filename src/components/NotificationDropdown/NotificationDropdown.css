@@ -72,7 +72,7 @@
   padding: 16px 22px;
   transition: background-color 0.2s ease;
   border: 1px solid var(--pop-up-border);
-  
+
 }
 
 .notification:hover {
