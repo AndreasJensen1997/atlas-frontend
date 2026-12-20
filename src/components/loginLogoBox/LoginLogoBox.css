@@ -1,73 +1,154 @@
 /* ===== BOX ===== */
 
 .login-text-box {
-    height: auto;
-    margin-top: 50px;
-    padding: 50px 50px 0px;
-    text-align: left;
+  position: relative; /* new: the back link is placed inside this box */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: clamp(1.75rem, 3vw, 3rem);
 }
 
+/* ===== BACK LINK ===== */
 
-/* ===== CIRCLES ===== */
-
-.login-logo-box-big-circle {
-    margin-bottom: 10px;
-    margin-left: 20px;
+.login-back-link {
+  position: absolute; /* in the top left corner, so it does not push the circle down */
+  top: clamp(1.25rem, 2.5vw, 2rem);
+  left: clamp(1.25rem, 2.5vw, 2rem);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(236, 226, 211, 0.3);
+  border-radius: 999px;
+  color: #ece2d3;
+  font-family: "Inter", sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
+.login-back-link:hover,
+.login-back-link:focus-visible {
+  background: rgba(236, 226, 211, 0.1);
+  border-color: rgba(236, 226, 211, 0.6);
+  outline: none;
+}
 
-/* ===== LOGO AND TEXT ===== */
+/* ===== THE CIRCLE AND THE NAME (in the middle of the box) ===== */
 
-.login-logo-box-title-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.login-logo-box-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* the same copper circle as on the other pages */
+.login-logo-box-circle {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: #b17b53;
+  margin-bottom: 1.25rem; /* room for the rings, so they do not reach the name */
+}
+
+/* two rings that slowly spread out from the circle */
+.login-logo-box-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #b17b53;
+  border-radius: 50%;
+  animation: login-ring 4s ease-out infinite;
+}
+
+.login-logo-box-ring--late {
+  animation-delay: 2s;
+}
+
+@keyframes login-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
 }
 
 .login-box-title {
-    color: var(--heading-reverse);
-    font-family: "Lora", serif;
-    font-size: 1.875rem;
-    font-weight: 700;
-    line-height: normal;
-    text-align: left;
+  margin: 0;
+  color: var(--heading-reverse);
+  font-family: "Lora", serif;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.login-logo-box-subtitle {
-    margin-top: 0;
-    color: #ECE2D3;
-    font-family: "Lora", serif;
-    font-size: 1.875rem;
-    font-weight: 700;
-    line-height: normal;
-    text-align: left;
+.login-logo-box-tagline {
+  margin: 0;
+  color: #aa9a87;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
 }
 
-.login-logo-box-paragraph {
-    color: #AA9A87;
-    font-family: "Inter", sans-serif;
-    font-size: 0.875rem;
-    font-weight: 400;
-    line-height: normal;
-}
-
-
-/* ===== THEME AND SOUND ===== */
+/* ===== THEME AND SOUND (at the bottom) ===== */
 
 .login-box-theme-box {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    width: 50%;
-    text-align: left;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
 }
 
+/* ===== SMALL SCREENS: a low banner with the circle and the name side by side ===== */
 
-/* ===== MEDIA QUERIES ===== */
+@media screen and (max-width: 900px) {
+  .login-text-box {
+    gap: 1rem;
+    padding: 1.5rem;
+  }
 
-@media screen and (min-width: 1600px) {
-    .login-text-box {
-        margin-top: 100px;
-        padding: 100px;
-    }
+  .login-logo-box-center {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .login-logo-box-circle {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+
+  .login-logo-box-ring,
+  .login-logo-box-tagline {
+    display: none;
+  }
+
+  .login-box-title {
+    font-size: 1.875rem;
+  }
+
+  .login-box-theme-box {
+    justify-content: flex-start;
+  }
+
+  .login-back-link {
+    position: static;
+    align-self: flex-start;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-logo-box-ring {
+    animation: none;
+    opacity: 0;
+  }
 }

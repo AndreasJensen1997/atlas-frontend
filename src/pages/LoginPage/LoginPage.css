@@ -4,8 +4,9 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    grid-template-rows: 1fr;
+    /* left box = 2 parts (about 66 %), form = 1 part (about 33 %),
+       but the form column is never narrower than 22rem, so the inputs always fit */
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 2fr);
     min-height: 100vh;
 }
 
@@ -15,10 +16,10 @@
 .login-logo-card {
     display: flex;
     flex-direction: column;
-    grid-column: span 3;
     margin: 20px;
     border-radius: 20px;
     background: var(--navbar-background-color);
+    overflow: hidden;       /* keeps the glow inside the rounded corners */
 }
 
 
@@ -26,7 +27,17 @@
 
 .login-form-area {
     display: grid;
-    grid-column: span 7;
     place-items: center;
+    padding: 2rem 1.5rem;
     background: var(--background-color);
+}
+
+
+/* ===== PHONES AND SMALL TABLETS: the brand on top, the form below ===== */
+
+@media (max-width: 900px) {
+    .login-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
 }
