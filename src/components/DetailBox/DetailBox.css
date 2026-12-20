@@ -24,10 +24,6 @@
   object-fit: cover;
 }
 
-.detail-box-image:fullscreen {
-  object-fit: contain;
-  background: #000;
-}
 
 .detail-box-fullscreen-button {
   position: absolute;
@@ -63,6 +59,73 @@
   font-weight: 700;
 }
 
+
+/* ===== LIGHTBOX ===== */
+
+.detail-box-lightbox {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.detail-box-lightbox[open] {
+  animation: detail-box-lightbox-in 0.2s ease-out;
+}
+
+/* The page behind the picture */
+.detail-box-lightbox::backdrop {
+  background: rgba(20, 14, 10, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.detail-box-lightbox-content {
+  position: relative;
+  padding: 12px;
+  border: 1px solid var(--pop-up-border);
+  border-radius: 14px;
+  background: var(--pop-up-background);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* The whole picture, as large as the window allows */
+.detail-box-lightbox-image {
+  display: block;
+  max-width: min(90vw, 1200px);
+  max-height: 82vh;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.detail-box-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(30, 22, 16, 0.6);
+  color: #ece2d3;
+  cursor: pointer;
+}
+
+.detail-box-lightbox-close:hover {
+  background: rgba(30, 22, 16, 0.85);
+}
+
+@keyframes detail-box-lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
 
 /* ===== INFO ===== */
 
@@ -120,4 +183,12 @@
   margin: 20px 0;
   border: none;
   background: var(--divider);
+}
+
+/* ===== MEDIA QUERIES ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-box-lightbox[open] {
+    animation: none;
+  }
 }
