@@ -432,3 +432,63 @@
     transition: none;
   }
 }
+
+
+/* ===== MOBILE ===== */
+
+@media screen and (max-width: 800px) {
+
+  .settings-page-grid {
+    width: calc(100% - 32px);        /* 16px gutter on each side */
+    margin-top: 16px;
+    padding-bottom: 24px;
+    grid-template-columns: 1fr;      /* one column: every box is full width */
+    grid-auto-rows: auto;            /* each box is as tall as its content */
+    gap: 16px;
+  }
+
+  .settings-title {
+    font-size: 1.75rem;
+  }
+
+  .settings-introduction {
+    margin-bottom: 4px;
+  }
+
+  /* Theme and navbar previews use the full box width */
+  .theme-option-grid,
+  .navbar-option-grid {
+    width: calc(100% - 40px);        /* 20px on each side, like the box header */
+    margin: 16px auto 0;
+  }
+
+  /* Volume */
+  .volume-button-title {
+    margin: 16px 20px 0;
+    font-size: 1.25rem;
+  }
+
+  .volume-control {
+    width: calc(100% - 40px);
+    margin: 12px auto 0;
+  }
+
+  /* Language: 4 small pills per row, 2 rows */
+  .language-list-grid {
+    gap: 10px;
+    margin: 16px 20px 0;
+    padding-left: 0;
+  }
+
+  .settings-language {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 0.9rem;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .language-list-grid {
+    grid-template-columns: repeat(2, 1fr);   /* very small phones: 2 per row */
+  }
+}

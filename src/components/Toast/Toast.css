@@ -12,7 +12,7 @@
   padding: 6px 18px 6px 6px;
   box-sizing: border-box;
   border: 1px solid var(--pop-up-border);
-  border-radius: 999px;
+  border-radius: 14px;
   background: var(--pop-up-background);
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.06),
@@ -34,7 +34,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--button-primary) 16%, transparent);
   color: var(--button-primary);
 }

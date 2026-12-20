@@ -7,7 +7,7 @@
     grid-row: span 2;
     min-width: 0;
     border: 1px solid color-mix(in srgb, var(--button-primary) 18%, transparent);
-    border-radius: 14px;
+    border-radius: 10px;
     background: var(--dashboard-info-box-background);
     box-shadow: var(--dashboard-shadow-box);
     transition:
@@ -72,4 +72,37 @@
     margin: 0;
     border: none;
     background: var(--divider);
+}
+
+/* ===== MOBILE ===== */
+
+@media screen and (max-width: 800px) {
+
+  .settings-box-container {
+    grid-column: 1 / -1;       /* full width */
+    grid-row: auto;            /* no longer 2 rows tall */
+    padding-bottom: 20px;      /* space under the last content */
+  }
+
+  .settings-box-top {
+    gap: 8px;
+  }
+
+  .settings-box-title {
+    font-size: 1.125rem;
+  }
+
+  .settings-box-buttons {
+    margin-right: 16px;
+  }
+
+  .settings-box-description {
+    padding-right: 20px;       /* long text does not touch the edge */
+    margin-bottom: 12px;
+  }
+
+  /* Hover lift feels wrong on touch screens */
+  .settings-box-container:hover {
+    transform: none;
+  }
 }
