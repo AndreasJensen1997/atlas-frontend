@@ -70,9 +70,10 @@ function ToastProvider({ children }) {
         <ToastContext.Provider value={{ showToast }}>
             {children}
 
+             {/* ===== TOAST ===== */}
             <div className={`toast ${visible ? "toast--visible" : ""}`} role="status" aria-live="polite">
-                {icon && ICONS[icon]}
-                {message}
+                {icon && <span className="toast__icon" aria-hidden="true">{ICONS[icon]}</span>}
+                <span className="toast__text">{message}</span>
             </div>
         </ToastContext.Provider>
     );
