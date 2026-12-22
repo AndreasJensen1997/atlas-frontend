@@ -4,6 +4,7 @@ import { Children, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getCurrentUser } from "../../api/CurrentUser.js";
 import { useFetch } from "../../hooks/useFetch.js";
+import { useToast } from "../Toast/useToast.js";
 
 // ===== NAV GROUP COMPONENT =====
 
@@ -13,6 +14,9 @@ function NavGroup({ label, open, onToggle, compact, children }) {
     // ===== DERIVED VALUES =====
     const count = Children.count(children);
     const show = open || compact; // in compact mode every group is open
+
+
+
 
     // ===== RENDER =====
     return (
@@ -35,6 +39,7 @@ function Navbar(props) {
 
     // ===== HOOKS =====
     const { pathname } = useLocation();
+    const { showToast } = useToast();
 
     // ===== STATE =====
     const [navigationOpen, setNavigationOpen] = useState(true);
@@ -49,10 +54,10 @@ function Navbar(props) {
     const compact = props.compact;
 
     // ===== HANDLERS =====
-
-    // Light <-> dark. The "modern" themes are chosen in Settings.
     function handleToggleTheme() {
-        props.setTheme(props.currentTheme === "dark" ? "light" : "dark");
+        const next = props.currentTheme === "dark" ? "light" : "dark";
+        props.setTheme(next);
+        showToast(props.currentTheme === "dark" ? "light" : "dark", props.currentTheme === "dark" ? "Light mode" : "Dark mode");
     }
 
     function handleToggleCompact() {
