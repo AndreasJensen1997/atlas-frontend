@@ -387,7 +387,7 @@ function Dashboard() {
           <p className="bento-description">The story you've been building</p>
         </Link>
 
-        <Link to="/onboarding" className="bento-tile bento-medium">
+        <Link to="/how-it-works" className="bento-tile bento-medium">
           <div className="bento-icon-row">
             <Icon name="help" />
             <h2 className="bento-title">How Atlas works</h2>

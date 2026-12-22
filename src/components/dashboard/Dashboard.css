@@ -471,6 +471,8 @@ a.bento-tile:hover {
   color: var(--subtitle);
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
+    justify-self: center;
+
 }
 
 .dashboard-empty-links {
