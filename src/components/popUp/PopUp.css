@@ -1,7 +1,9 @@
 /* ===== POP UP ===== */
 
 .pop-up {
-  width: min(90vw, 500px);
+  width: fit-content;                 /* as wide as the text needs ... */
+  min-width: min(90vw, 380px);        /* ... but never narrower than this */
+  max-width: min(90vw, 580px);        /* ... and never wider than this */
   padding: 20px;
   border-radius: 18px;
   border: none;
@@ -30,24 +32,28 @@
 .pop-up-content {
   display: flex;
   flex-direction: column;
-  padding: 36px 100px;
+  padding: 36px 40px;
 }
 
 /* ===== TEXT ===== */
 
 .pop-up-text {
   margin-bottom: 32px;
-  justify-items: center;
+  text-align: center;
 }
 
 .pop-up-title {
   margin: 0 0 10px;
   color: var(--pop-up-title);
-  font-size: clamp(22px, 3vw, 28px);
+  font-family: "Inter", sans-serif;
   font-weight: 700;
   line-height: 1.2;
-  font-family: "Inter", sans-serif;
+  text-wrap: balance;       /* if it still has to wrap, two even lines */
 }
+
+.pop-up-title--large  { font-size: clamp(22px, 3vw, 28px); }
+.pop-up-title--medium { font-size: clamp(20px, 2.6vw, 24px); }
+.pop-up-title--small  { font-size: clamp(18px, 2.2vw, 20px); }
 
 .pop-up-subtitle {
   margin: 0;
@@ -124,6 +130,8 @@
 @media screen and (max-width: 500px) {
   .pop-up {
     width: calc(100vw - 32px);
+    min-width: 0;
+    max-width: none;
     border-radius: 16px;
   }
 
@@ -138,4 +146,5 @@
   .pop-up-button {
     width: 100%;
   }
+  
 }

@@ -26,6 +26,10 @@ function PopUp({ text, title, children, returnPath, action }) {
         action?.();
     }
 
+    // ===== DERIVED VALUES =====
+    // A longer title gets a smaller font, so it can stay on one line
+    const titleSize = title.length > 32 ? "small" : title.length > 22 ? "medium" : "large";
+
     // ===== RENDER =====
     return (
         <>
@@ -38,7 +42,7 @@ function PopUp({ text, title, children, returnPath, action }) {
 
                     {/* ===== TEXT ===== */}
                     <div className="pop-up-text">
-                        <h1 className="pop-up-title">{title}</h1>
+                       <h1 className={`pop-up-title pop-up-title--${titleSize}`}>{title}</h1>
                         <p className="pop-up-subtitle">{text}</p>
                     </div>
 
