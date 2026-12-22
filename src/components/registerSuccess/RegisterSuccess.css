@@ -36,7 +36,7 @@
 .account-created__title {
     width: 460px;
     margin: 0;
-    color: #382B21;
+    color:var(--heading);
     font-family: "Lora", serif;
     font-size: 26px;
     font-weight: 700;

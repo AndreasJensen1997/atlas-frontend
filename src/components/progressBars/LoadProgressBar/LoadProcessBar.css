@@ -2,7 +2,7 @@
 
 .line-progress {
     position: relative;
-    width: 100%;
+    min-width: 240px;
     height: 4px;
     overflow: hidden;
     border-radius: 999px;

@@ -1,6 +1,5 @@
-// The dots at the top. Click a dot to go back to a step you have already seen.
-// furthest: the furthest step reached, so you cannot jump ahead. labels: each step's name, for screen readers.
-function ProgressTracker({ current, furthest, total, labels, onSelect }) {
+// The dots at the top. They only show where you are, they cannot be clicked.
+function ProgressTracker({ current, total, labels }) {
 
     // ===== RENDER =====
     return (
@@ -14,13 +13,10 @@ function ProgressTracker({ current, furthest, total, labels, onSelect }) {
                         <li key={step} className={`ob-tracker__item ob-tracker__item--${state}`}>
                             {/* The line leading into this dot, filled once the dot is reached */}
                             {step > 1 && <span className={`ob-tracker__line ${step <= current ? "ob-tracker__line--filled" : ""}`} />}
-                            <button
-                                type="button"
+                            <span
                                 className="ob-tracker__dot"
-                                disabled={step > furthest || step === current}
                                 aria-current={step === current ? "step" : undefined}
                                 aria-label={`Step ${step} of ${total}: ${labels[i]}`}
-                                onClick={() => onSelect(step)}
                             />
                         </li>
                     );

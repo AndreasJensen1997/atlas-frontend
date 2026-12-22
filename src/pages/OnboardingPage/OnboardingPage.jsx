@@ -11,6 +11,7 @@ import { STEPS, TOTAL_STEPS, LAST_STEP } from "../../components/onboarding/Onboa
 import { useFetch } from "../../hooks/useFetch.js";
 import { getCurrentUser } from "../../api/CurrentUser.js";
 import RegisterSuccess from "../../components/registerSuccess/RegisterSuccess.jsx";
+import MentionHowTo from "../../components/onboarding/MentionHowTo.jsx";
 
 function OnboardingPage(props) {
 
@@ -21,7 +22,6 @@ function OnboardingPage(props) {
 
     // 0 = "Account created", 1 to 6 = the tutorial, 7 = "Your Atlas awaits"
     const [tutorialProgress, setTutorialProgress] = useState(0);
-    const [furthest, setFurthest] = useState(0);
     const [direction, setDirection] = useState(1); // 1 = moving forward, -1 = moving back
 
     // ===== DATA =====
@@ -37,7 +37,6 @@ function OnboardingPage(props) {
         const next = Math.max(0, Math.min(LAST_STEP, to));
         setDirection(next >= tutorialProgress ? 1 : -1);
         setTutorialProgress(next);
-        setFurthest((current) => Math.max(current, next));
     }, [tutorialProgress]);
 
     // RegisterSuccess calls setTutorialProgress((prev) => prev + 1) itself, so it gets a version that understands that
@@ -112,6 +111,14 @@ function OnboardingPage(props) {
             );
         }
 
+        if (step.id === "mentions") {
+            return (
+                <OnboardingStep title={step.title} description={step.description} actions={<>{next()}{back}</>}>
+                    <MentionHowTo />
+                </OnboardingStep>
+            );
+        }
+
         if (step.id === "complete") {
             return (
                 <OnboardingStep
@@ -153,10 +160,8 @@ function OnboardingPage(props) {
                         <header className="ob-top">
                             <ProgressTracker
                                 current={Math.min(tutorialProgress, TOTAL_STEPS)}
-                                furthest={Math.min(furthest, TOTAL_STEPS)}
                                 total={TOTAL_STEPS}
                                 labels={STEPS.slice(0, TOTAL_STEPS).map((step) => step.label)}
-                                onSelect={go}
                             />
                             {tutorialProgress > 1 && tutorialProgress < LAST_STEP && (
                                 <Link to="/home" className="ob-skip">Skip<span> tutorial</span></Link>

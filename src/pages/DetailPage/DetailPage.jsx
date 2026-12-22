@@ -51,6 +51,7 @@ function DetailPage() {
                     rows={[
                         { label: "START DATE", value: item.startDate ? formatDate(item.startDate) : null },
                         { label: "END DATE", value: item.endDate ? formatDate(item.endDate) : null },
+                        { label: "RELATION", value: item.relation ? (item.relation) : null },
                     ]}
                 >
                     <MentionedIn pageType={pageType} id={id} />

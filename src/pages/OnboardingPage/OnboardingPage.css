@@ -106,8 +106,7 @@
     border: 3px solid var(--ob-accent);
 }
 
-.ob-tracker__dot:not(:disabled) { cursor: pointer; }
-.ob-tracker__dot:not(:disabled):hover { transform: scale(1.25); }
+
 .ob-tracker__dot:focus-visible { outline: 2px solid var(--input-focus); outline-offset: 3px; }
 
 /* the dot you are on pulses softly */
@@ -456,6 +455,78 @@
     font-family: "Inter", sans-serif;
     font-size: 0.8125rem;
     text-align: center;
+}
+
+/* ===== STEP: mentions (three small pictures) ===== */
+
+.ob-howto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* The picture inside each box */
+.ob-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    width: 72%;
+}
+
+.ob-mini__row {
+    display: flex;
+    gap: 0.3rem;
+    width: 100%;
+}
+
+.ob-mini__bar {
+    height: 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--heading) 22%, transparent);
+}
+
+/* 1: the words you marked */
+.ob-mini__bar--selected {
+    height: 0.65rem;
+    margin-block: -0.125rem;
+    background: color-mix(in srgb, var(--ob-accent) 55%, transparent);
+    outline: 1px solid var(--ob-accent);
+}
+
+/* 3: the same words, now a link */
+.ob-mini__bar--linked {
+    background: var(--ob-accent);
+}
+
+.ob-mini__pill {
+    margin-top: 0.15rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ob-accent);
+    color: var(--button-primary-text, #FBF8F3);
+    font-family: "Inter", sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.ob-mini__pill--arrow {
+    background: none;
+    border: 1px dashed var(--ob-accent);
+    color: var(--ob-accent);
+}
+
+/* 2: a little list of pages, one of them chosen */
+.ob-mini__item {
+    width: 100%;
+    height: 0.9rem;
+    border-radius: 6px;
+    background: var(--background-color);
+}
+
+.ob-mini__item--on {
+    background: var(--ob-accent);
 }
 
 /* ===== STEP 7: DIAGRAM ===== */

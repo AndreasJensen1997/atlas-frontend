@@ -132,6 +132,26 @@ const formConfigs = {
             visibilityField,
         ],
     },
+
+    user: {
+        apiPath: "/users",
+        listPath: "/your-page",          // where Cancel and "saved" go back to. Use your real route
+        loadPath: "/users/current",      // GET /users/{id} is admin only, so load yourself from here
+        singular: "profile",
+        hasImage: true,
+        hasMentions: false,
+        canDelete: false,
+        fields: [
+            { name: "name", label: "NAME", type: "text", required: true },
+            { name: "email", label: "EMAIL", type: "email", required: true },
+            { name: "birthDate", label: "BIRTHDAY", type: "date" },
+            { name: "bornAt", label: "BORN IN", type: "text" },
+            { name: "residence", label: "LIVES IN", type: "text" },
+            { name: "education", label: "EDUCATION", type: "text" },
+            { name: "occupation", label: "OCCUPATION", type: "text" },
+            { name: "bio", label: "ABOUT ME", type: "textarea" },
+        ],
+    },
 };
 
 // ===== EXPORTS =====
