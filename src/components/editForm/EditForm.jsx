@@ -49,7 +49,11 @@ function EditForm({ pageType, id }) {
 
     // ===== DATA =====
     const { data: item, loading, error } = useFetch(
-        () => (config ? getOne(config.apiPath, id) : Promise.resolve(null)),
+        () => {
+            if (!config) return Promise.resolve(null);
+            // The user is loaded from /users/current, everything else from /type/id
+            return config.loadPath ? apiFetch(config.loadPath) : getOne(config.apiPath, id);
+        },
         null,
         [config?.apiPath, id]
     );
@@ -58,11 +62,11 @@ function EditForm({ pageType, id }) {
     if (!config) return <p role="alert">Unknown type: {pageType}</p>;
     if (loading) return <p>Loading…</p>;
     if (error) return <p role="alert">{error}</p>;
-    return <EditFormBody pageType={pageType} id={id} item={item} config={config} />;
+    return <EditFormBody pageType={pageType} id={id} item={item} config={config} name={item.title} />;
 }
 
 // ===== EDIT FORM BODY: THE FORM ITSELF =====
-function EditFormBody({ pageType, id, item, config }) {
+function EditFormBody({ pageType, id, item, config, name }) {
 
     // ===== HOOKS =====
     const navigate = useNavigate();
@@ -81,17 +85,23 @@ function EditFormBody({ pageType, id, item, config }) {
     // ===== REFS =====
     const uploadedUrl = useRef(null);
 
-    // ===== DATA =====
-    const { data: savedMentions } = useFetch(
-        () => apiFetch(`/mentions/owner/${pageType}/${id}`),
-        [],
-        [pageType, id]
-    );
-    const { data: everything } = useFetch(getEverything, null);
-
     // ===== DERIVED VALUES =====
     const singleLineFields = config.fields.filter((field) => field.type !== "textarea");
     const textareaFields = config.fields.filter((field) => field.type === "textarea");
+    const hasMentions = config.hasMentions !== false; // pages have mentions, the user does not
+    const label = config.singular ?? pageType;        // "profile" for the user, "chapter" for a chapter
+
+    // ===== DATA =====
+    const { data: savedMentions } = useFetch(
+        () => (hasMentions ? apiFetch(`/mentions/owner/${pageType}/${id}`) : Promise.resolve([])),
+        [],
+        [pageType, id]
+    );
+    const { data: everything } = useFetch(
+        () => (hasMentions ? getEverything() : Promise.resolve(null)),
+        null,
+        [hasMentions]
+    );
 
     // Titles for the "→ Maya" part. The key looks like "person-5".
     const titles = everything
@@ -99,7 +109,9 @@ function EditFormBody({ pageType, id, item, config }) {
         : {};
 
     const visibleSaved = (savedMentions ?? []).filter((m) => !removedIds.includes(m.id));
-    const survivingSaved = remapMentions(item.content, values.content, visibleSaved);
+    const survivingSaved = hasMentions
+        ? remapMentions(item.content, values.content, visibleSaved)
+        : [];
 
     // ===== HANDLERS =====
     function handlePhotoChange(file) {
@@ -229,7 +241,7 @@ function EditFormBody({ pageType, id, item, config }) {
 
             navigate("/action-complete", {
                 replace: true,
-                state: { message: `${pageType} updated`, navigateTo: config.listPath },
+                state: { message: `${label} updated`, navigateTo: config.listPath },
             });
         } catch (err) {
             if (err instanceof ApiError) {
@@ -248,7 +260,7 @@ function EditFormBody({ pageType, id, item, config }) {
             navigate("/action-complete", {
                 replace: true,
                 state: {
-                    message: `${pageType} deleted`,
+                    message: `${label} deleted`,
                     variant: "delete",
                     subtitle: `Taking you back to your ${config.listPath}…`,
                     navigateTo: config.listPath,
@@ -270,7 +282,7 @@ function EditFormBody({ pageType, id, item, config }) {
 
                 {/* ===== HEADER ===== */}
                 <div className="create-form-header">
-                    <h1 className="create-form-title">Edit {pageType}</h1>
+                    <h1 className="create-form-title">Edit {label}</h1>
                     <p className="create-form-subtitle">Change what you have written</p>
                 </div>
 
@@ -287,78 +299,85 @@ function EditFormBody({ pageType, id, item, config }) {
                         onError={setError}
                     />
                     {textareaFields.map((field) => (
-                        <CreateFormField key={field.name} field={field} values={values} handleChange={handleChange} onSelect={handleSelect} />
+                        <CreateFormField key={field.name} field={field} values={values} handleChange={handleChange} onSelect={hasMentions ? handleSelect : undefined} />
                     ))}
                 </div>
 
-                {/* ===== LINK BAR ===== */}
-                {/* Always shown, so nothing jumps when text is highlighted */}
-                <div className={`mention-bar ${selection ? "mention-bar--active" : ""}`} aria-live="polite">
-                    <svg className="mention-bar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path
-                            d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"
-                            fill="currentColor"
-                        />
-                    </svg>
-                    {selection ? (
-                        <>
-                            <span className="mention-bar__text">
-                                Selected: <strong>“{selection.selectedText.slice(0, 40)}”</strong>
-                            </span>
-                            <button type="button" className="mention-bar__button" onClick={() => setPickerOpen(true)}>
-                                Link to a page
-                            </button>
-                        </>
-                    ) : (
-                        <span className="mention-bar__text">Highlight some text above to link it to another page</span>
-                    )}
-                </div>
+                {hasMentions && (
+                    <>
 
-                {/* ===== LINKS IN THIS TEXT ===== */}
-                {(visibleSaved.length > 0 || pendingMentions.length > 0) && (
-                    <section className="mention-list">
-                        <h2 className="mention-list__title">LINKS IN THIS TEXT</h2>
-                        <ul>
-                            {visibleSaved.map((m) => (
-                                <li key={`saved-${m.id}`} className="mention-list__item">
-                                    <span className="mention-list__text">
-                                        “{m.selectedText}” →{" "}
-                                        {titles[`${m.targetType.toLowerCase()}-${m.targetId}`] ?? m.targetType}
-                                        {!survivingSaved.some((s) => s.id === m.id) && (
-                                            <em> (text changed, link will be removed)</em>
-                                        )}
+                        {/* ===== LINK BAR ===== */}
+                        {/* Always shown, so nothing jumps when text is highlighted */}
+                        <div className={`mention-bar ${selection ? "mention-bar--active" : ""}`} aria-live="polite">
+                            <svg className="mention-bar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path
+                                    d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"
+                                    fill="currentColor"
+                                />
+                            </svg>
+                            {selection ? (
+                                <>
+                                    <span className="mention-bar__text">
+                                        Selected: <strong>“{selection.selectedText.slice(0, 40)}”</strong>
                                     </span>
-                                    <button className="remove-link-button" type="button" aria-label="Remove link"
-                                        onClick={() => setRemovedIds((prev) => [...prev, m.id])}>
-                                        <TrashIcon />
+                                    <button type="button" className="mention-bar__button" onClick={() => setPickerOpen(true)}>
+                                        Link to a page
                                     </button>
-                                </li>
-                            ))}
+                                </>
+                            ) : (
+                                <span className="mention-bar__text">Highlight some text above to link it to another page</span>
+                            )}
+                        </div>
 
-                            {pendingMentions.map((m, i) => (
-                                <li key={`new-${i}`} className="mention-list__item">
-                                    <span className="mention-list__text">
-                                        “{m.selectedText}” → {m.targetTitle} <em>(new)</em>
-                                    </span>
-                                    <button className="remove-link-button" type="button" aria-label="Remove link"
-                                        onClick={() => setPendingMentions((prev) => prev.filter((_, j) => j !== i))}>
-                                        <TrashIcon />
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                        {/* ===== LINKS IN THIS TEXT ===== */}
+                        {(visibleSaved.length > 0 || pendingMentions.length > 0) && (
+                            <section className="mention-list">
+                                <h2 className="mention-list__title">LINKS IN THIS TEXT</h2>
+                                <ul>
+                                    {visibleSaved.map((m) => (
+                                        <li key={`saved-${m.id}`} className="mention-list__item">
+                                            <span className="mention-list__text">
+                                                “{m.selectedText}” →{" "}
+                                                {titles[`${m.targetType.toLowerCase()}-${m.targetId}`] ?? m.targetType}
+                                                {!survivingSaved.some((s) => s.id === m.id) && (
+                                                    <em> (text changed, link will be removed)</em>
+                                                )}
+                                            </span>
+                                            <button className="remove-link-button" type="button" aria-label="Remove link"
+                                                onClick={() => setRemovedIds((prev) => [...prev, m.id])}>
+                                                <TrashIcon />
+                                            </button>
+                                        </li>
+                                    ))}
+
+                                    {pendingMentions.map((m, i) => (
+                                        <li key={`new-${i}`} className="mention-list__item">
+                                            <span className="mention-list__text">
+                                                “{m.selectedText}” → {m.targetTitle} <em>(new)</em>
+                                            </span>
+                                            <button className="remove-link-button" type="button" aria-label="Remove link"
+                                                onClick={() => setPendingMentions((prev) => prev.filter((_, j) => j !== i))}>
+                                                <TrashIcon />
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
+                        {/* ===== LINK PICKER ===== */}
+                        {pickerOpen && (
+                            <MentionPicker
+                                selectedText={selection.selectedText}
+                                exclude={{ type: pageType, id }}
+                                onPick={handlePick}
+                                onClose={() => setPickerOpen(false)}
+                            />
+                        )}
+                    </>
                 )}
 
-                {/* ===== LINK PICKER ===== */}
-                {pickerOpen && (
-                    <MentionPicker
-                        selectedText={selection.selectedText}
-                        exclude={{ type: pageType, id }}
-                        onPick={handlePick}
-                        onClose={() => setPickerOpen(false)}
-                    />
-                )}
+
 
                 {/* ===== ERRORS ===== */}
                 {error && <p className="create-form-error" role="alert">{error}</p>}
@@ -384,21 +403,23 @@ function EditFormBody({ pageType, id, item, config }) {
                 </div>
 
                 {/* ===== DELETE ===== */}
-                <section className="edit-form-danger">
-                    <div>
-                        <h2>Delete this {pageType}</h2>
-                        <p>This removes the page and every link that points to it. It cannot be undone.</p>
-                    </div>
-                    <PopUp
-                        title={`Delete this ${pageType}?`}
-                        text="This cannot be undone."
-                        action={handleDelete}
-                    >
-                        <button type="button" className="create-form-button create-form-button--danger">
-                            Delete {pageType}
-                        </button>
-                    </PopUp>
-                </section>
+                {config.canDelete !== false && (
+                    <section className="edit-form-danger">
+                        <div>
+                            <h2>Delete this {label}</h2>
+                            <p>This removes the page and every link that points to it. It cannot be undone.</p>
+                        </div>
+                        <PopUp
+                            title={`Delete "${name}"?`}
+                            text="This action cannot be undone."
+                            action={handleDelete}
+                        >
+                            <button type="button" className="create-form-button create-form-button--danger">
+                                Delete {label}
+                            </button>
+                        </PopUp>
+                    </section>
+                )}
             </form>
         </PageTransition>
     );
