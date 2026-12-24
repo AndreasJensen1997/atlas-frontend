@@ -16,8 +16,6 @@ function NavGroup({ label, open, onToggle, compact, children }) {
     const show = open || compact; // in compact mode every group is open
 
 
-
-
     // ===== RENDER =====
     return (
         <>
@@ -78,6 +76,7 @@ function Navbar(props) {
 
     function handleLogout() {
         localStorage.removeItem("token");
+        showToast("logout", "See you later, " + user.name + "!")
     }
 
     // ===== RENDER =====

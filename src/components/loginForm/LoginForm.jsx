@@ -4,12 +4,14 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../api/Auth.js";
 import { ApiError } from "../../api/Client.js";
+import { useToast } from "./../Toast/useToast.js";
+
 
 function LoginForm() {
 
     // ===== HOOKS =====
     const navigate = useNavigate();
-
+    const { showToast } = useToast()
     // ===== STATE =====
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -26,6 +28,7 @@ function LoginForm() {
             const { token } = await login(email.trim(), password);
             localStorage.setItem("token", token);
             navigate("/home");
+            showToast("success", "Login successfull")
         } catch (err) {
             if (err instanceof ApiError) {
                 setError(err.status === 401 ? "Wrong email or password" : err.message);

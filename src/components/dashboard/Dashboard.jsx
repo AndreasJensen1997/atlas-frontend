@@ -49,6 +49,25 @@ function lastChanged(item) {
   return item.updatedAt ?? item.createdAt ?? null;
 }
 
+function Greeting({ user }) {
+  const hour = new Date().getHours();
+
+  let greeting = "Good evening";
+  if (hour < 12) {
+    greeting = "Good morning";
+  } else if (hour < 20) {
+    greeting = "Good afternoon";
+  }
+
+  return (
+    <h1 className="dashboard-greeting">
+      {greeting}
+      {user?.name ? `, ${user.name}` : ""}
+    </h1>
+  );
+}
+
+
 function byNewest(a, b) {
   const dateA = lastChanged(a);
   const dateB = lastChanged(b);
@@ -166,7 +185,7 @@ function Dashboard() {
 
       {/* ===== HEADER ===== */}
       <div className="dashboard-header">
-        <h1 className="dashboard-greeting">Welcome back{user ? `, ${user.name}` : ""}</h1>
+        <span>{Greeting({ user })}</span>
 
         {/* ===== NOTIFICATIONS ===== */}
         <div className="notification-anchor">
