@@ -10,11 +10,14 @@ import { useState, useRef } from "react";
 import CreateFormField from "../createFormField/CreateFormField.jsx";
 import PhotoField from "../createFormField/PhotoField.jsx";
 import { uploadImage } from "../../api/images.js";
+import { useToast } from "../Toast/useToast.js";
+
 
 function CreateForm({ pageType }) {
 
   // ===== HOOKS =====
   const navigate = useNavigate();
+  const { showToast } = useToast();
 
   // ===== STATE =====
   const [error, setError] = useState("");
@@ -52,14 +55,9 @@ function CreateForm({ pageType }) {
       if (config.toPayload) {
         payload = config.toPayload(payload);
       }
-      await create(config.apiPath, payload);
-      navigate("/action-complete", {
-        replace: true,
-        state: {
-          message: `${pageType} created`,
-          subtitle: `Taking you back to your ${config.listPath}…`, navigateTo: config.listPath
-        }
-      });
+      const created = await create(config.apiPath, payload);
+      navigate(`/detail/${pageType}/${created.id}`, { replace: true });
+      showToast("create", `"${created.title ?? created.name}" successfully created`);
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);

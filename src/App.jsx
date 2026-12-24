@@ -37,9 +37,9 @@ import FragmentsPage from "./pages/fragmentsPage/FragmentsPage.jsx";
 import TimeCapsulesPage from "./pages/timeCapsulesPage/TimeCapsulesPage.jsx";
 import ToastProvider from "./components/Toast/ToastProvider.jsx";
 
-function App() {
 
-    // ===== STATE =====
+function App() {
+        // ===== STATE =====
     const [soundOn, setSoundOn] = useState(() => {
         const savedSound = localStorage.getItem("soundOn");
         return savedSound !== null ? JSON.parse(savedSound) : false;

@@ -15,6 +15,8 @@ import { uploadImage } from "../../api/images.js";
 import MentionPicker from "../MentionPicker/MentionPicker.jsx";
 import { getEverything, flattenPages } from "../../utils/allPages.js";
 import { remapMentions } from "../../utils/mentions.js";
+import { useToast } from "../Toast/useToast.js";
+
 
 // ===== HELPERS =====
 
@@ -70,6 +72,7 @@ function EditFormBody({ pageType, id, item, config, name }) {
 
     // ===== HOOKS =====
     const navigate = useNavigate();
+    const { showToast } = useToast();
 
     // ===== STATE =====
     const [values, setValues] = useState(toValues(item, config));
@@ -165,6 +168,7 @@ function EditFormBody({ pageType, id, item, config, name }) {
         ]);
         setPickerOpen(false);
         setSelection(null);
+        showToast("link", "Link created succesfully");
     }
 
     async function handleSubmit(event) {
@@ -238,11 +242,8 @@ function EditFormBody({ pageType, id, item, config, name }) {
                 // Created: remove it from the list, so a retry after a later error doesn't make it twice
                 setPendingMentions((prev) => prev.filter((p) => p !== m));
             }
-
-            navigate("/action-complete", {
-                replace: true,
-                state: { message: `${label} updated`, navigateTo: config.listPath },
-            });
+            navigate(`/detail/${pageType}/${id}`, { replace: true, });
+            showToast("update", `"${item.title ?? item.name}" changed succesfully`);
         } catch (err) {
             if (err instanceof ApiError) {
                 setError(err.message);
@@ -257,7 +258,7 @@ function EditFormBody({ pageType, id, item, config, name }) {
     async function handleDelete() {
         try {
             await remove(config.apiPath, id);
-            navigate("/action-complete", {
+            navigate(`${config.listPath}`, {
                 replace: true,
                 state: {
                     message: `${label} deleted`,
@@ -265,7 +266,11 @@ function EditFormBody({ pageType, id, item, config, name }) {
                     subtitle: `Taking you back to your ${config.listPath}…`,
                     navigateTo: config.listPath,
                 },
+
+
             });
+            showToast("delete", `"${item.title ?? item.name}" deleted succesfully`);
+
         } catch (err) {
             if (err instanceof ApiError) {
                 setError(err.message);
