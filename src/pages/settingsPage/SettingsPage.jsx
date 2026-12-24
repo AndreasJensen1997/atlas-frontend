@@ -6,12 +6,16 @@ import SoundToggler from "../../components/toggleSwitches/soundToggler/SoundTogg
 import ToggleSwitch from "../../components/toggleSwitches/toggleSwitch/ToggleSwitch.jsx";
 import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import { useOutletContext } from "react-router-dom";
+import { useToast } from "../../components/Toast/useToast.js";
+
 
 // ===== CONSTANTS =====
 const THEME_FAMILIES = [
     { key: "original", label: "Original" },
     { key: "modern", label: "Modern" },
 ];
+
+
 
 const LANGUAGES = [
     { code: "da", name: "Danish" },
@@ -31,6 +35,21 @@ function SettingsPage() {
         soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel,
         language, setLanguage, themeFamily, setThemeFamily, navbarMode, setNavbarMode,
     } = useOutletContext();
+    const { showToast } = useToast();
+
+
+    // ===== HANDLERS =====
+    function handleThemeFamily(family) {
+        if (family.key === themeFamily) return;      
+        setThemeFamily(family.key);
+        showToast("theme", `${family.label} theme`);
+    }
+
+    function handleNavbarMode(mode) {
+        if (mode === navbarMode) return;
+        setNavbarMode(mode);
+        showToast("navbar", mode === "full" ? "Full navbar" : "Compact navbar");
+    }
 
     // ===== RENDER =====
     return (
@@ -73,7 +92,7 @@ function SettingsPage() {
                                 role="radio"
                                 aria-checked={themeFamily === family.key}
                                 className={`theme-option ${themeFamily === family.key ? "theme-option--active" : ""}`}
-                                onClick={() => setThemeFamily(family.key)}
+                                onClick={() => handleThemeFamily(family)}
                             >
                                 <span
                                     className={`theme-preview theme-preview--${family.key} ${currentTheme === "dark" ? "theme-preview--dark" : ""}`}
@@ -202,7 +221,7 @@ function SettingsPage() {
                             role="radio"
                             aria-checked={navbarMode === "full"}
                             className={`navbar-option ${navbarMode === "full" ? "navbar-option--active" : ""}`}
-                            onClick={() => setNavbarMode("full")}
+                            onClick={() => handleNavbarMode("full")}
                         >
                             <span className="navbar-preview navbar-preview--full" aria-hidden="true">
                                 <span className="navbar-preview-bar" />
@@ -216,7 +235,8 @@ function SettingsPage() {
                             role="radio"
                             aria-checked={navbarMode === "compact"}
                             className={`navbar-option ${navbarMode === "compact" ? "navbar-option--active" : ""}`}
-                            onClick={() => setNavbarMode("compact")}
+                            onClick={() => handleNavbarMode("compact")}
+
                         >
                             <span className="navbar-preview navbar-preview--compact" aria-hidden="true">
                                 <span className="navbar-preview-bar" />

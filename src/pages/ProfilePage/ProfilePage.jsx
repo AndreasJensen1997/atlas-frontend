@@ -5,29 +5,25 @@ import PageTransition from "../../components/PageTransition/PageTransition.jsx";
 import ProfileBox from "../../components/profileBox/ProfileBox.jsx";
 import PopUp from "../../components/popUp/PopUp.jsx";
 import { Link } from "react-router-dom";
+import { useFetch } from "../../hooks/useFetch.js";
+import { getCurrentUser } from "../../api/CurrentUser.js";
+
+
 
 // ===== CONSTANTS =====
-
-// Example user in the same shape as UserResponseDTO. TODO: load it with GET /api/v1/users/current
-const mockUser = {
-    id: 1,
-    name: "Andreas Jensen",
-    email: "andreas@example.dk",
-    role: "USER",
-};
 
 // ===== HELPERS =====
 function logout() {
     localStorage.removeItem("token");
 }
 
-function ProfilePage() {
+function ProfilePageBody({ initialUser }) {
+
 
     // ===== STATE =====
-
     // user is the saved user, draft is what the form holds right now
-    const [user, setUser] = useState(mockUser);
-    const [draft, setDraft] = useState({ name: mockUser.name, email: mockUser.email });
+    const [user, setUser] = useState(initialUser);
+    const [draft, setDraft] = useState({ name: initialUser.name, email: initialUser.email });
     const [saved, setSaved] = useState(false);
 
     // ===== DERIVED VALUES =====
@@ -207,4 +203,18 @@ function ProfilePage() {
     );
 }
 
+// ===== PROFILE PAGE: LOADS THE USER =====
+// Waits for the user, then shows the page. Split in two, so the form's useState can start from the user.
+function ProfilePage() {
+
+    // ===== DATA =====
+    const { data: fetchedUser, loading, error } = useFetch(getCurrentUser, null);
+
+    // ===== RENDER =====
+    if (loading) return <p>Loading…</p>;
+    if (error) return <p role="alert">{error}</p>;
+    return <ProfilePageBody initialUser={fetchedUser} />;
+}
+
 export default ProfilePage;
+
