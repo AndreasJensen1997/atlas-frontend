@@ -16,6 +16,7 @@ import MentionPicker from "../MentionPicker/MentionPicker.jsx";
 import { getEverything, flattenPages } from "../../utils/allPages.js";
 import { remapMentions } from "../../utils/mentions.js";
 import { useToast } from "../Toast/useToast.js";
+import { FormSkeleton } from "../Skeleton/SkeletonLayouts.jsx";
 
 
 // ===== HELPERS =====
@@ -62,7 +63,7 @@ function EditForm({ pageType, id }) {
 
     // ===== RENDER =====
     if (!config) return <p role="alert">Unknown type: {pageType}</p>;
-    if (loading) return <p>Loading…</p>;
+   if (loading) return <FormSkeleton config={config} />;
     if (error) return <p role="alert">{error}</p>;
     return <EditFormBody pageType={pageType} id={id} item={item} config={config} name={item.title} />;
 }

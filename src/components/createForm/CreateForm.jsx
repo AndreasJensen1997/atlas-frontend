@@ -25,6 +25,7 @@ function CreateForm({ pageType }) {
   const [values, setValues] = useState({});
   const [photo, setPhoto] = useState(null);
 
+
   // ===== REFS =====
   const uploadedUrl = useRef(null); // reused if the upload worked but creating failed
 
@@ -37,7 +38,6 @@ function CreateForm({ pageType }) {
   function handleChange(e) {
     setValues({ ...values, [e.target.name]: e.target.value });
   }
-
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");

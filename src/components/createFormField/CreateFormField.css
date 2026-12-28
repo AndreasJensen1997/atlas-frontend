@@ -120,6 +120,51 @@
     text-decoration: underline;
 }
 
+.list-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.list-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.list-input-row .create-form-input {
+    flex: 1;
+}
+
+.list-input-remove {
+    width: 2.4rem;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--subtitle);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.list-input-remove:hover {
+    border-color: #b3402f;
+    color: #b3402f;
+}
+
+.list-input-add {
+    align-self: flex-start;
+    padding: 6px 12px;
+    border: 1px dashed var(--divider);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--secondary-text);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.list-input-add:hover {
+    border-color: var(--button-primary);
+}
+
 
 /* ===== SMALL SCREENS (KEEP LAST) ===== */
 
