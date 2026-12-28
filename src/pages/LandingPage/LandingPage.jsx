@@ -41,9 +41,6 @@ const FEATURES = [
   },
 ];
 
-// Shown as a slowly moving line under the hero
-const PAGE_KINDS = ["Chapters", "Stories", "Memories", "Artifacts", "People", "Places", "Time capsules", "Writing prompts"];
-
 // ===== HELPER COMPONENTS =====
 
 // Fades its content into view the first time it is scrolled to. delay (ms) lets pieces appear one after another.
@@ -112,14 +109,14 @@ function Mention({ children, name, meta }) {
 // A picture of the app, drawn with HTML and CSS: the navbar cards on the left, the content on the right
 function AppPreview() {
   const chapters = [
-    { title: "Early life", years: "1997 - 2005", color: "#c9a99a", letter: "E" },
-    { title: "High school", years: "2005 - 2014", color: "#7f9a96", letter: "H" },
-    { title: "College", years: "2014 - 2017", color: "#8fa27a", letter: "C" },
-    { title: "Japan", years: "2022", color: "#8e9fb3", letter: "J" },
-    { title: "Work", years: "2017 - now", color: "#b9876a", letter: "W" },
-    { title: "Family", years: "1997 - now", color: "#b08a6e", letter: "F" },
-    { title: "Travels", years: "2018 - 2024", color: "#7f9a96", letter: "T" },
-    { title: "Home", years: "2020 - now", color: "#c9a99a", letter: "H" },
+    { title: "Early life", years: "1997 - 2005", color: "#c9a99a" },
+    { title: "High school", years: "2005 - 2014", color: "#7f9a96" },
+    { title: "College", years: "2014 - 2017", color: "#8fa27a" },
+    { title: "Japan", years: "2022", color: "#8e9fb3"},
+    { title: "Work", years: "2017 - now", color: "#b9876a"},
+    { title: "Family", years: "1997 - now", color: "#b08a6e"},
+    { title: "Travels", years: "2018 - 2024", color: "#7f9a96"},
+    { title: "Home", years: "2020 - now", color: "#c9a99a"},
   ];
 
 
@@ -197,6 +194,7 @@ function LandingPage(props) {
             <a href="#features">Features</a>
             <Link to="/faq">FAQ</Link>
             <Link to="/about">About</Link>
+            <Link to="/changelog">Changelog</Link>
           </nav>
 
           <div className="landing-header-actions">
@@ -214,9 +212,6 @@ function LandingPage(props) {
             <div className="landing-orb landing-orb--two" aria-hidden="true" />
 
             <div className="landing-inner landing-hero-text">
-              <p className="landing-pill">
-                <span className="landing-pill-dot" /> A personal encyclopedia
-              </p>
               <h1 className="landing-title">
                 Your story, <em>in one place</em>
               </h1>
@@ -232,7 +227,7 @@ function LandingPage(props) {
                   See how it works
                 </a>
               </div>
-              <p className="landing-note">Free to try. Your pages are only visible to you.</p>
+              <p className="landing-note">Free to try.</p>
             </div>
 
             <div className="landing-inner">
@@ -240,16 +235,7 @@ function LandingPage(props) {
             </div>
           </section>
 
-          {/* ===== KINDS OF PAGES ===== */}
-          <div className="landing-marquee" aria-hidden="true">
-            <div className="landing-marquee-track">
-              {[...PAGE_KINDS, ...PAGE_KINDS].map((kind, index) => (
-                <span key={index}>{kind}</span>
-              ))}
-            </div>
-          </div>
-
-          {/* ===== HOW IT CONNECTS ===== */}
+            {/* ===== HOW IT CONNECTS ===== */}
           <section id="how" className="landing-inner landing-section landing-how">
             <Reveal className="landing-how-text">
               <p className="landing-eyebrow">How it works</p>

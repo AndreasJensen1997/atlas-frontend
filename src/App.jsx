@@ -36,10 +36,14 @@ import ReminiscePage from "./pages/reminiscePage/ReminiscePage.jsx";
 import FragmentsPage from "./pages/fragmentsPage/FragmentsPage.jsx";
 import TimeCapsulesPage from "./pages/timeCapsulesPage/TimeCapsulesPage.jsx";
 import ToastProvider from "./components/Toast/ToastProvider.jsx";
-
+import TermsOfServicePage from "./pages/termsPage/TermsOfServicePage.jsx";
+import CookiePolicyPage from "./pages/CookiePolicyPage/CookiePolicyPage.jsx";
+import HelpCenterPage from "./pages/HelpCenterPage/HelpCenterPage.jsx";
+import FeedbackPage from "./pages/feedbackPage/FeedbackPage.jsx";
+import ChangelogPage from "./pages/ChangelogPage/ChangelogPage.jsx";
 
 function App() {
-        // ===== STATE =====
+    // ===== STATE =====
     const [soundOn, setSoundOn] = useState(() => {
         const savedSound = localStorage.getItem("soundOn");
         return savedSound !== null ? JSON.parse(savedSound) : false;
@@ -112,6 +116,11 @@ function App() {
                     <Route path="/privacy" element={<PrivacyPolicyPage />} />
                     <Route path="/contact" element={<ContactUsPage />} />
                     <Route path="/how-it-works" element={<HowItWorksPage />} />
+                    <Route path="/tos" element={<TermsOfServicePage />} />
+                    <Route path="/cookies" element={<CookiePolicyPage />} />
+                    <Route path="/help-center" element={<HelpCenterPage />} />
+                    <Route path="/feedback" element={<FeedbackPage />} />
+                    <Route path="/changelog" element={<ChangelogPage />} />
 
                     {/* ===== MAIN PAGES ===== */}
                     <Route element={<ProtectedRoute />}>
