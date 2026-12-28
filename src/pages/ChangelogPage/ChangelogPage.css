@@ -1,0 +1,280 @@
+/* ===== PAGE ===== */
+
+.changelog-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--background-color);
+  color: var(--heading);
+}
+
+
+/* ===== HEADER (low, so the timeline is what catches the eye) ===== */
+
+.changelog-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 24px 44px;
+  background: var(--navbar-background-color);
+  text-align: center;
+}
+
+.changelog-eyebrow {
+  margin: 0 0 10px;
+  color: #D9A579;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.changelog-header h1 {
+  margin: 0;
+  color: var(--heading-reverse);
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.changelog-intro {
+  margin: 12px 0 0;
+  color: var(--subtitle);
+  font-size: 14px;
+}
+
+/* The return button sits in the top left corner of the header */
+.changelog-return-button {
+  position: absolute;
+  top: 20px;
+  left: 28px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(237, 228, 211, 0.18);
+  border-radius: 10px;
+  background: rgba(251, 248, 243, 0.08);
+  color: var(--heading-reverse);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.changelog-return-button:hover {
+  border-color: rgba(237, 228, 211, 0.3);
+  background: rgba(251, 248, 243, 0.14);
+  transform: translateX(-2px);
+}
+
+
+/* ===== CONTENT ===== */
+
+.changelog-content {
+  width: min(820px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 48px 0 120px;
+}
+
+
+/* ===== TIMELINE ===== */
+
+.changelog-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line that runs down the left side */
+.changelog-timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 2px;
+  background: var(--divider);
+}
+
+.changelog-release {
+  position: relative;
+  padding: 0 0 28px 40px;
+}
+
+.changelog-release:last-child {
+  padding-bottom: 0;
+}
+
+.changelog-dot {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 3px solid var(--button-primary);
+  border-radius: 50%;
+  background: var(--background-color);
+}
+
+.changelog-release--latest .changelog-dot {
+  background: var(--button-primary);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--button-primary) 25%, transparent);
+}
+
+
+/* ===== CARD ===== */
+
+.changelog-card {
+  padding: 24px 26px 26px;
+  border: 1px solid var(--dashboard-info-box-border);
+  border-radius: 14px;
+  background: var(--dashboard-info-box-background);
+  box-shadow: var(--dashboard-shadow-box);
+  text-align: left;
+}
+
+.changelog-release--latest .changelog-card {
+  border-color: var(--button-primary);
+}
+
+.changelog-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.changelog-version {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--navbar-background-color);
+  color: var(--heading-reverse);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.changelog-latest {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--button-primary);
+  color: var(--button-primary-text);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.changelog-date {
+  margin-left: auto;
+  color: var(--subtitle);
+  font-size: 0.8125rem;
+}
+
+.changelog-title {
+  margin: 14px 0 16px;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+
+/* ===== CHANGES ===== */
+
+.changelog-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.changelog-change {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.changelog-change__text {
+  color: var(--subtitle);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* A small label in front of each change. The width is fixed, so the texts line up */
+.changelog-tag {
+  flex-shrink: 0;
+  width: 5.2rem;
+  padding: 2px 0;
+  border-radius: 6px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.changelog-tag--new {
+  background: color-mix(in srgb, var(--button-primary) 18%, transparent);
+  color: var(--secondary-text);
+}
+
+.changelog-tag--improved {
+  background: color-mix(in srgb, #7f9a96 26%, transparent);
+  color: var(--heading);
+}
+
+.changelog-tag--fixed {
+  background: color-mix(in srgb, var(--divider) 70%, transparent);
+  color: var(--subtitle);
+}
+
+
+/* ===== MEDIA QUERIES ===== */
+
+@media screen and (max-width: 600px) {
+  .changelog-header {
+    padding: 72px 24px 34px;
+  }
+
+  .changelog-return-button {
+    top: 14px;
+    left: 14px;
+  }
+
+  .changelog-content {
+    width: calc(100% - 32px);
+    padding: 36px 0 90px;
+  }
+
+
+
+
+  .changelog-release {
+    padding-left: 30px;
+  }
+
+  .changelog-card {
+    padding: 20px 18px 22px;
+  }
+
+  .changelog-date {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  /* The label goes above the text, so the text gets the whole width */
+  .changelog-change {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
