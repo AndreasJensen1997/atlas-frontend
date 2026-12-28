@@ -1,0 +1,73 @@
+/* Extra pieces the skeleton pages need. The rest comes from the real pages' own CSS. */
+
+/* A skeleton that sits on a dark box, where the grey would be too dark */
+.skeleton-on-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* A small space above a skeleton */
+.skeleton-gap {
+  margin-top: 0.7rem;
+}
+
+/* ----- DETAIL PAGE ------ */
+
+.skeleton-detail-picture {
+  position: relative;
+  flex: 1 1 11rem;
+  min-height: 12rem;
+}
+
+/* Fills the picture area completely */
+.skeleton-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.skeleton-detail-name {
+  margin: 1.2rem 0 1rem 0;
+}
+
+.skeleton-detail-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 14px 16px;
+}
+
+.skeleton-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* ----- DASHBOARD ------ */
+
+.skeleton-dark-text {
+  flex-shrink: 0;
+}
+
+.skeleton-quick-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0;
+}
+
+.skeleton-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.2rem;
+}
+
+.skeleton-recent-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
