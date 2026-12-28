@@ -1,0 +1,172 @@
+/* ===== SEARCH (inside the dark header) ===== */
+
+.help-search {
+  width: min(520px, 100%);
+  margin-top: 34px;
+}
+
+.help-search__label {
+  position: absolute;                 /* hidden, but read by screen readers */
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.help-search__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 20px;
+  border: 1px solid rgba(237, 228, 211, 0.2);
+  border-radius: 12px;
+  background: var(--navbar-search-field);
+  color: var(--heading-reverse);
+  font-family: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.help-search__input::placeholder {
+  color: var(--navbar-search-field-placeholder);
+}
+
+.help-search__input:focus {
+  border-color: var(--input-focus);
+  outline: none;
+}
+
+
+/* ===== TOPICS ===== */
+
+.help-content {
+  width: min(960px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 80px 0 110px;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 26px 26px 54px;
+  border: 1px solid var(--dashboard-info-box-border);
+  border-radius: 14px;
+  background: var(--dashboard-info-box-background);
+  box-shadow: var(--dashboard-shadow-box);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.help-card:hover,
+.help-card:focus-visible {
+  border-color: var(--button-primary);
+  box-shadow: var(--dashboard-shadow-box-hover);
+  outline: none;
+  transform: translateY(-3px);
+}
+
+.help-card__title {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Lora", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.help-card__text {
+  margin: 0;
+  color: var(--subtitle);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.help-card__arrow {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  color: var(--button-primary);
+  font-size: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.help-card:hover .help-card__arrow {
+  transform: translateX(4px);
+}
+
+.help-empty {
+  margin: 0;
+  padding: 40px 0;
+  color: var(--subtitle);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.help-empty a {
+  color: var(--secondary-text);
+  font-weight: 600;
+}
+
+
+/* ===== STILL STUCK ===== */
+
+.help-contact {
+  margin-top: 70px;
+  padding-top: 50px;
+  border-top: 1px solid var(--divider);
+  text-align: center;
+}
+
+.help-contact h2 {
+  margin: 0 0 12px;
+  color: var(--heading);
+  font-size: 1.6rem;
+}
+
+.help-contact p {
+  margin: 0 0 22px;
+  color: var(--subtitle);
+  line-height: 1.7;
+}
+
+.help-contact__button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+
+/* ===== MEDIA QUERIES ===== */
+
+@media screen and (max-width: 600px) {
+  .help-content {
+    width: calc(100% - 32px);
+    padding: 56px 0 80px;
+  }
+
+  .help-card {
+    padding: 22px 22px 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-card,
+  .help-card__arrow {
+    transition: none;
+  }
+}

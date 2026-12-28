@@ -1,0 +1,5 @@
+/* The privacy page's button is a <button>. Here it is a link, so it needs these two lines */
+.legal-contact-link {
+    display: inline-block;
+    text-decoration: none;
+}
