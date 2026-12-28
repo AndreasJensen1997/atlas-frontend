@@ -8,6 +8,7 @@ import formConfigs from "../../utils/formConfigs.js";
 import { parseDate, timeAgo } from "../../utils/dates.js";
 import { useFetch } from "../../hooks/useFetch.js";
 import SearchBox from "../searchBox/SearchBox.jsx";
+import { DashboardSkeleton } from "../../components/Skeleton/SkeletonLayouts.jsx";
 
 
 // ===== CONSTANTS =====
@@ -262,7 +263,7 @@ function Dashboard() {
       <div className="bento">
 
         {/* ----- LOADING AND ERROR ----- */}
-        {loading && <p className="dashboard-message">Loading your atlas…</p>}
+        {loading && <DashboardSkeleton />}
         {error && <p className="dashboard-message" role="alert">{error}</p>}
 
         {/* ----- EMPTY ATLAS ----- */}

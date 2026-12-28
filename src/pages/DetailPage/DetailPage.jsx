@@ -9,6 +9,7 @@ import { formatDate } from "../../utils/dates";
 import { imageSrc } from "../../api/Client.js";
 import MentionText from "../../components/MentionText/MentionText";
 import MentionedIn from "../../components/MentionedIn/MentionedIn.jsx";
+import { DetailSkeleton } from "../../components/Skeleton/SkeletonLayouts.jsx";
 
 function DetailPage() {
 
@@ -33,7 +34,7 @@ function DetailPage() {
 
     // ===== RENDER =====
     if (!config) return <Navigate to="/home" replace />;
-    if (loading) return <p>Loading…</p>;
+    if (loading) return <DetailSkeleton />;
     if (error) return <p role="alert">{error}</p>;
 
     const title = item.title ?? item.name; // a person has a name, the others a title
@@ -51,13 +52,29 @@ function DetailPage() {
                     rows={[
                         { label: "START DATE", value: item.startDate ? formatDate(item.startDate) : null },
                         { label: "END DATE", value: item.endDate ? formatDate(item.endDate) : null },
-                        { label: "RELATION", value: item.relation ? (item.relation) : null },
+                        { label: "CREATED", value: item.createdAt ? formatDate(item.createdAt) : null },
+                        { label: "UPDATED", value: item.updatedAt ? formatDate(item.updatedAt) : null },
+                        { label: "ITEMS", value: item.itemAmount ?? null },
                     ]}
+
                 >
                     <MentionedIn pageType={pageType} id={id} />
                 </DetailBox>
             }
         >
+            {item.content && <p>{item.content}</p>}
+
+            {item.items && (
+                item.items.length === 0 ? (
+                    <p className="detail-empty">This list has no items yet.</p>
+                ) : (
+                    <ol className="detail-list">
+                        {item.items.map((entry) => (
+                            <li key={entry.id} className="detail-list-item">{entry.text}</li>
+                        ))}
+                    </ol>
+                )
+            )}
             <MentionText content={item.content} mentions={mentions ?? []} />
         </DetailLayout>
     );

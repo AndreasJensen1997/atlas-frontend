@@ -3,8 +3,14 @@ import Navbar from "../navbar/Navbar.jsx";
 import "./AppLayout.css";
 import { Outlet } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useToast } from "../Toast/useToast.js";
+
 
 function AppLayout({ soundOn, setSoundOn, currentTheme, setTheme, soundLevel, setSoundLevel, language, setLanguage, themeFamily, setThemeFamily }) {
+
+    // ===== HOOKS =====
+    const { showToast } = useToast();
+
 
     // ===== STATE =====
     const [navbarMode, setNavbarMode] = useState(() => {
@@ -30,6 +36,8 @@ function AppLayout({ soundOn, setSoundOn, currentTheme, setTheme, soundLevel, se
     // ===== HANDLERS =====
     function handleToggleCompact() {
         setNavbarMode(isCompact ? "full" : "compact");
+        showToast("navbar", navbarMode === "compact" ? "Full navbar" : "Compact navbar");
+
     }
 
     // ===== RENDER =====

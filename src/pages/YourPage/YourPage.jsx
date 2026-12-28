@@ -8,6 +8,7 @@ import DetailBox from "../../components/DetailBox/DetailBox.jsx";
 import { timeAgo } from "../../utils/dates.js";
 import { getAll } from "../../api/resources.js";
 import { imageSrc } from "../../api/Client.js";
+import { DetailSkeleton } from "../../components/Skeleton/SkeletonLayouts.jsx";
 
 
 // ===== CONSTANTS =====
@@ -28,7 +29,7 @@ function YourPage() {
 
 
   // ===== RENDER =====
-  if (userLoading || chaptersLoading) return <p>Loading…</p>;
+ if (userLoading || chaptersLoading) return <DetailSkeleton />;
   if (userError || chaptersError) return <p role="alert">{userError || chaptersError}</p>;
 
 

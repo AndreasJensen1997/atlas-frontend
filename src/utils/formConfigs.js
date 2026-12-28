@@ -152,6 +152,29 @@ const formConfigs = {
             { name: "bio", label: "ABOUT ME", type: "textarea" },
         ],
     },
+    entityList: {
+        apiPath: "/entity-lists",
+        listPath: "/lists",
+        hasImage: true,
+        fields: [
+            { name: "title", label: "TITLE", type: "text", required: true },
+            { name: "subtitle", label: "SUBTITLE", type: "text", required: true },
+            { name: "items", label: "ITEMS (one per line)", type: "list" },
+            visibilityField,
+        ],
+
+        toPayload: (values) => ({
+            title: values.title,
+            subtitle: values.subtitle,
+            visibility: values.visibility,
+            items: (values.items ?? []).map((item) => item.trim()).filter(Boolean),
+        }),
+
+        fromItem: (item) => ({
+            ...item,
+            items: item.items.map((entry) => entry.text),
+        }),
+    },
 };
 
 // ===== EXPORTS =====
