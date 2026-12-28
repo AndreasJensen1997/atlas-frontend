@@ -1,4 +1,4 @@
-import LegalPage from "../../components/LegalPage/legalPage.jsx";
+import LegalPage from "../../components/LegalPage/LegalPage.jsx";
 
 // All the text of the terms lives here. To change a section, change it in this list.
 const SECTIONS = [
