@@ -8,7 +8,7 @@ import formConfigs from "../../utils/formConfigs.js";
 import { parseDate, timeAgo } from "../../utils/dates.js";
 import { useFetch } from "../../hooks/useFetch.js";
 import SearchBox from "../searchBox/SearchBox.jsx";
-import { DashboardSkeleton } from "../../components/Skeleton/SkeletonLayouts.jsx";
+import { DashboardSkeleton } from "../Skeleton/SkeletonLayouts.jsx";
 
 
 // ===== CONSTANTS =====

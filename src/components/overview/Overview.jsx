@@ -3,7 +3,7 @@ import { useState } from "react";
 import "./Overview.css";
 import PageTransition from "../PageTransition/PageTransition.jsx";
 import { Link } from "react-router-dom";
-import { Skeleton, SkeletonText } from "../skeleton/Skeleton.jsx";
+import { Skeleton, SkeletonText } from "../Skeleton/Skeleton.jsx";
 import SearchInput from "../searchInput/SearchInput.jsx";
 
 function Overview({

@@ -1,6 +1,6 @@
 // ===== IMPORTS =====
 import "./SkeletonLayouts.css";
-import Skeleton, { SkeletonText } from "./Skeleton.jsx";
+import  {Skeleton, SkeletonText } from "./Skeleton.jsx";
 import DetailLayout from "../DetailLayout/DetailLayout.jsx";
 
 // Each skeleton below uses the SAME classes as the real page it stands in for,
@@ -8,7 +8,11 @@ import DetailLayout from "../DetailLayout/DetailLayout.jsx";
 
 
 // ===== DETAIL PAGE (also used by Your page) =====
-export function DetailSkeleton() {
+//   rows       label/value pairs in the box        (a detail page: 3)
+//   lines      lines of text in the main column    (a detail page: 6)
+//   sections   chapter blocks (heading + text)     (Your page: 3)
+//   listItems  lines in the "all chapters" list    (Your page: 4)
+export function DetailSkeleton({ rows = 3, lines = 6, sections = 0, listItems = 0 }) {
   return (
     <DetailLayout
       title={<Skeleton width="min(22rem, 70%)" height="2.2rem" />}
@@ -23,18 +27,36 @@ export function DetailSkeleton() {
               <Skeleton width="60%" height="1.5rem" />
             </div>
             <div className="skeleton-detail-rows">
-              {Array.from({ length: 3 }).map((_, i) => (
+              {Array.from({ length: rows }).map((_, i) => (
                 <div key={i} className="skeleton-detail-row">
                   <Skeleton width="45%" height="0.65rem" />
                   <Skeleton width="85%" height="0.9rem" />
                 </div>
               ))}
             </div>
+
+            {/* the list of chapters, under the rows */}
+            {listItems > 0 && (
+              <div className="skeleton-detail-list">
+                <Skeleton width="40%" height="0.65rem" />
+                {Array.from({ length: listItems }).map((_, i) => (
+                  <Skeleton key={i} width={i % 2 ? "60%" : "75%"} height="0.85rem" />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       }
     >
-      <SkeletonText lines={6} />
+      <SkeletonText lines={lines} />
+
+      {/* chapter blocks: a heading and a few lines of text */}
+      {Array.from({ length: sections }).map((_, i) => (
+        <div key={i} className="skeleton-detail-section">
+          <Skeleton width="min(14rem, 50%)" height="1.4rem" />
+          <SkeletonText lines={3} />
+        </div>
+      ))}
     </DetailLayout>
   );
 }

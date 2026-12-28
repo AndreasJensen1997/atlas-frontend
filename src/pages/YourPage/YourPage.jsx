@@ -5,7 +5,6 @@ import { getCurrentUser } from "../../api/CurrentUser.js";
 import { Link } from "react-router-dom";
 import DetailLayout from "../../components/DetailLayout/DetailLayout.jsx";
 import DetailBox from "../../components/DetailBox/DetailBox.jsx";
-import { timeAgo } from "../../utils/dates.js";
 import { getAll } from "../../api/resources.js";
 import { imageSrc } from "../../api/Client.js";
 import { DetailSkeleton } from "../../components/Skeleton/SkeletonLayouts.jsx";
@@ -29,17 +28,20 @@ function YourPage() {
 
 
   // ===== RENDER =====
- if (userLoading || chaptersLoading) return <DetailSkeleton />;
+  if (userLoading || chaptersLoading) {
+    return <DetailSkeleton rows={5} lines={2} sections={3} listItems={4} />;
+  }
+  
   if (userError || chaptersError) return <p role="alert">{userError || chaptersError}</p>;
 
 
-    const rows = [
+  const rows = [
     { label: "BIRTHDAY", value: user.birthDate },
     { label: "RESIDENCE", value: user.residence },
     { label: "EDUCATION", value: user.education },
-    { label: "BORN AT", value: user.bornAt},
-    { label: "OCCUPATION", value: user.occupation},
-  ].filter((row) => row.value); 
+    { label: "BORN AT", value: user.bornAt },
+    { label: "OCCUPATION", value: user.occupation },
+  ].filter((row) => row.value);
 
   return (
     <>
